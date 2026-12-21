@@ -64,6 +64,7 @@ __RCSID("$NetBSD: pax.c,v 1.47 2011/08/29 14:47:48 joerg Exp $");
 #include <util.h>
 #include "pax.h"
 #include "extern.h"
+#include <time.h>
 static int gen_init(void);
 
 /*

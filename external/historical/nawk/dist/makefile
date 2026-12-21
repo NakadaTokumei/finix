@@ -51,6 +51,10 @@ LISTING = awk.h proto.h awkgram.y lex.c b.c main.c maketab.c parse.c \
 SHIP = README FIXES $(SOURCE) ytab[ch].bak makefile  \
 	 awk.1
 
+.if ${.MAKE.OS} == "Linux"
+HOST_CPPFLAGS += -D_GNU_SOURCE
+.endif
+
 a.out:	ytab.o $(OFILES)
 	$(CC) $(CFLAGS) ytab.o $(OFILES) $(ALLOC)  -lm
 

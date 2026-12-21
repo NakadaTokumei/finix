@@ -39,7 +39,7 @@ typedef struct crontab {
 	int		current;	/* True if current, i.e. file exists */
 } crontab_t;
 
-crontab_t *crontabs;		/* All crontabs. */
+extern crontab_t *crontabs;	/* All crontabs. */
 
 /* A time as far in the future as possible. */
 #define NEVER		((time_t) ((time_t) -1 < 0 ? LONG_MAX : ULONG_MAX))

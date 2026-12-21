@@ -278,6 +278,8 @@ void errx(int, const char *, ...);
 void warn(const char *, ...);
 void warnx(const char *, ...);
 void vwarnx(const char *, va_list);
+#else
+#include <err.h>
 #endif
 #if !HAVE_DECL_WARNC
 void warnc(int, const char *, ...);
@@ -371,6 +373,10 @@ int issetugid(void);
 #endif
 #define bswap64(x)	__nbcompat_bswap64(x)
 #endif
+
+/* Supplied by libnbcompat on all hosts. */
+void mi_vector_hash(const void * __restrict, size_t, uint32_t,
+    uint32_t[3]);
 
 #if !HAVE_MKSTEMP
 int mkstemp(char *);

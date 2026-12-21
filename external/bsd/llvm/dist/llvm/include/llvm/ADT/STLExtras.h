@@ -20,6 +20,7 @@
 #include "llvm/Support/Compiler.h"
 #include <cstddef> // for std::size_t
 #include <cstdlib> // for qsort
+#include <cstdint>
 #include <functional>
 #include <iterator>
 #include <memory>

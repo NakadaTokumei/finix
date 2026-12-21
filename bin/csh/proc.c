@@ -52,6 +52,14 @@ __RCSID("$NetBSD: proc.c,v 1.36 2013/07/16 17:47:43 christos Exp $");
 #include "extern.h"
 #include "proc.h"
 
+struct process proclist;
+int pnoprocesses;
+struct process *pholdjob;
+struct process *pcurrjob;
+struct process *pcurrent;
+struct process *pprevious;
+int pmaxindex;
+
 #define BIGINDEX 9 /* largest desirable job index */
 
 extern int insource;

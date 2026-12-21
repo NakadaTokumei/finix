@@ -43,6 +43,16 @@ THIS SOFTWARE.
 
 #define tempfree(x)	do { if (istemp(x)) tfree(x); } while (/*CONSTCOND*/0)
 
+#if defined(__linux__)
+#include <stdio_ext.h>
+static inline int
+fpurge(FILE* fp)
+{
+	__fpurge(fp);
+	return 0;
+}
+#endif
+
 void stdinit(void);
 
 /*

@@ -61,6 +61,7 @@ static void skipargs(Char ***, const char *);
 static void dnewcwd(struct directory *);
 static void dset(Char *);
 
+struct directory *dcwd;
 struct directory dhead;		/* "head" of loop */
 int printd;			/* force name to be printed */
 

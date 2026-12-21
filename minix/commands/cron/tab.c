@@ -21,6 +21,8 @@
 #include "misc.h"
 #include "tab.h"
 
+crontab_t *crontabs;
+
 static int nextbit(bitmap_t map, int bit)
 /* Return the next bit set in 'map' from 'bit' onwards, cyclic. */
 {

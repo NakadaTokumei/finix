@@ -7,4 +7,8 @@ HOST_SRCDIR=	usr.bin/sed
 SYMLINKS=	# defined so usr.bin/sed/Makefile does not set it
 .endif
 
+.if ${.MAKE.OS} == "Linux"
+HOST_CPPFLAGS += -D_GNU_SOURCE
+.endif
+
 .include "${.CURDIR}/../Makefile.host"

@@ -70,6 +70,7 @@ __RCSID("$NetBSD: ar_io.c,v 1.56 2015/03/09 23:38:08 sevan Exp $");
 #include "pax.h"
 #include "options.h"
 #include "extern.h"
+#include <time.h>
 
 /*
  * Routines which deal directly with the archive I/O device/file.

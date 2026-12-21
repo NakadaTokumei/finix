@@ -208,6 +208,11 @@ int sep = '\n';
  */
 int havechd = 0;
 
+char *chdname;
+#if !HAVE_NBTOOL_CONFIG_H
+int do_chroot;
+#endif
+
 /*
  * options()
  *	figure out if we are pax, tar or cpio. Call the appropriate options
