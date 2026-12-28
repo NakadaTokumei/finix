@@ -11,6 +11,7 @@ _BSD_OWN_MK_=1
 .if defined(__MINIX)
 
 # Some Minix deviations from NetBSD
+MKPICINSTALL?=	yes
 LDSTATIC?=	-static
 MKDYNAMICROOT?=	no
 NO_LIBGOMP?=	yes
@@ -31,6 +32,7 @@ MKSLJIT?=	no
 MKCOVERAGE?=	no
 
 # LSC MINIX does not support these features ATM.
+MKBSDTAR:=	no
 MKDTRACE:=	no
 MKCTF:=		no
 MKZFS:=		no
@@ -1447,6 +1449,9 @@ _MKVARS.yes= \
 	MKUNBOUND \
 	MKX11FONTS \
 	MKYP
+
+# Legacy NetBSD 7 var (always-on in NetBSD 10) still referenced by un-upgraded subtrees
+_MKVARS.yes+=	MKCRYPTO
 
 #MINIX-specific vars
 _MKVARS.yes+= \

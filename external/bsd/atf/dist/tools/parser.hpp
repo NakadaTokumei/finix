@@ -324,11 +324,7 @@ class parser {
 
 public:
     parser(TKZ& tkz);
-    ~parser(void)
-#if __cplusplus >= 201103L
-        noexcept(false)
-#endif
-        ;
+    ~parser(void) noexcept(false);
 
     bool good(void) const;
     void add_error(const parse_error&);
@@ -390,10 +386,7 @@ parser< TKZ >::parser(TKZ& tkz) :
 }
 
 template< class TKZ >
-parser< TKZ >::~parser(void)
-#if __cplusplus >= 201103L
-    noexcept(false)
-#endif
+parser< TKZ >::~parser(void) noexcept(false)
 {
     if (!m_errors.empty() && !m_thrown)
         throw m_errors;

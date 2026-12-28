@@ -795,8 +795,10 @@
 ./usr/lib/libarchive.so.3                               minix-base
 ./usr/lib/libarchive.so.3.1                             minix-base
 ./usr/lib/libatf-c++.a                                  minix-base      atf
-./usr/lib/libatf-c++.so.1.0                             minix-base      atf
-./usr/lib/libatf-c++.so.1                               minix-base      atf
+./usr/lib/libatf-c++.so.1.0                             minix-obsolete  atf,obsolete
+./usr/lib/libatf-c++.so.1                               minix-obsolete  atf,obsolete
+./usr/lib/libatf-c++.so.2.0                             minix-base      atf
+./usr/lib/libatf-c++.so.2                               minix-base      atf
 ./usr/lib/libatf-c++.so                                 minix-base      atf
 ./usr/lib/libatf-c++_pic.a                              minix-base      atf
 ./usr/lib/libatf-c.a                                    minix-base      atf
@@ -906,8 +908,10 @@
 ./usr/lib/liblua.so.5                                   minix-base
 ./usr/lib/liblua.so.5.3                                 minix-base
 ./usr/lib/liblutok.a                                    minix-base      kyua
-./usr/lib/liblutok.so.2.0                               minix-base      kyua
-./usr/lib/liblutok.so.2                                 minix-base      kyua
+./usr/lib/liblutok.so.2.0                               minix-obsolete  kyua,obsolete
+./usr/lib/liblutok.so.2                                 minix-obsolete  kyua,obsolete
+./usr/lib/liblutok.so.3.0                               minix-base      kyua
+./usr/lib/liblutok.so.3                                 minix-base      kyua
 ./usr/lib/liblutok.so                                   minix-base      kyua
 ./usr/lib/liblutok_pic.a                                minix-base      kyua
 ./usr/lib/liblwres.so                                   minix-base
@@ -3243,6 +3247,9 @@
 ./usr/share/mk/bsd.obj.mk                               minix-base
 ./usr/share/mk/bsd.own.mk                               minix-base
 ./usr/share/mk/bsd.prog.mk                              minix-base
+./usr/share/mk/bsd.dtb.mk                               minix-base
+./usr/share/mk/bsd.hostinit.mk                          minix-base
+./usr/share/mk/bsd.sanitizer.mk                         minix-base
 ./usr/share/mk/bsd.rpc.mk                               minix-base
 ./usr/share/mk/bsd.shlib.mk                             minix-base
 ./usr/share/mk/bsd.subdir.mk                            minix-base
