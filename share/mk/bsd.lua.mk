@@ -1,4 +1,4 @@
-#	$NetBSD: bsd.lua.mk,v 1.7 2014/07/19 18:38:34 lneto Exp $
+#	$NetBSD: bsd.lua.mk,v 1.8.22.1 2023/08/11 16:22:05 martin Exp $
 #
 # Build rules and definitions for Lua modules
 
@@ -35,10 +35,10 @@
 #
 # C language sources are passed though lint, when MKLINT != "no"
 #
-# The Lua binary searches /usr/share/lua/5.1/ at this time and we could
+# The Lua binary searches /usr/share/lua/5.4/ at this time and we could
 # install .lua modules there which would mean slightly less duplication
 # in compat builds. However, MKSHARE=no would prevent such modules from
-# being installed so we just install everything under /usr/lib/lua/5.1/
+# being installed so we just install everything under /usr/lib/lua/5.4/
 #
 
 .if !defined(_BSD_LUA_MK_)
@@ -70,7 +70,7 @@ CLEANFILES+= a.out [Ee]rrs mklog core *.core
 
 ##
 ##### Global variables
-LUA_VERSION?=	5.3
+LUA_VERSION?=	5.4
 LUA_LIBDIR?=	${LIBDIR}/lua/${LUA_VERSION}
 LUAC?=		/usr/bin/luac
 
@@ -134,6 +134,13 @@ CLEANFILES+=${LUA_OBJS.${_M}} ${LUA_LOBJ.${_M}} ${LUA_TARG.${_M}}
 DPSRCS+=${LUA_SRCS.${_M}}
 SRCS+=${LUA_SRCS.${_M}}
 
+LUA_LDOPTS=	-Wl,--warn-shared-textrel
+.if ${MKSTRIPSYM:Uyes} == "yes"
+LUA_LDOPTS+=	-Wl,-x
+.else
+LUA_LDOPTS+=	-Wl,-X
+.endif
+
 .NOPATH:		${LUA_OBJS.${_M}} ${LUA_LOBJ.${_M}} ${LUA_TARG.${_M}}
 .if ${MKLINT} != "no"
 ${LUA_TARG.${_M}}:	${LUA_LOBJ.${_M}}
@@ -143,8 +150,7 @@ lua-all:		${LUA_TARG.${_M}}
 ${LUA_TARG.${_M}}:	${LUA_OBJS.${_M}} ${DPADD} ${DPADD.${_M}}
 	${_MKTARGET_BUILD}
 	rm -f ${.TARGET}
-	${CC} -Wl,--warn-shared-textrel \
-	    -Wl,-x -shared ${LUA_OBJS.${_M}} \
+	${CC} ${LUA_LDOPTS} -shared ${LUA_OBJS.${_M}} \
 	    -Wl,-soname,${LUA_NAME.${_M}} -o ${.TARGET} \
 	    ${LDADD} ${LDADD.${_M}} ${LDFLAGS} ${LDFLAGS.${_M}}
 
