@@ -1,4 +1,4 @@
-/*	$NetBSD: file_subs.c,v 1.63 2013/07/29 17:46:36 christos Exp $	*/
+/*	$NetBSD: file_subs.c,v 1.64.10.1 2024/08/07 10:52:49 martin Exp $	*/
 
 /*-
  * Copyright (c) 1992 Keith Muller.
@@ -42,7 +42,7 @@
 #if 0
 static char sccsid[] = "@(#)file_subs.c	8.1 (Berkeley) 5/31/93";
 #else
-__RCSID("$NetBSD: file_subs.c,v 1.63 2013/07/29 17:46:36 christos Exp $");
+__RCSID("$NetBSD: file_subs.c,v 1.64.10.1 2024/08/07 10:52:49 martin Exp $");
 #endif
 #endif /* not lint */
 
@@ -197,11 +197,43 @@ file_creat(ARCHD *arcn, int write_to_hardlink)
 }
 
 /*
+ * file_cleanup()
+ *	Close file descriptor to a file just created by pax.
+ *	Unlinks any temporary file.
+ */
+
+void
+file_cleanup(ARCHD *arcn, int fd)
+{
+	char *tmp_name;
+
+	if (fd < 0)
+		return;
+
+	tmp_name = (arcn->tmp_name != NULL) ? arcn->tmp_name : arcn->name;
+
+	if (close(fd) < 0)
+		syswarn(0, errno, "Cannot close file descriptor on %s",
+		    tmp_name);
+
+	/* No temporary file to cleanup? */
+	if (arcn->tmp_name == NULL)
+		return;
+
+	/* Cleanup the temporary file. */
+	if (unlink(arcn->tmp_name) < 0) {
+		syswarn(0, errno, "Cannot unlink %s", arcn->tmp_name);
+	}
+
+	free(arcn->tmp_name);
+	arcn->tmp_name = NULL;
+	xtmp_name = NULL;
+}
+
+/*
  * file_close()
  *	Close file descriptor to a file just created by pax. Sets modes,
  *	ownership and times as required.
- * Return:
- *	0 for success, -1 for failure
  */
 
 void
@@ -913,7 +945,7 @@ set_chflags(char *fnm, u_int32_t flags)
  *	actual storage is quite small (the files are sparse). The problem is
  *	the holes read as all zeros so are probably stored on the archive that
  *	way (there is no way to determine if the file block is really a hole,
- *	we only know that a file block of all zero's can be a hole).
+ *	we only know that a file block of all zeros can be a hole).
  *	At this writing, no major archive format knows how to archive files
  *	with holes. However, on extraction (or during copy, -rw) we have to
  *	deal with these files. Without detecting the holes, the files can
@@ -986,7 +1018,7 @@ file_write(int fd, char *str, int cnt, int *rem, int *isempt, int sz,
 		if (*isempt) {
 			/*
 			 * have not written to this block yet, so we keep
-			 * looking for zero's
+			 * looking for zeros
 			 */
 			pt = st;
 			end = st + wcnt;
@@ -1057,9 +1089,11 @@ file_write(int fd, char *str, int cnt, int *rem, int *isempt, int sz,
  *	when the last file block in a file is zero, many file systems will not
  *	let us create a hole at the end. To get the last block with zeros, we
  *	write the last BYTE with a zero (back up one byte and write a zero).
+ * Return:
+ *	0 if was able to flush the file, -1 otherwise
  */
 
-void
+int
 file_flush(int fd, char *fname, int isempt)
 {
 	static char blnk[] = "\0";
@@ -1069,19 +1103,21 @@ file_flush(int fd, char *fname, int isempt)
 	 * filled with all zeros.
 	 */
 	if (!isempt)
-		return;
+		return 0;
 
 	/*
 	 * move back one byte and write a zero
 	 */
 	if (lseek(fd, (off_t)-1, SEEK_CUR) < 0) {
 		syswarn(1, errno, "Failed seek on file %s", fname);
-		return;
+		return -1;
 	}
 
-	if (write_with_restart(fd, blnk, 1) < 0)
+	if (write_with_restart(fd, blnk, 1) < 0) {
 		syswarn(1, errno, "Failed write to file %s", fname);
-	return;
+		return -1;
+	}
+	return 0;
 }
 
 /*

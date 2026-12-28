@@ -38,7 +38,7 @@ CFLAGS+=	-fno-builtin
 #
 # Customized versions of libc functions.
 #
-SRCS+= atoi.c fputs.c _snprintf.c strtol.c
+SRCS+= atoi.c fputs.c _snprintf.c strtol.c strcoll.c
 CPPFLAGS._snprintf.c+=	-I${LIBSADIR}
 
 CPPFLAGS.strtol.c+=	-D_STANDALONE
@@ -199,7 +199,7 @@ CLEANFILES+=	errlist.c
 .for f in \
 	_errno.o \
 	getprogname.o setprogname.o execle.o sleep.o time.o \
-	ctype_.o tolower_.o toupper_.o usleep.o waitpid.o sigsetops.o
+	ctype_.o isctype.o tolower_.o toupper_.o usleep.o waitpid.o sigsetops.o
 ${f} ${f:C/\.o/.bc/}:	${LIBCDIR}/gen/${f:C/\.o/.c/}
 ${f} ${f:C/\.o/.go/}:	${LIBCDIR}/gen/${f:C/\.o/.c/}
 OBJS+=	${f}
@@ -215,6 +215,19 @@ CPPFLAGS.ctype_.c+= -I${LIBCDIR}/locale
 CPPFLAGS.isctype.c+= -I${LIBCDIR}/locale
 CPPFLAGS.tolower_.c+= -I${LIBCDIR}/locale
 CPPFLAGS.toupper_.c+= -I${LIBCDIR}/locale
+
+.for f in \
+	__mb_cur_max.o
+${f} ${f:C/\.o/.bc/}:	${LIBCDIR}/locale/${f:C/\.o/.c/}
+${f} ${f:C/\.o/.go/}:	${LIBCDIR}/locale/${f:C/\.o/.c/}
+OBJS+=	${f}
+CLEANFILES+= ${f}
+
+.if ${USE_BITCODE:Uno} == "yes"
+OBJS+=	${f:C/\.o/.bc/}
+CLEANFILES+= ${f:C/\.o/.bc/}
+.endif # ${USE_BITCODE:Uno} == "yes"
+.endfor
 
 .for f in \
 	read_tsc_64.o fslib.o itoa.o
@@ -260,7 +273,7 @@ CLEANFILES+= ${f:C/\.o/.bc/}
 .for f in \
 	abort.o atexit.o _env.o exit.o getenv.o \
 	ldiv.o malloc.o setenv.o \
-	reallocarr.o _rand48.o lrand48.o srand48.o
+	reallocarr.o reallocarray.o _rand48.o lrand48.o srand48.o
 ${f} ${f:C/\.o/.bc/}:	${LIBCDIR}/stdlib/${f:C/\.o/.c/}
 ${f} ${f:C/\.o/.go/}:	${LIBCDIR}/stdlib/${f:C/\.o/.c/}
 OBJS+=	${f}

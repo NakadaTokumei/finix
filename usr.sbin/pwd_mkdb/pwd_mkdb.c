@@ -1,4 +1,4 @@
-/*	$NetBSD: pwd_mkdb.c,v 1.57 2014/01/26 01:57:04 christos Exp $	*/
+/*	$NetBSD: pwd_mkdb.c,v 1.59.2.1 2026/10/14 17:24:58 martin Exp $	*/
 
 /*
  * Copyright (c) 2000, 2009 The NetBSD Foundation, Inc.
@@ -90,7 +90,7 @@ __COPYRIGHT("@(#) Copyright (c) 2000, 2009\
  The NetBSD Foundation, Inc.  All rights reserved.\
   Copyright (c) 1991, 1993, 1994\
  The Regents of the University of California.  All rights reserved.");
-__RCSID("$NetBSD: pwd_mkdb.c,v 1.57 2014/01/26 01:57:04 christos Exp $");
+__RCSID("$NetBSD: pwd_mkdb.c,v 1.59.2.1 2026/10/14 17:24:58 martin Exp $");
 #endif /* not lint */
 
 #if HAVE_NBTOOL_CONFIG_H
@@ -178,7 +178,6 @@ void	mkpw_warning(const char *, ...);
 int	getdbent(struct pwddb *, int, void *, struct passwd **);
 void	inconsistency(void) __dead;
 void	install(const char *, const char *);
-int	main(int, char **);
 void	putdbents(struct pwddb *, struct passwd *, const char *, int, int,
     u_int, u_int);
 void	putyptoken(struct pwddb *);
@@ -214,8 +213,9 @@ opendb(struct pwddb *db, const char *dbname, const char *username,
 	(void)snprintf(db->dbname, sizeof(db->dbname), "%s%s.tmp", prefix,
 	    dbname);
 
+	(void)snprintf(buf, sizeof(buf), "%s%s", prefix, dbname);
+
 	if (username != NULL) {
-		(void)snprintf(buf, sizeof(buf), "%s%s", prefix, dbname);
 		cp(buf, db->dbname, perm);
 	}
 
@@ -224,7 +224,7 @@ opendb(struct pwddb *db, const char *dbname, const char *username,
 		mkpw_error("Cannot open `%s'", db->dbname);
 
 	db->fname = dbname;
-	db->rversion = getversion(dbname);
+	db->rversion = getversion(buf);
 	if (req_version == ~0U)
 		db->wversion = db->rversion;
 	else
@@ -851,7 +851,7 @@ putdbents(struct pwddb *db, struct passwd *pw, const char *passwd, int flags,
 			(void)memmove(p, &pwvar, sizeof(pwvar)); \
 			p += sizeof(pwvar); \
 		} \
-	} while (/*CONSTCOND*/0)
+	} while (0)
 
 	/* Create insecure data. */
 	p = buf;
@@ -1008,7 +1008,7 @@ getdbent(struct pwddb *db, int type, void *keyp, struct passwd **tpwd)
 			if (lorder != BYTE_ORDER) \
 				pwvar = SWAP(pwvar); \
 		} \
-	} while (/*CONSTCOND*/0)
+	} while (0)
 		
 	READPWTIMEVAR(pwd.pw_change);
 
