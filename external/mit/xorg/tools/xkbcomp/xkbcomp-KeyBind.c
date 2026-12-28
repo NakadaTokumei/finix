@@ -68,8 +68,8 @@ in this Software without prior written authorization from The Open Group.
 
 #if 0	/* { */
 
-static void ComputeMaskFromKeytrans();
-int _XKeyInitialize();
+static void ComputeMaskFromKeytrans(Display *dpy, register struct _XKeytrans *p);
+int _XKeyInitialize(Display *dpy);
 
 struct _XKeytrans {
 	struct _XKeytrans *next;/* next on list */
@@ -143,9 +143,7 @@ XKeycodeToKeysym(dpy, kc, col)
 }
 
 KeyCode
-XKeysymToKeycode(dpy, ks)
-    Display *dpy;
-    KeySym ks;
+XKeysymToKeycode(Display *dpy, KeySym ks)
 {
     register int i, j;
 
@@ -161,9 +159,7 @@ XKeysymToKeycode(dpy, ks)
 }
 
 KeySym
-XLookupKeysym(event, col)
-    register XKeyEvent *event;
-    int col;
+XLookupKeysym(register XKeyEvent *event, int col)
 {
     if ((! event->display->keysyms) && (! _XKeyInitialize(event->display)))
 	return NoSymbol;
@@ -171,8 +167,7 @@ XLookupKeysym(event, col)
 }
 
 static void
-ResetModMap(dpy)
-    Display *dpy;
+ResetModMap(Display *dpy)
 {
     register XModifierKeymap *map;
     register int i, j, n;
@@ -220,8 +215,7 @@ ResetModMap(dpy)
 }
 
 static int
-InitModMap(dpy)
-    Display *dpy;
+InitModMap(Display *dpy)
 {
     register XModifierKeymap *map;
 
@@ -239,8 +233,7 @@ InitModMap(dpy)
 }
 
 int
-XRefreshKeyboardMapping(event)
-    register XMappingEvent *event;
+XRefreshKeyboardMapping(register XMappingEvent *event)
 {
 
     if(event->request == MappingKeyboard) {
@@ -269,8 +262,7 @@ XRefreshKeyboardMapping(event)
 }
 
 int
-_XKeyInitialize(dpy)
-    Display *dpy;
+_XKeyInitialize(Display *dpy)
 {
     int per, n;
     KeySym *keysyms;
@@ -302,10 +294,7 @@ _XKeyInitialize(dpy)
 #endif	/* } */
 
 void
-XConvertCase(sym, lower, upper)
-    register KeySym sym;
-    KeySym *lower;
-    KeySym *upper;
+XConvertCase(register KeySym sym, KeySym *lower, KeySym *upper)
 {
     *lower = sym;
     *upper = sym;
@@ -483,12 +472,8 @@ _XTranslateKey(dpy, keycode, modifiers, modifiers_return, keysym_return)
 }
 
 int
-_XTranslateKeySym(dpy, symbol, modifiers, buffer, nbytes)
-    Display *dpy;
-    register KeySym symbol;
-    unsigned int modifiers;
-    char *buffer;
-    int nbytes;
+_XTranslateKeySym(Display *dpy, register KeySym symbol,
+        unsigned int modifiers, char *buffer, int nbytes)
 {
     register struct _XKeytrans *p; 
     int length;
@@ -543,12 +528,8 @@ _XTranslateKeySym(dpy, symbol, modifiers, buffer, nbytes)
   
 /*ARGSUSED*/
 int
-XLookupString (event, buffer, nbytes, keysym, status)
-    register XKeyEvent *event;
-    char *buffer;	/* buffer */
-    int nbytes;	/* space in buffer for characters */
-    KeySym *keysym;
-    XComposeStatus *status;	/* not implemented */
+XLookupString(register XKeyEvent *event, char *buffer, int nbytes,
+        KeySym *keysym, XComposeStatus *status)
 {
     unsigned int modifiers;
     KeySym symbol;
@@ -632,8 +613,7 @@ XLookupString (event, buffer, nbytes, keysym, status)
 }
 
 static void
-_XFreeKeyBindings (dpy)
-    Display *dpy;
+_XFreeKeyBindings(Display *dpy)
 {
     register struct _XKeytrans *p, *np;
 
@@ -701,9 +681,7 @@ XRebindKeysym (dpy, keysym, mlist, nm, str, nbytes)
 }
 
 unsigned
-_XKeysymToModifiers(dpy,ks)
-    Display *dpy;
-    KeySym ks;
+_XKeysymToModifiers(Display *dpy, KeySym ks)
 {
     CARD8 code,mods;
     register KeySym *kmax;
@@ -740,9 +718,7 @@ _XKeysymToModifiers(dpy,ks)
  * can't map some keysym to a modifier.
  */
 static void
-ComputeMaskFromKeytrans(dpy, p)
-    Display *dpy;
-    register struct _XKeytrans *p;
+ComputeMaskFromKeytrans(Display *dpy, register struct _XKeytrans *p)
 {
     register int i;
 

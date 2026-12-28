@@ -27,8 +27,7 @@ __weak_alias(max_error,Max_error);
 int Max_error = 5;
 extern int max_error;
 
-void start(test_nr)
-int test_nr;
+void start(int test_nr)
 {
   char buf[64];
   int i;
@@ -86,8 +85,7 @@ int name_max(char *path)
 }
 
 
-void rm_rf_dir(test_nr)
-int test_nr;
+void rm_rf_dir(int test_nr)
 {
   char buf[128];
 
@@ -95,8 +93,7 @@ int test_nr;
   if (system_p(buf) != 0) printf("Warning: system(\"%s\") failed\n", buf);
 }
 
-void rm_rf_ppdir(test_nr)
-int test_nr;
+void rm_rf_ppdir(int test_nr)
 {
 /* Attempt to remove everything in the test directory (== the current dir). */
 
@@ -124,7 +121,7 @@ void e_f(char *file, int line, int n)
   errno = err_number;	
 }
 
-void cleanup()
+void cleanup(void)
 {
   if (chdir("..") == 0 && common_test_nr != -1) rm_rf_dir(common_test_nr);
 }
@@ -147,7 +144,7 @@ void fail_printf(const char *file, const char *func, int line,
 	em(line, buf);
 }
 
-void quit()
+void quit(void)
 {
   cleanup();
   if (errct == 0) {

@@ -3,7 +3,7 @@
 int f(unsigned int);
 
 void
-should_fail()
+should_fail(void)
 {
 
 	f(0x7fffffffffffffffLL);

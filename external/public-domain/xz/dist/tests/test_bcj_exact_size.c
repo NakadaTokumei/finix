@@ -16,7 +16,7 @@
 
 
 /// Something to be compressed
-static const uint8_t in[16] = "0123456789ABCDEF";
+static const uint8_t in[16] __attribute__((__nonstring__)) = "0123456789ABCDEF";
 
 /// in[] after compression
 static uint8_t compressed[1024];

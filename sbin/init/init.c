@@ -127,7 +127,7 @@ static void badsys(int);
  * The following at least guarantees that the return type of (*state_t)()
  * is sufficiently wide to hold a function pointer.
  */
-typedef long (*state_func_t)(void);
+typedef void (*state_func_t)(void);
 typedef state_func_t (*state_t)(void);
 
 #define	DEATH		'd'

@@ -40,7 +40,7 @@ char assumption_2[sizeof(su_int)*CHAR_BIT == 32] = {0};
 char assumption_3[sizeof(long double)*CHAR_BIT == 128] = {0};
 #endif
 
-int main()
+int main(void)
 {
 #if HAS_80_BIT_LONG_DOUBLE
     if (test__fixunsxfsi(0.0, 0))

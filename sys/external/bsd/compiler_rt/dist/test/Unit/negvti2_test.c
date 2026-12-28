@@ -44,7 +44,7 @@ int test__negvti2(ti_int a)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__negvti2(0))

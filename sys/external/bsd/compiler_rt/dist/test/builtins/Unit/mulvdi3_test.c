@@ -29,7 +29,7 @@ int test__mulvdi3(di_int a, di_int b, di_int expected)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
     if (test__mulvdi3(0, 0, 0))
         return 1;

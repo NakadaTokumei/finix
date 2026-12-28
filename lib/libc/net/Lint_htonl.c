@@ -10,8 +10,7 @@
 
 /*ARGSUSED*/
 uint32_t
-htonl(host32)
-	uint32_t host32;
+htonl(uint32_t host32)
 {
 	return (0);
 }

@@ -1259,9 +1259,7 @@ v_key(SCR *sp, VICMD *vp, int events_ok, u_int32_t ec_flags)
  *	Log the contents of the command structure.
  */
 static void
-v_comlog(sp, vp)
-	SCR *sp;
-	VICMD *vp;
+v_comlog(SCR *sp, VICMD *vp)
 {
 	vtrace(sp, "vcmd: "WC, vp->key);
 	if (F_ISSET(vp, VC_BUFFER))

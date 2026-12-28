@@ -198,17 +198,17 @@ const char *ordernames[] = {
 };
 
 /* forward definitions for comparison functions */
-static int compare_cpu(struct proc **, struct proc **);
-static int compare_prio(struct proc **, struct proc **);
-static int compare_res(struct proc **, struct proc **);
-static int compare_size(struct proc **, struct proc **);
-static int compare_state(struct proc **, struct proc **);
-static int compare_time(struct proc **, struct proc **);
-static int compare_pid(struct proc **, struct proc **);
-static int compare_command(struct proc **, struct proc **);
-static int compare_username(struct proc **, struct proc **);
+static int compare_cpu(const void *, const void *);
+static int compare_prio(const void *, const void *);
+static int compare_res(const void *, const void *);
+static int compare_size(const void *, const void *);
+static int compare_state(const void *, const void *);
+static int compare_time(const void *, const void *);
+static int compare_pid(const void *, const void *);
+static int compare_command(const void *, const void *);
+static int compare_username(const void *, const void *);
 
-int (*proc_compares[])(struct proc **, struct proc **) = {
+int (*proc_compares[])(const void *, const void *) = {
 	compare_cpu,
 	compare_prio,
 	compare_res,
@@ -225,9 +225,9 @@ static char *format_next_lwp(caddr_t, char *(*)(int));
 static char *format_next_proc(caddr_t, char *(*)(int));
 
 static caddr_t get_proc_info(struct system_info *, struct process_select *,
-			     int (*)(struct proc **, struct proc **));
+			     int (*)(const void *, const void *));
 static caddr_t get_lwp_info(struct system_info *, struct process_select *,
-			    int (*)(struct proc **, struct proc **));
+			    int (*)(const void *, const void *));
 
 /* these are for keeping track of the proc array */
 
@@ -310,8 +310,7 @@ get_command(const struct process_select *sel, struct kinfo_proc2 *pp)
 }
 
 int
-machine_init(statics)
-	struct statics *statics;
+machine_init(struct statics *statics)
 {
 	int pagesize;
 	int mib[2];
@@ -602,7 +601,7 @@ get_process_info(struct system_info *si, struct process_select *sel, int c)
 
 static caddr_t
 get_proc_info(struct system_info *si, struct process_select *sel,
-	      int (*compare)(struct proc **, struct proc **))
+	      int (*compare)(const void *, const void *))
 {
 	int i;
 	int total_procs;
@@ -684,7 +683,7 @@ get_proc_info(struct system_info *si, struct process_select *sel,
 	/* if requested, sort the "interesting" processes */
 	if (compare != NULL) {
 		qsort((char *)pref, active_procs, sizeof(struct kinfo_proc2 *), 
-		    (int (*)(const void *, const void *))compare);
+		    compare);
 	}
 
 	/* remember active and total counts */
@@ -700,7 +699,7 @@ get_proc_info(struct system_info *si, struct process_select *sel,
 
 static caddr_t
 get_lwp_info(struct system_info *si, struct process_select *sel,
-	     int (*compare)(struct proc **, struct proc **))
+	     int (*compare)(const void *, const void *))
 {
 	int i;
 	int total_lwps;
@@ -796,7 +795,7 @@ get_lwp_info(struct system_info *si, struct process_select *sel,
 	/* if requested, sort the "interesting" threads */
 	if (compare != NULL) {
 		qsort((char *)lref, active_lwps, sizeof(struct kinfo_lwp *),
-		    (int (*)(const void *, const void *))compare);
+		    compare);
 	}
 
 	/* remember active and total counts */
@@ -1034,15 +1033,14 @@ static int sorted_state[] = {
 /* compare_cpu - the comparison function for sorting by CPU percentage */
 
 static int
-compare_cpu(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_cpu(const void *pp1, const void *pp2)
 {
 	int result;
 	pctcpu lresult;
 
 	if (threadmode) {
-		struct kinfo_lwp *p1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *p2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *p1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *p2 = *(struct kinfo_lwp * const *) pp2;
 
 		ORDERKEY_PCTCPU(l_)
 		ORDERKEY_CPTICKS(l_)
@@ -1050,8 +1048,8 @@ compare_cpu(pp1, pp2)
 		ORDERKEY_PRIO(l_)
 		return result;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 
 		ORDERKEY_PCTCPU(p_)
 		ORDERKEY_CPTICKS(p_)
@@ -1068,15 +1066,14 @@ compare_cpu(pp1, pp2)
 /* compare_prio - the comparison function for sorting by process priority */
 
 static int
-compare_prio(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_prio(const void *pp1, const void *pp2)
 {
 	int result;
 	pctcpu lresult;
 
 	if (threadmode) {
-		struct kinfo_lwp *p1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *p2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *p1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *p2 = *(struct kinfo_lwp * const *) pp2;
 
 		ORDERKEY_PRIO(l_)
 		ORDERKEY_PCTCPU(l_)
@@ -1084,8 +1081,8 @@ compare_prio(pp1, pp2)
 		ORDERKEY_STATE(l_)
 		return result;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 
 		ORDERKEY_PRIO(p_)
 		ORDERKEY_PCTCPU(p_)
@@ -1102,15 +1099,14 @@ compare_prio(pp1, pp2)
 /* compare_res - the comparison function for sorting by resident set size */
 
 static int
-compare_res(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_res(const void *pp1, const void *pp2)
 {
 	int result;
 	pctcpu lresult;
 
 	if (threadmode) {
-		struct kinfo_lwp *p1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *p2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *p1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *p2 = *(struct kinfo_lwp * const *) pp2;
 
 		ORDERKEY_PCTCPU(l_)
 		ORDERKEY_CPTICKS(l_)
@@ -1118,8 +1114,8 @@ compare_res(pp1, pp2)
 		ORDERKEY_PRIO(l_)
 		return result;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 
 		ORDERKEY_RSSIZE
 		ORDERKEY_MEM
@@ -1134,67 +1130,63 @@ compare_res(pp1, pp2)
 }
 
 static int
-compare_pid(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_pid(const void *pp1, const void *pp2)
 {
 	if (threadmode) {
-		struct kinfo_lwp *l1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *l2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *l1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *l2 = *(struct kinfo_lwp * const *) pp2;
 		struct kinfo_proc2 *p1 = proc_from_thread(l1);
 		struct kinfo_proc2 *p2 = proc_from_thread(l2);
 		return p2->p_pid - p1->p_pid;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 		return p2->p_pid - p1->p_pid;
 	}
 }
 
 static int
-compare_command(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_command(const void *pp1, const void *pp2)
 {
 	if (threadmode) {
-		struct kinfo_lwp *l1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *l2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *l1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *l2 = *(struct kinfo_lwp * const *) pp2;
 		struct kinfo_proc2 *p1 = proc_from_thread(l1);
 		struct kinfo_proc2 *p2 = proc_from_thread(l2);
 		return strcmp(p2->p_comm, p1->p_comm);
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 		return strcmp(p2->p_comm, p1->p_comm);
 	}
 }
 
 static int
-compare_username(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_username(const void *pp1, const void *pp2)
 {
 	if (threadmode) {
-		struct kinfo_lwp *l1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *l2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *l1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *l2 = *(struct kinfo_lwp * const *) pp2;
 		struct kinfo_proc2 *p1 = proc_from_thread(l1);
 		struct kinfo_proc2 *p2 = proc_from_thread(l2);
 		return strcmp(p2->p_login, p1->p_login);
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 		return strcmp(p2->p_login, p1->p_login);
 	}
 }
 /* compare_size - the comparison function for sorting by total memory usage */
 
 static int
-compare_size(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_size(const void *pp1, const void *pp2)
 {
 	int result;
 	pctcpu lresult;
 
 	if (threadmode) {
-		struct kinfo_lwp *p1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *p2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *p1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *p2 = *(struct kinfo_lwp * const *) pp2;
 
 		ORDERKEY_PCTCPU(l_)
 		ORDERKEY_CPTICKS(l_)
@@ -1202,8 +1194,8 @@ compare_size(pp1, pp2)
 		ORDERKEY_PRIO(l_)
 		return result;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 
 		ORDERKEY_MEM
 		ORDERKEY_RSSIZE
@@ -1220,15 +1212,14 @@ compare_size(pp1, pp2)
 /* compare_state - the comparison function for sorting by process state */
 
 static int
-compare_state(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_state(const void *pp1, const void *pp2)
 {
 	int result;
 	pctcpu lresult;
 
 	if (threadmode) {
-		struct kinfo_lwp *p1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *p2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *p1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *p2 = *(struct kinfo_lwp * const *) pp2;
 
 		ORDERKEY_STATE(l_)
 		ORDERKEY_PCTCPU(l_)
@@ -1236,8 +1227,8 @@ compare_state(pp1, pp2)
 		ORDERKEY_PRIO(l_)
 		return result;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 
 		ORDERKEY_STATE(p_)
 		ORDERKEY_PCTCPU(p_)
@@ -1254,15 +1245,14 @@ compare_state(pp1, pp2)
 /* compare_time - the comparison function for sorting by total CPU time */
 
 static int
-compare_time(pp1, pp2)
-	struct proc **pp1, **pp2;
+compare_time(const void *pp1, const void *pp2)
 {
 	int result;
 	pctcpu lresult;
 
 	if (threadmode) {
-		struct kinfo_lwp *p1 = *(struct kinfo_lwp **) pp1;
-		struct kinfo_lwp *p2 = *(struct kinfo_lwp **) pp2;
+		struct kinfo_lwp *p1 = *(struct kinfo_lwp * const *) pp1;
+		struct kinfo_lwp *p2 = *(struct kinfo_lwp * const *) pp2;
 
 		ORDERKEY_CPTICKS(l_)
 		ORDERKEY_PCTCPU(l_)
@@ -1270,8 +1260,8 @@ compare_time(pp1, pp2)
 		ORDERKEY_PRIO(l_)
 		return result;
 	} else {
-		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 **) pp1;
-		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 **) pp2;
+		struct kinfo_proc2 *p1 = *(struct kinfo_proc2 * const *) pp1;
+		struct kinfo_proc2 *p2 = *(struct kinfo_proc2 * const *) pp2;
 
 		ORDERKEY_CPTICKS(p_)
 		ORDERKEY_PCTCPU(p_)
@@ -1297,8 +1287,7 @@ compare_time(pp1, pp2)
  */
 
 int
-proc_owner(pid)
-	int pid;
+proc_owner(int pid)
 {
 	int cnt;
 	struct kinfo_proc2 **prefp;
@@ -1327,12 +1316,8 @@ proc_owner(pid)
  */
 
 static void
-percentages64(cnt, out, new, old, diffs)
-	int cnt;
-	int *out;
-	u_int64_t *new;
-	u_int64_t *old;
-	u_int64_t *diffs;
+percentages64(int cnt, int *out, u_int64_t *new, u_int64_t *old,
+        u_int64_t *diffs)
 {
 	int i;
 	u_int64_t change;

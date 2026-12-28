@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 void *
-alloca(size)
-	size_t size;
+alloca(size_t size)
 {
 	return (0);
 }

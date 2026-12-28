@@ -1188,7 +1188,7 @@ dowait(int flags, struct job *job)
 #ifdef SYSV
 STATIC int gotsigchild;
 
-STATIC int onsigchild() {
+STATIC int onsigchild(void) {
 	gotsigchild = 1;
 }
 #endif

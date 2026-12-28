@@ -10,6 +10,7 @@ TOP=		${NETBSDSRCDIR}/external/gpl3/binutils
 PROG=		gprof
 SRCS=		${G_gprof_OBJECTS:.o=.c}
 CPPFLAGS+=	-I${.CURDIR}/arch/${BINUTILS_MACHINE_ARCH}
+CWARNFLAGS.clang+=	-Wno-deprecated-non-prototype
 
 PROGDPLIBS+=	bfd	${TOP}/${BFDSUBDIR}/libbfd
 PROGDPLIBS+=	iberty	${TOP}/${BFDSUBDIR}/libiberty

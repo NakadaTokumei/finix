@@ -1,4 +1,4 @@
-#	$NetBSD: Makefile,v 1.33 2015/01/29 20:41:33 joerg Exp $
+# Auto-generated for Clang 23.1.8 by gen-llvm23-bsd-makefiles.py
 
 PROG_CXX=	clang
 NOMAN=		yes
@@ -6,105 +6,129 @@ NOMAN=		yes
 .if !defined(HOSTPROG)
 SYMLINKS+=	clang ${BINDIR}/clang++
 SYMLINKS+=	clang ${BINDIR}/clang-cpp
-
-# if defined(__MINIX)
 SYMLINKS+=	clang ${BINDIR}/cc
 SYMLINKS+=	clang ${BINDIR}/c++
 SYMLINKS+=	clang ${BINDIR}/cpp
-# endif # defined(__MINIX)
 .endif
 
 .include <bsd.init.mk>
 
-.PATH: ${CLANG_SRCDIR}/tools/driver
+.PATH: ${.PARSEDIR} ${CLANG_SRCDIR}/tools/driver
 
-SRCS=	driver.cpp \
+SRCS=	clang-driver.cpp \
+	driver.cpp \
 	cc1_main.cpp \
-	cc1as_main.cpp
+	cc1as_main.cpp \
+	cc1gen_reproducer_main.cpp
 
 CLANG_LIBS+= \
 	clangFrontendTool \
-	clangFrontend \
-	clangARCMigrate \
 	clangStaticAnalyzerFrontend \
 	clangStaticAnalyzerCheckers \
 	clangStaticAnalyzerCore \
+	clangRewriteFrontend \
+	clangExtractAPI \
+	clangInstallAPI \
+	clangCrossTU \
 	clangDriver \
-	clangSerialization \
+	clangScalableStaticAnalysisSourceTransformation \
+	clangToolingCore \
+	clangRewrite \
+	clangScalableStaticAnalysisFrontend \
+	clangScalableStaticAnalysisAnalyses \
+	clangScalableStaticAnalysisCore \
+	clangUnifiedSymbolResolution \
+	clangDependencyScanning \
 	clangCodeGen \
+	clangFrontend \
+	clangSerialization \
 	clangParse \
 	clangSema \
+	clangSupport \
+	clangOptions \
 	clangEdit \
+	clangAnalysisLifetimeSafety \
 	clangAnalysis \
-	clangFrontendRewrite \
-	clangRewrite \
+	clangASTMatchers \
 	clangAST \
 	clangLex \
+	clangAPINotes \
 	clangBasic
 
 LLVM_LIBS+= \
-	ObjCARC \
+	X86TargetMCA \
+	X86CodeGen \
+	X86AsmParser \
+	X86Desc \
+	X86Info \
+	WindowsDriver \
+	TextAPIBinaryReader \
+	ScalarOpts \
+	Option \
+	ObjCARCOpts \
+	MCDisassembler \
+	MCA \
+	LTO \
+	Plugins \
+	Passes \
+	IRPrinter \
+	HipStdPar \
+	GlobalISel \
+	SelectionDAG \
+	FrontendDriver \
+	Extensions \
+	Coverage \
+	Coroutines \
 	ipo \
+	Vectorize \
+	SandboxIR \
+	Linker \
+	Instrumentation \
+	InstCombine \
+	FrontendOpenMP \
+	FrontendOffloading \
+	ObjectYAML \
+	FrontendDirective \
+	FrontendAtomic \
+	CFGuard \
+	AsmPrinter \
+	CodeGen \
+	Target \
+	CodeGenTypes \
+	CGData \
+	BitWriter \
+	AggressiveInstCombine \
+	TransformUtils \
+	Analysis \
+	ProfileData \
+	Symbolize \
+	DebugInfoPDB \
+	DebugInfoMSF \
+	DebugInfoCodeView \
+	DebugInfoGSYM \
+	DebugInfoBTF \
+	DebugInfoDWARF \
+	Object \
+	TextAPI \
+	MCParser \
+	MC \
+	DebugInfoDWARFLowLevel \
 	IRReader \
 	AsmParser \
 	BitReader \
-	BitWriter \
-	AArch64CodeGen \
-	AArch64TargetInfo \
-	AArch64AsmParser \
-	AArch64MCTargetDesc \
-	AArch64AsmPrinter \
-	AArch64Utils \
-	ARMCodeGen \
-	ARMTargetInfo \
-	ARMMCTargetDesc \
-	ARMAsmParser \
-	ARMAsmPrinter \
-	MipsCodeGen \
-	MipsTargetInfo \
-	MipsAsmPrinter \
-	MipsAsmParser \
-	MipsMCTargetDesc \
-	PowerPCCodeGen \
-	PowerPCTargetInfo \
-	PowerPCMCTargetDesc \
-	PowerPCAsmParser \
-	PowerPCAsmPrinter \
-	SparcCodeGen \
-	SparcTargetInfo \
-	SparcMCTargetDesc \
-	SparcAsmParser \
-	SparcAsmPrinter \
-	X86CodeGen \
-	X86MCTargetDesc \
-	X86TargetInfo \
-	X86Utils \
-	X86AsmParser \
-	X86AsmPrinter \
-	SelectionDAG \
-	AsmPrinter \
-	CodeGen \
-	Vectorize \
-	Target \
-	InstCombine \
-	Instrumentation \
-	ScalarOpts \
-	ProfileData \
-	Analysis \
-	MCDisassembler \
-	MCParser \
-	MC \
-	Object \
-	Linker \
-	TransformsUtils \
-	ipa \
-	IR \
-	Option \
-	Support
+	FrontendHLSL \
+	ABI \
+	Core \
+	Remarks \
+	BitstreamReader \
+	BinaryFormat \
+	TargetParser \
+	Support \
+	Demangle
 
+LDADD+=	-Wl,--start-group
 .include "${.PARSEDIR}/../../link.mk"
-
-LDADD+=	-lz
+LDADD+=	-Wl,--end-group -lz
 .if !defined(HOSTPROG)
 DPADD+=	${LIBZ}
 .endif

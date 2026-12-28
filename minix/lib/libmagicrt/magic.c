@@ -239,7 +239,7 @@ PRIVATE int magic_reentrant = 1;
 /*===========================================================================*
  *      	            _magic_vars_addr                        *
  *===========================================================================*/
-void *_magic_vars_addr()
+void *_magic_vars_addr(void)
 {
     return _magic_vars;
 }
@@ -247,7 +247,7 @@ void *_magic_vars_addr()
 /*===========================================================================*
  *      	            _magic_vars_size                        *
  *===========================================================================*/
-size_t _magic_vars_size()
+size_t _magic_vars_size(void)
 {
     return sizeof(struct _magic_vars_t);
 }
@@ -322,7 +322,7 @@ PUBLIC void __dead magic_assert_failed(const char *assertion, const char *file,
 /*===========================================================================*
  *                         magic_get_sys_pagesize                            *
  *===========================================================================*/
-PUBLIC unsigned long magic_get_sys_pagesize()
+PUBLIC unsigned long magic_get_sys_pagesize(void)
 {
     if(!magic_sys_pagesize) {
         magic_sys_pagesize = SYS_PAGESIZE;
@@ -385,7 +385,7 @@ PUBLIC void magic_mpdesc_set_lock_primitives(magic_lock_t lock,
 /*===========================================================================*
  *                            magic_types_init                               *
  *===========================================================================*/
-PRIVATE void magic_types_init()
+PRIVATE void magic_types_init(void)
 {
     static struct _magic_type _magic_void_ptr_type_buff;
     static struct _magic_type _magic_void_array_type_buff;
@@ -529,7 +529,7 @@ PUBLIC int magic_check_dfunction(struct _magic_dfunction *dfunction, int flags)
 /*===========================================================================*
  *                          magic_check_dfunctions                           *
  *===========================================================================*/
-PUBLIC int magic_check_dfunctions()
+PUBLIC int magic_check_dfunctions(void)
 {
     int magic_dfunctions_found = 0;
     struct _magic_dfunction* dfunction = NULL;
@@ -557,7 +557,7 @@ PUBLIC int magic_check_dfunctions()
 /*===========================================================================*
  *                       magic_check_dfunctions_safe                         *
  *===========================================================================*/
-PUBLIC int magic_check_dfunctions_safe()
+PUBLIC int magic_check_dfunctions_safe(void)
 {
     int ret;
     MAGIC_DFUNCTION_LOCK();
@@ -577,7 +577,7 @@ PUBLIC void magic_print_dfunction(struct _magic_dfunction *dfunction)
 /*===========================================================================*
  *                         magic_print_dfunctions                            *
  *===========================================================================*/
-PUBLIC void magic_print_dfunctions()
+PUBLIC void magic_print_dfunctions(void)
 {
     int magic_dfunctions_found = 0;
     struct _magic_dfunction* dfunction;
@@ -597,7 +597,7 @@ PUBLIC void magic_print_dfunctions()
 /*===========================================================================*
  *                      magic_print_dfunctions_safe                          *
  *===========================================================================*/
-PUBLIC void magic_print_dfunctions_safe()
+PUBLIC void magic_print_dfunctions_safe(void)
 {
     MAGIC_DFUNCTION_LOCK();
     magic_print_dfunctions();
@@ -625,7 +625,7 @@ PUBLIC void magic_print_dsindex(struct _magic_dsindex *dsindex)
 /*===========================================================================*
  *                         magic_print_dsindexes                             *
  *===========================================================================*/
-PUBLIC void magic_print_dsindexes()
+PUBLIC void magic_print_dsindexes(void)
 {
     int i;
     struct _magic_dsindex* dsindex;
@@ -691,7 +691,7 @@ PUBLIC int magic_check_dsentry(struct _magic_dsentry *dsentry, int flags)
 /*===========================================================================*
  *                          magic_check_dsentries                            *
  *===========================================================================*/
-PUBLIC int magic_check_dsentries()
+PUBLIC int magic_check_dsentries(void)
 {
     struct _magic_dsentry *prev_dsentry, *dsentry;
     struct _magic_sentry* sentry;
@@ -709,7 +709,7 @@ PUBLIC int magic_check_dsentries()
 /*===========================================================================*
  *                       magic_check_dsentries_safe                          *
  *===========================================================================*/
-PUBLIC int magic_check_dsentries_safe()
+PUBLIC int magic_check_dsentries_safe(void)
 {
     int ret;
     MAGIC_DSENTRY_LOCK();
@@ -729,7 +729,7 @@ PUBLIC void magic_print_dsentry(struct _magic_dsentry *dsentry)
 /*===========================================================================*
  *                         magic_print_dsentries                             *
  *===========================================================================*/
-PUBLIC void magic_print_dsentries()
+PUBLIC void magic_print_dsentries(void)
 {
     struct _magic_dsentry *prev_dsentry, *dsentry;
     struct _magic_sentry* sentry;
@@ -747,7 +747,7 @@ PUBLIC void magic_print_dsentries()
 /*===========================================================================*
  *                       magic_print_dsentries_safe                          *
  *===========================================================================*/
-PUBLIC void magic_print_dsentries_safe()
+PUBLIC void magic_print_dsentries_safe(void)
 {
     MAGIC_DSENTRY_LOCK();
     magic_print_dsentries();
@@ -786,7 +786,7 @@ PUBLIC void magic_print_sodesc(struct _magic_sodesc *sodesc)
 /*===========================================================================*
  *                         magic_print_sodescs                               *
  *===========================================================================*/
-PUBLIC void magic_print_sodescs()
+PUBLIC void magic_print_sodescs(void)
 {
     int magic_sodescs_found = 0;
     struct _magic_sodesc* sodesc;
@@ -813,7 +813,7 @@ PUBLIC void magic_print_dsodesc(struct _magic_dsodesc *dsodesc)
 /*===========================================================================*
  *                         magic_print_dsodescs                              *
  *===========================================================================*/
-PUBLIC void magic_print_dsodescs()
+PUBLIC void magic_print_dsodescs(void)
 {
     int magic_dsodescs_found = 0;
     struct _magic_dsodesc* dsodesc;
@@ -832,7 +832,7 @@ PUBLIC void magic_print_dsodescs()
 /*===========================================================================*
  *                       magic_print_dsodescs_safe                           *
  *===========================================================================*/
-PUBLIC void magic_print_dsodescs_safe()
+PUBLIC void magic_print_dsodescs_safe(void)
 {
     MAGIC_DSODESC_LOCK();
     magic_print_dsodescs();
@@ -1308,7 +1308,7 @@ PUBLIC void magic_print_function(struct _magic_function *function)
 /*===========================================================================*
  *                         magic_print_functions                             *
  *===========================================================================*/
-PUBLIC void magic_print_functions()
+PUBLIC void magic_print_functions(void)
 {
     int i;
     struct _magic_function* function;
@@ -1332,7 +1332,7 @@ PUBLIC void magic_print_type(const struct _magic_type* type)
 /*===========================================================================*
  *                           magic_print_types                               *
  *===========================================================================*/
-PUBLIC void magic_print_types()
+PUBLIC void magic_print_types(void)
 {
     int i;
     struct _magic_type* type;
@@ -1356,7 +1356,7 @@ PUBLIC void magic_type_str_set_print_style(const int style)
 /*===========================================================================*
  *                      magic_type_str_get_print_style                       *
  *===========================================================================*/
-PUBLIC int magic_type_str_get_print_style()
+PUBLIC int magic_type_str_get_print_style(void)
 {
     return magic_type_str_print_style;
 }

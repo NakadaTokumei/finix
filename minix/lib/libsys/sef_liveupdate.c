@@ -38,7 +38,9 @@ int sef_lu_handle_state_data(endpoint_t src_e, int state,
 
 /* Debug. */
 EXTERN char* sef_debug_header(void);
+#if SEF_LU_DEBUG
 static int sef_lu_debug_cycle = 0;
+#endif
 
 /* Information about SELF. */
 EXTERN endpoint_t sef_self_endpoint;
@@ -98,7 +100,9 @@ int do_sef_lu_request(message *m_ptr)
   int r, state, flags, is_valid_state;
   cp_grant_id_t rs_state_data_gid;
 
+#if SEF_LU_DEBUG
   sef_lu_debug_cycle = 0;
+#endif
   state = m_ptr->m_rs_update.state;
   flags = m_ptr->m_rs_update.flags;
   rs_state_data_gid = m_ptr->m_rs_update.state_data_gid;

@@ -119,7 +119,7 @@ int main(void)
 /*===========================================================================*
  *			       sef_local_startup			     *
  *===========================================================================*/
-static void sef_local_startup()
+static void sef_local_startup(void)
 {
   /* Register init callbacks. */
   sef_setcb_init_fresh(sef_cb_init_fresh);
@@ -205,7 +205,7 @@ static ssize_t printer_write(devminor_t UNUSED(minor), u64_t UNUSED(position),
 /*===========================================================================*
  *				output_done				     *
  *===========================================================================*/
-static void output_done()
+static void output_done(void)
 {
 /* Previous chunk of printing is finished.  Continue if OK and more.
  * Otherwise, reply to caller (FS).
@@ -279,7 +279,7 @@ static int do_probe(void)
 /*===========================================================================*
  *				do_initialize				     *
  *===========================================================================*/
-static void do_initialize()
+static void do_initialize(void)
 {
 /* Set global variables and initialize the printer. */
   if(sys_outb(port_base + 2, INIT_PRINTER) != OK) {
@@ -319,7 +319,7 @@ static int printer_open(devminor_t UNUSED(minor), int UNUSED(access),
 /*==========================================================================*
  *		    	      prepare_output				    *
  *==========================================================================*/
-static void prepare_output()
+static void prepare_output(void)
 {
 /* Start next chunk of printer output. Fetch the data from user space. */
   int s;

@@ -73,7 +73,7 @@ static void nr_nil(unsigned char *line, int brk);
 
 static struct nr_req {
 	char *nm;			/* nroff request */
-	void (*fun)();			/* processing function */
+	void (*fun)(unsigned char *, int);	/* processing function */
 } NrReqt[] = {
 	{ "\\\"",	nr_nil },	/* backslash-quote */
 	{ "^#",		nr_UL  },

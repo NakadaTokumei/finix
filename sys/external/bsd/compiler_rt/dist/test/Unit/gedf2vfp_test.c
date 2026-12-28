@@ -31,7 +31,7 @@ int test__gedf2vfp(double a, double b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__gedf2vfp(0.0, 0.0))

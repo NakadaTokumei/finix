@@ -1,19 +1,29 @@
-#	$NetBSD: Makefile,v 1.5 2014/08/10 17:34:22 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMTableGen
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/TableGen
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/TableGen
 
-SRCS+=	Error.cpp \
+SRCS+= \
+	DetailedRecordsBackend.cpp \
+	Error.cpp \
+	JSONBackend.cpp \
 	Main.cpp \
+	Parser.cpp \
 	Record.cpp \
 	SetTheory.cpp \
 	StringMatcher.cpp \
+	StringToOffsetTable.cpp \
 	TableGenBackend.cpp \
+	TableGenBackendSkeleton.cpp \
 	TGLexer.cpp \
-	TGParser.cpp
+	TGParser.cpp \
+	TGTimer.cpp
+
+# LLVM LINK_COMPONENTS: Support
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

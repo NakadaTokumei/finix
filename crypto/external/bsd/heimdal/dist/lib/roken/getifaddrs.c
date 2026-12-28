@@ -1298,7 +1298,7 @@ print_ifaddrs(struct ifaddrs *x)
 }
 
 int
-main()
+main(void)
 {
     struct ifaddrs *a = NULL, *b;
     getifaddrs2(&a, AF_INET, SIOCGIFCONF, SIOCGIFFLAGS, sizeof(struct ifreq));

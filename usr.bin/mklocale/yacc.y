@@ -261,9 +261,7 @@ int debug = 0;
 FILE *ofile;
 
 int
-main(ac, av)
-	int ac;
-	char *av[];
+main(int ac, char *av[])
 {
     int x;
     const char *locale_type;
@@ -323,7 +321,7 @@ main(ac, av)
 }
 
 void
-usage()
+usage(void)
 {
     fprintf(stderr,
 	"usage: mklocale [-d] [-o output] [-t type] [source]\n");
@@ -332,8 +330,7 @@ usage()
 }
 
 int
-yyerror(s)
-	const char *s;
+yyerror(const char *s)
 {
     fprintf(stderr, "%s\n", s);
 
@@ -341,8 +338,7 @@ yyerror(s)
 }
 
 void *
-xmalloc(sz)
-	unsigned int sz;
+xmalloc(unsigned int sz)
 {
     void *r = malloc(sz);
     if (!r) {
@@ -353,8 +349,7 @@ xmalloc(sz)
 }
 
 u_int32_t *
-xlalloc(sz)
-	unsigned int sz;
+xlalloc(unsigned int sz)
 {
     u_int32_t *r = (u_int32_t *)malloc(sz * sizeof(u_int32_t));
     if (!r) {
@@ -365,9 +360,7 @@ xlalloc(sz)
 }
 
 u_int32_t *
-xrelalloc(old, sz)
-	u_int32_t *old;
-	unsigned int sz;
+xrelalloc(u_int32_t *old, unsigned int sz)
 {
     u_int32_t *r = (u_int32_t *)realloc((char *)old,
 						sz * sizeof(u_int32_t));
@@ -379,10 +372,7 @@ xrelalloc(old, sz)
 }
 
 void
-set_map(map, list, flag)
-	rune_map *map;
-	rune_list *list;
-	u_int32_t flag;
+set_map(rune_map *map, rune_list *list, u_int32_t flag)
 {
     list->map &= charsetmask;
     list->map |= charsetbits;
@@ -394,9 +384,7 @@ set_map(map, list, flag)
 }
 
 void
-set_digitmap(map, list)
-	rune_map *map;
-	rune_list *list;
+set_digitmap(rune_map *map, rune_list *list)
 {
     __nbrune_t i;
 
@@ -416,10 +404,7 @@ set_digitmap(map, list)
 }
 
 void
-add_map(map, list, flag)
-	rune_map *map;
-	rune_list *list;
-	u_int32_t flag;
+add_map(rune_map *map, rune_list *list, u_int32_t flag)
 {
     __nbrune_t i;
     rune_list *lr = 0;
@@ -625,7 +610,7 @@ add_map(map, list, flag)
 }
 
 void
-dump_tables()
+dump_tables(void)
 {
     int x, n;
     rune_list *list;

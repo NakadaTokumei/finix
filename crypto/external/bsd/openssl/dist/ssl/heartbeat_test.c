@@ -268,7 +268,7 @@ static int honest_payload_size(unsigned char payload_buf[])
 # define EXECUTE_HEARTBEAT_TEST()\
   EXECUTE_TEST(execute_heartbeat, tear_down)
 
-static int test_dtls1_not_bleeding()
+static int test_dtls1_not_bleeding(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(dtls);
     /* Three-byte pad at the beginning for type and payload length */
@@ -285,7 +285,7 @@ static int test_dtls1_not_bleeding()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_dtls1_not_bleeding_empty_payload()
+static int test_dtls1_not_bleeding_empty_payload(void)
 {
     int payload_buf_len;
 
@@ -307,7 +307,7 @@ static int test_dtls1_not_bleeding_empty_payload()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_dtls1_heartbleed()
+static int test_dtls1_heartbleed(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(dtls);
     /* Three-byte pad at the beginning for type and payload length */
@@ -321,7 +321,7 @@ static int test_dtls1_heartbleed()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_dtls1_heartbleed_empty_payload()
+static int test_dtls1_heartbleed_empty_payload(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(dtls);
     /*
@@ -340,7 +340,7 @@ static int test_dtls1_heartbleed_empty_payload()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_dtls1_heartbleed_excessive_plaintext_length()
+static int test_dtls1_heartbleed_excessive_plaintext_length(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(dtls);
     /*
@@ -359,7 +359,7 @@ static int test_dtls1_heartbleed_excessive_plaintext_length()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_tls1_not_bleeding()
+static int test_tls1_not_bleeding(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(tls);
     /* Three-byte pad at the beginning for type and payload length */
@@ -376,7 +376,7 @@ static int test_tls1_not_bleeding()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_tls1_not_bleeding_empty_payload()
+static int test_tls1_not_bleeding_empty_payload(void)
 {
     int payload_buf_len;
 
@@ -398,7 +398,7 @@ static int test_tls1_not_bleeding_empty_payload()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_tls1_heartbleed()
+static int test_tls1_heartbleed(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(tls);
     /* Three-byte pad at the beginning for type and payload length */
@@ -412,7 +412,7 @@ static int test_tls1_heartbleed()
     EXECUTE_HEARTBEAT_TEST();
 }
 
-static int test_tls1_heartbleed_empty_payload()
+static int test_tls1_heartbleed_empty_payload(void)
 {
     SETUP_HEARTBEAT_TEST_FIXTURE(tls);
     /*

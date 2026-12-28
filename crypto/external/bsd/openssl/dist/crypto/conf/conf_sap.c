@@ -92,7 +92,7 @@ void OPENSSL_config(const char *config_name)
                                CONF_MFLAGS_IGNORE_MISSING_FILE);
 }
 
-void OPENSSL_no_config()
+void OPENSSL_no_config(void)
 {
     openssl_configured = 1;
 }

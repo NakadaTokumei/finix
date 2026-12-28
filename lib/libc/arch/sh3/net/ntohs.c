@@ -43,8 +43,7 @@
 /* hostorder = ntohs(netorder) */
 #if BYTE_ORDER == LITTLE_ENDIAN
 u_int16_t
-ntohs(x)
-	u_int16_t x;
+ntohs(u_int16_t x)
 {
 	__asm("swap.b %1, %0" : "=r" (x) :  "r" (x));
 	return x;

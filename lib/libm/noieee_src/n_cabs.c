@@ -170,23 +170,20 @@ hypot(double x, double y)
 struct complex { double x, y; };
 
 double
-cabs(z)
-struct complex z;
+cabs(struct complex z)
 {
 	return hypot(z.x,z.y);
 }
 
 double
-z_abs(z)
-struct complex *z;
+z_abs(struct complex *z)
 {
 	return hypot(z->x,z->y);
 }
 
 /* A faster but less accurate version of cabs(x,y) */
 #if 0
-double hypot(x,y)
-double x, y;
+double hypot(double x, double y)
 {
 	static const double zero=0, one=1;
 		      small=1.0E-18;	/* fl(1+small)==1 */

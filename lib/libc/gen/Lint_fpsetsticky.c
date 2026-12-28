@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 fp_except
-fpsetsticky(s)
-	fp_except s;
+fpsetsticky(fp_except s)
 {
 	fp_except rv = { 0 };
 

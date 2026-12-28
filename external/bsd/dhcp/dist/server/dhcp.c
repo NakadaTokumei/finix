@@ -260,9 +260,7 @@ dhcp (struct packet *packet) {
 		lease_dereference (&lease, MDL);
 }
 
-void dhcpdiscover (packet, ms_nulltp)
-	struct packet *packet;
-	int ms_nulltp;
+void dhcpdiscover(struct packet *packet, int ms_nulltp)
 {
 	struct lease *lease = (struct lease *)0;
 	char msgbuf [1024]; /* XXX */
@@ -399,10 +397,7 @@ void dhcpdiscover (packet, ms_nulltp)
 		lease_dereference (&lease, MDL);
 }
 
-void dhcprequest (packet, ms_nulltp, ip_lease)
-	struct packet *packet;
-	int ms_nulltp;
-	struct lease *ip_lease;
+void dhcprequest(struct packet *packet, int ms_nulltp, struct lease *ip_lease)
 {
 	struct lease *lease;
 	struct iaddr cip;
@@ -705,9 +700,7 @@ void dhcprequest (packet, ms_nulltp, ip_lease)
 	return;
 }
 
-void dhcprelease (packet, ms_nulltp)
-	struct packet *packet;
-	int ms_nulltp;
+void dhcprelease(struct packet *packet, int ms_nulltp)
 {
 	struct lease *lease = (struct lease *)0, *next = (struct lease *)0;
 	struct iaddr cip;
@@ -842,9 +835,7 @@ void dhcprelease (packet, ms_nulltp)
 		lease_dereference (&lease, MDL);
 }
 
-void dhcpdecline (packet, ms_nulltp)
-	struct packet *packet;
-	int ms_nulltp;
+void dhcpdecline(struct packet *packet, int ms_nulltp)
 {
 	struct lease *lease = (struct lease *)0;
 	struct option_state *options = (struct option_state *)0;
@@ -967,9 +958,7 @@ void dhcpdecline (packet, ms_nulltp)
 		lease_dereference (&lease, MDL);
 }
 
-void dhcpinform (packet, ms_nulltp)
-	struct packet *packet;
-	int ms_nulltp;
+void dhcpinform(struct packet *packet, int ms_nulltp)
 {
 	char msgbuf[1024], *addr_type;
 	struct data_string d1, prl, fixed_addr;
@@ -1567,9 +1556,7 @@ void dhcpinform (packet, ms_nulltp)
 		subnet_dereference (&subnet, MDL);
 }
 
-void nak_lease (packet, cip)
-	struct packet *packet;
-	struct iaddr *cip;
+void nak_lease(struct packet *packet, struct iaddr *cip)
 {
 	struct sockaddr_in to;
 	struct in_addr from;
@@ -1749,14 +1736,8 @@ void nak_lease (packet, cip)
 
 }
 
-void ack_lease (packet, lease, offer, when, msg, ms_nulltp, hp)
-	struct packet *packet;
-	struct lease *lease;
-	unsigned int offer;
-	TIME when;
-	char *msg;
-	int ms_nulltp;
-	struct host_decl *hp;
+void ack_lease(struct packet *packet, struct lease *lease, unsigned int offer,
+        TIME when, char *msg, int ms_nulltp, struct host_decl *hp)
 {
 	struct lease *lt;
 	struct lease_state *state;
@@ -3357,8 +3338,7 @@ relinquish_ackqueue(void)
 }
 #endif
 
-void dhcp_reply (lease)
-	struct lease *lease;
+void dhcp_reply(struct lease *lease)
 {
 	int bufs = 0;
 	unsigned packet_length;
@@ -4559,9 +4539,7 @@ int allocate_lease (struct lease **lp, struct packet *packet,
    that matches the specified packet, returning nonzero if so, zero if
    not. */
 
-int permitted (packet, permit_list)
-	struct packet *packet;
-	struct permit *permit_list;
+int permitted(struct packet *packet, struct permit *permit_list)
 {
 	struct permit *p;
 	int i;
@@ -4618,8 +4596,7 @@ int permitted (packet, permit_list)
 	return 0;
 }
 
-int locate_network (packet)
-	struct packet *packet;
+int locate_network(struct packet *packet)
 {
 	struct iaddr ia;
 	struct data_string data;

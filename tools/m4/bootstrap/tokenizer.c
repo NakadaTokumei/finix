@@ -1857,7 +1857,7 @@ void yyfree (void * ptr )
 
 
 int32_t
-number()
+number(void)
 {
 	long l;
 
@@ -1871,7 +1871,7 @@ number()
 }
 
 int32_t
-parse_radix()
+parse_radix(void)
 {
 	long base;
 	char *next;

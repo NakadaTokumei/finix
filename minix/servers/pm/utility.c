@@ -31,7 +31,7 @@
 /*===========================================================================*
  *				get_free_pid				     *
  *===========================================================================*/
-pid_t get_free_pid()
+pid_t get_free_pid(void)
 {
   static pid_t next_pid = INIT_PID + 1;		/* next pid to be assigned */
   register struct mproc *rmp;			/* check process table */
@@ -73,8 +73,7 @@ find_param(const char *name)
 /*===========================================================================*
  *				find_proc  				     *
  *===========================================================================*/
-struct mproc *find_proc(lpid)
-pid_t lpid;
+struct mproc *find_proc(pid_t lpid)
 {
   register struct mproc *rmp;
 
@@ -120,9 +119,7 @@ int pm_isokendpt(int endpoint, int *proc)
 /*===========================================================================*
  *				tell_vfs			 	     *
  *===========================================================================*/
-void tell_vfs(rmp, m_ptr)
-struct mproc *rmp;
-message *m_ptr;
+void tell_vfs(struct mproc *rmp, message *m_ptr)
 {
 /* Send a request to VFS, without blocking.
  */

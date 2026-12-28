@@ -179,7 +179,7 @@ struct ttymap {
 };
 static struct ttymap *ttynames = NULL;
 static int nttys = 0;
-static get_tty_names ();
+static get_tty_names (char *dir, int *m);
 
 /* comparison routine for qsort */
 
@@ -305,8 +305,7 @@ struct statics *statics;
     return(0);
 }
 
-char *format_header(uname_field)
-char *uname_field;
+char *format_header(char *uname_field)
 {
     char *ptr = header + UNAME_START;
     while (*uname_field != '\0')
@@ -458,8 +457,7 @@ int compare_index;
  * Find the terminal name associated with a particular
  * major/minor number pair
  */
-static char *term_name (term)
-struct psdev *term;
+static char *term_name(struct psdev *term)
 {
     dev_t dev;
     int i;
@@ -636,8 +634,7 @@ void (*signal(sig, func))()
  *		security problem.  It validates requests for the "kill"
  *		and "renice" commands.
  */
-int proc_owner(pid)
-int pid;
+int proc_owner(int pid)
 {
     int i;
 
@@ -650,9 +647,7 @@ int pid;
 }
 
 
-static get_tty_names (dir, m)
-char *dir;
-int *m;
+static get_tty_names(char *dir, int *m)
 {
     char name [MAXPATHLEN+1];
     struct dirent **namelist;

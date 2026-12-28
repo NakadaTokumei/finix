@@ -111,7 +111,7 @@ PRIVATE struct val* magic_eval_get_func_result_cb(char* name, struct val* arg,
 /*===========================================================================*
  *                             magic_eval_init                               *
  *===========================================================================*/
-PUBLIC void magic_eval_init()
+PUBLIC void magic_eval_init(void)
 {
     eval_set_cb_get_var(magic_eval_get_var_cb);
     eval_set_cb_get_func_result(magic_eval_get_func_result_cb);
@@ -201,7 +201,7 @@ PUBLIC int magic_eval_float(char *expr, double *result)
 /*===========================================================================*
  *                       magic_eval_get_print_style                          *
  *===========================================================================*/
-PUBLIC int magic_eval_get_print_style()
+PUBLIC int magic_eval_get_print_style(void)
 {
     return magic_eval_print_style;
 }

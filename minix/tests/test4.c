@@ -25,7 +25,7 @@ void subr(void);
 void nofork(void);
 void quit(void);
 
-int main()
+int main(void)
 {
   int k;
 
@@ -40,7 +40,7 @@ int main()
   return(-1);			/* impossible */
 }
 
-void subr()
+void subr(void)
 {
   if ( (pid0 = fork()) != 0) {
 	/* Parent 0 */
@@ -81,7 +81,7 @@ void subr()
   }
 }
 
-void nofork()
+void nofork(void)
 {
   int e = errno;
   printf("Fork failed: %s (%d)\n",strerror(e),e);

@@ -43,8 +43,7 @@
 /* hostorder = htonl(netorder) */
 #if BYTE_ORDER == LITTLE_ENDIAN
 u_int32_t
-htonl(x)
-	u_int32_t x;
+htonl(u_int32_t x)
 {
 	u_int32_t y = 0;
 

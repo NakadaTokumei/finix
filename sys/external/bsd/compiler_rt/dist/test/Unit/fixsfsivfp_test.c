@@ -30,7 +30,7 @@ int test__fixsfsivfp(float a)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__fixsfsivfp(0.0))

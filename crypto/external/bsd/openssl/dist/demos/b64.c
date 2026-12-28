@@ -75,9 +75,7 @@
 #define BSIZE   (8*1024)
 #define PROG    enc_main
 
-int main(argc, argv)
-int argc;
-char **argv;
+int main(int argc, char **argv)
 {
     char *strbuf = NULL;
     unsigned char *buff = NULL, *bufsize = NULL;

@@ -2,7 +2,7 @@
 
 WARNS?=	1	# XXX: need to cleanup later
 
-CWARNFLAGS.clang+=	-Wno-constant-logical-operand -Wno-error=unused-function
+CWARNFLAGS.clang+=	-Wno-constant-logical-operand -Wno-error=unused-function -Wno-address-of-packed-member
 
 .include <bsd.own.mk>
 

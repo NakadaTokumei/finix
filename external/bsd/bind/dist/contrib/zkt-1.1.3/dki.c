@@ -67,7 +67,7 @@
 *****************************************************************/
 static	char	dki_estr[255+1];
 
-static	dki_t	*dki_alloc ()
+static	dki_t	*dki_alloc (void)
 {
 	dki_estr[0] = '\0';
 	dki_t	*dkp = malloc (sizeof (dki_t));
@@ -665,7 +665,7 @@ char	*dki_algo2sstr (int algo)
 **	dki_geterrstr ()
 **	return error string 
 *****************************************************************/
-const	char	*dki_geterrstr ()
+const	char	*dki_geterrstr (void)
 {
 	return dki_estr;
 }

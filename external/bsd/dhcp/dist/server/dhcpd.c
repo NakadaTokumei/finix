@@ -1125,10 +1125,7 @@ usage(void) {
 }
 #endif
 
-void lease_pinged (from, packet, length)
-	struct iaddr from;
-	u_int8_t *packet;
-	int length;
+void lease_pinged(struct iaddr from, u_int8_t *packet, int length)
 {
 	struct lease *lp;
 
@@ -1174,8 +1171,7 @@ void lease_pinged (from, packet, length)
 	lease_dereference (&lp, MDL);
 }
 
-void lease_ping_timeout (vlp)
-	void *vlp;
+void lease_ping_timeout(void *vlp)
 {
 	struct lease *lp = vlp;
 
@@ -1291,6 +1287,8 @@ isc_result_t dhcp_io_shutdown (omapi_object_t *obj, void *foo)
 	return ISC_R_SUCCESS;
 }
 
+static void dhcp_io_shutdown_countdown_cb(void *vlp);
+
 static isc_result_t dhcp_io_shutdown_countdown (void *vlp)
 {
 #if defined (FAILOVER_PROTOCOL)
@@ -1386,8 +1384,13 @@ static isc_result_t dhcp_io_shutdown_countdown (void *vlp)
 	tv.tv_sec = cur_tv.tv_sec + 1;
 	tv.tv_usec = cur_tv.tv_usec;
 	add_timeout (&tv,
-		     (void (*)(void *))dhcp_io_shutdown_countdown, 0, 0, 0);
+		     dhcp_io_shutdown_countdown_cb, 0, 0, 0);
 	return ISC_R_SUCCESS;
+}
+
+static void dhcp_io_shutdown_countdown_cb(void *vlp)
+{
+	(void)dhcp_io_shutdown_countdown(vlp);
 }
 
 isc_result_t dhcp_set_control_state (control_object_state_t oldstate,
@@ -1419,6 +1422,6 @@ isc_result_t dhcp_set_control_state (control_object_state_t oldstate,
 	tv.tv_sec = cur_tv.tv_sec;
 	tv.tv_usec = cur_tv.tv_usec + 1;
 	add_timeout(&tv,
-		    (void (*)(void *))dhcp_io_shutdown_countdown, 0, 0, 0);
+		    dhcp_io_shutdown_countdown_cb, 0, 0, 0);
 	return ISC_R_SUCCESS;
 }

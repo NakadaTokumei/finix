@@ -6,9 +6,10 @@
 #include <stdio.h>
 
 void
-long_running_thread()
+long_running_thread(void *arg)
 {
 	int x=10;
+	(void)arg;
 	do {
 		ddekit_printf("Long Running\n");
 		ddekit_thread_msleep(2000);
@@ -17,9 +18,10 @@ long_running_thread()
 }
 
 void
-short_running_thread()
+short_running_thread(void *arg)
 {
 	int x=15;
+	(void)arg;
 	do {
 		ddekit_printf("Short Running\n");
 		ddekit_thread_msleep(500);

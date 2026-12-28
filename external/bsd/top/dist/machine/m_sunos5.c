@@ -343,7 +343,7 @@ static long (*p_pagetok) ();
 /* useful externals */
 extern char *myname;
 extern void perror ();
-extern int getptable ();
+extern int getptable (struct prpsinfo *baseptr);
 extern void quit ();
 
 /* process formatting functions and data */

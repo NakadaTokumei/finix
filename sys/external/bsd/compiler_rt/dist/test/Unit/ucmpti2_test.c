@@ -40,7 +40,7 @@ int test__ucmpti2(tu_int a, tu_int b, si_int expected)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__ucmpti2(0, 0, 1))

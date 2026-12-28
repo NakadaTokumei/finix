@@ -45,14 +45,14 @@ static void pr_error __P((char *));
 static long lstrtol __P((char *, int, char **));
 
 	static void
-pr_usage()
+pr_usage(void)
 {
 	fprintf(stderr,
 		"usage: lessecho [-ox] [-cx] [-pn] [-dn] [-mx] [-nn] [-ex] [-fn] [-a] file ...\n");
 }
 
 	static void
-pr_version()
+pr_version(void)
 {
 	char *p;
 	char buf[10];

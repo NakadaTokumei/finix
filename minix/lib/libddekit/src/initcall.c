@@ -42,7 +42,7 @@ __ddekit_add_initcall(struct __ddekit_initcall_s * ic) {
 /****************************************************************************/
 /*        ddekit_do_initcalls                                               */
 /****************************************************************************/
-void ddekit_do_initcalls()
+void ddekit_do_initcalls(void)
 { 
 	struct __ddekit_initcall_s *i = 0; 
 

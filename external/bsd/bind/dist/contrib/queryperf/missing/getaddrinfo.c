@@ -161,8 +161,7 @@ if (pai->ai_flags & AI_CANONNAME) {\
 #define ERR(err) { error = (err); goto bad; }
 
 char *
-gai_strerror(ecode)
-	int ecode;
+gai_strerror(int ecode)
 {
 	if (ecode < 0 || ecode > EAI_MAX)
 		ecode = EAI_MAX;
@@ -170,8 +169,7 @@ gai_strerror(ecode)
 }
 
 void
-freeaddrinfo(ai)
-	struct addrinfo *ai;
+freeaddrinfo(struct addrinfo *ai)
 {
 	struct addrinfo *next;
 
@@ -185,8 +183,7 @@ freeaddrinfo(ai)
 }
 
 static int
-str_isnumber(p)
-	const char *p;
+str_isnumber(const char *p)
 {
 	char *q = (char *)p;
 	while (*q) {
@@ -198,10 +195,8 @@ str_isnumber(p)
 }
 
 int
-getaddrinfo(hostname, servname, hints, res)
-	const char *hostname, *servname;
-	const struct addrinfo *hints;
-	struct addrinfo **res;
+getaddrinfo(const char *hostname, const char *servname,
+        const struct addrinfo *hints, struct addrinfo **res)
 {
 	struct addrinfo sentinel;
 	struct addrinfo *top = NULL;
@@ -441,13 +436,8 @@ getaddrinfo(hostname, servname, hints, res)
 }
 
 static int
-get_name(addr, afd, res, numaddr, pai, port0)
-	const char *addr;
-	struct afd *afd;
-	struct addrinfo **res;
-	char *numaddr;
-	struct addrinfo *pai;
-	int port0;
+get_name(const char *addr, struct afd *afd, struct addrinfo **res,
+        char *numaddr, struct addrinfo *pai, int port0)
 {
 	u_short port = port0 & 0xffff;
 	struct hostent *hp;
@@ -472,12 +462,8 @@ get_name(addr, afd, res, numaddr, pai, port0)
 }
 
 static int
-get_addr(hostname, af, res0, pai, port0)
-	const char *hostname;
-	int af;
-	struct addrinfo **res0;
-	struct addrinfo *pai;
-	int port0;
+get_addr(const char *hostname, int af, struct addrinfo **res0,
+        struct addrinfo *pai, int port0)
 {
 	int i, error, ekeep;
 	struct addrinfo *cur;
@@ -536,12 +522,8 @@ again:
 }
 
 static int
-get_addr0(hostname, af, res, pai, port0)
-	const char *hostname;
-	int af;
-	struct addrinfo **res;
-	struct addrinfo *pai;
-	int port0;
+get_addr0(const char *hostname, int af, struct addrinfo **res,
+        struct addrinfo *pai, int port0)
 {
 	u_short port = port0 & 0xffff;
 	struct addrinfo sentinel;

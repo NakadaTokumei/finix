@@ -277,7 +277,7 @@ WITH			{ return kw_WITH; }
 
 #ifndef yywrap /* XXX */
 int
-yywrap ()
+yywrap (void)
 {
      return 1;
 }

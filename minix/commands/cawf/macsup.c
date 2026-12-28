@@ -122,7 +122,7 @@ int Findmacro(unsigned char *p, int e) {
 		else {
 			if ( ! e)
 				return(mid);
-			 Error(WARN, LINE, " duplicate macro ", (char *)c);
+			Error(WARN, LINE, " duplicate macro ", (char *)c);
 			 hi = Macrotab[mid].bx + Macrotab[mid].ct;
 			 for (low = Macrotab[mid].bx; low < hi; low++) {
 				Free(&Macrotxt[low]);

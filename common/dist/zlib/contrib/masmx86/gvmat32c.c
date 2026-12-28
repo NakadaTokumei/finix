@@ -41,7 +41,7 @@ uInt longest_match_686(
 
 static uInt iIsPPro=2;
 
-void match_init ()
+void match_init (void)
 {
     iIsPPro = (((cpudetect32()/0x100)&0xf)>=6) ? 1 : 0;
 }

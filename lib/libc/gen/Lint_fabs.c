@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 double
-fabs(x)
-	double x;
+fabs(double x)
 {
 	return (0.0);
 }

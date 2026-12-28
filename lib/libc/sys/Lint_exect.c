@@ -9,10 +9,7 @@
 
 /*ARGSUSED*/
 int
-exect(path, argv, envp)
-	const char *path;
-	char * const * argv;
-	char * const * envp;
+exect(const char *path, char * const *argv, char * const *envp)
 {
 	return (0);
 }

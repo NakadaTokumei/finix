@@ -190,7 +190,7 @@ opt_j(type, s)
 }
 
 	public void
-calc_jump_sline()
+calc_jump_sline(void)
 {
 	if (jump_sline_fraction < 0)
 		return;
@@ -254,7 +254,7 @@ opt_shift(type, s)
 	}
 }
 	public void
-calc_shift_count()
+calc_shift_count(void)
 {
 	if (shift_count_fraction < 0)
 		return;
@@ -722,7 +722,7 @@ opt_query(type, s)
  * Get the "screen window" size.
  */
 	public int
-get_swindow()
+get_swindow(void)
 {
 	if (swindow > 0)
 		return (swindow);

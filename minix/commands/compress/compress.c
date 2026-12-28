@@ -235,7 +235,7 @@ void cl_hash(count_int hsize);
 void prratio(FILE *stream, long int num, long int den);
 void version(void);
 
-void Usage() {
+void Usage(void) {
 #ifdef DEBUG
 fprintf(stderr,"Usage: compress [-dDVfc] [-b maxbits] [file ...]\n");
 }
@@ -286,9 +286,7 @@ int
 int do_decomp = 0;
 
 
-int main(argc, argv)
-int argc;
-char **argv;
+int main(int argc, char **argv)
 {
     int overwrite = 0;	/* Do not overwrite unless given -f flag */
     char tempname[100];
@@ -737,7 +735,7 @@ long int out_count = 0;			/* # of codes output (for debugging) */
  * questions about this implementation to ames!jaw.
  */
 
-void compress() 
+void compress(void) 
 {
     REGISTER long fcode;
     REGISTER code_int i = 0;
@@ -884,8 +882,7 @@ static char buf[BITS];
 char_type lmask[9] = {0xff, 0xfe, 0xfc, 0xf8, 0xf0, 0xe0, 0xc0, 0x80, 0x00};
 char_type rmask[9] = {0x00, 0x01, 0x03, 0x07, 0x0f, 0x1f, 0x3f, 0x7f, 0xff};
 #endif /* vax */
-void output( code )
-code_int  code;
+void output(code_int code)
 {
 #ifdef DEBUG
     static int col = 0;
@@ -1031,7 +1028,7 @@ code_int  code;
  * with those of the compress() routine.  See the definitions above.
  */
 
-void decompress() {
+void decompress(void) {
     REGISTER char_type *stackp;
     REGISTER int finchar;
     REGISTER code_int code, oldcode, incode;
@@ -1123,7 +1120,7 @@ void decompress() {
  */
 
 code_int
-getcode() 
+getcode(void) 
 {
     /*
      * On the VAX, it is important to have the REGISTER declarations
@@ -1201,8 +1198,7 @@ getcode()
 
 #ifndef AZTEC86
 char *
-strrchr(s, c)		/* For those who don't have it in libc.a */
-REGISTER char *s, c;
+strrchr(REGISTER char *s, REGISTER char c)
 {
 	char *p;
 	for (p = NULL; *s; s++)
@@ -1215,7 +1211,7 @@ REGISTER char *s, c;
 
 #ifndef METAWARE
 #ifdef DEBUG
-printcodes()
+printcodes(void)
 {
     /*
      * Just print out codes from input file.  For debugging.
@@ -1248,7 +1244,7 @@ code_int sorttab[1<<BITS];	/* sorted pointers into htab */
 #define STACK_SIZE	500
 static char stack[STACK_SIZE];
 /* dumptab doesn't use main stack now -prevents distressing crashes */
-dump_tab()	/* dump string table */
+dump_tab(void)	/* dump string table */
 {
     REGISTER int i, first;
     REGISTER ent;
@@ -1304,8 +1300,7 @@ dump_tab()	/* dump string table */
 }
 
 int
-in_stack(c, stack_top)
-	REGISTER int c, stack_top;
+in_stack(REGISTER int c, REGISTER int stack_top)
 {
 	if ( (isascii(c) && isprint(c) && c != '\\') || c == ' ' ) {
 	    stack[--stack_top] = c;
@@ -1337,15 +1332,14 @@ dump_tab() {}
 #endif /* DEBUG */
 #endif /* METAWARE */
 
-void writeerr()
+void writeerr(void)
 {
     perror ( ofname );
     unlink ( ofname );
     exit ( 1 );
 }
 
-void copystat(ifname, ofname)
-char *ifname, *ofname;
+void copystat(char *ifname, char *ofname)
 {
     struct stat statbuf;
     int mode;
@@ -1422,7 +1416,7 @@ char *ifname, *ofname;
  * This routine returns 1 if we are running in the foreground and stderr
  * is a tty.
  */
-int foreground()
+int foreground(void)
 {
 #ifndef METAWARE
 	if(bgnd_flag) {	/* background? */
@@ -1439,16 +1433,14 @@ int foreground()
 #endif
 }
 #ifndef METAWARE
-void onintr (dummy)
-int dummy; /* to keep the compiler happy */
+void onintr(int dummy)
 {
 	(void)signal(SIGINT,SIG_IGN);
     unlink ( ofname );
     exit ( 1 );
 }
 
-void oops (dummy)	/* wild pointer -- assume bad input */
-int dummy; /* to keep the compiler happy */
+void oops(int dummy)
 {
 	(void)signal(SIGSEGV,SIG_IGN);
     if ( do_decomp == 1 ) 
@@ -1457,7 +1449,7 @@ int dummy; /* to keep the compiler happy */
     exit ( 1 );
 }
 #endif
-void cl_block ()		/* table clear for block compress */
+void cl_block (void)		/* table clear for block compress */
 {
     REGISTER long int rat;
 
@@ -1499,8 +1491,7 @@ void cl_block ()		/* table clear for block compress */
     }
 }
 
-void cl_hash(hsize)		/* reset code table */
-	REGISTER count_int hsize;
+void cl_hash(REGISTER count_int hsize)
 {
 #ifdef AZTEC86
 #ifdef PCDOS
@@ -1563,10 +1554,7 @@ void cl_hash(hsize)		/* reset code table */
 #endif
 }
 
-void prratio(stream, num, den)
-FILE *stream;
-long int num;
-long int den;
+void prratio(FILE *stream, long int num, long int den)
 {
 	REGISTER int q;			/* Doesn't need to be long */
 	if(num > 214748L) 
@@ -1584,7 +1572,7 @@ long int den;
 	fprintf(stream, "%d.%02d%c", q / 100, q % 100, '%');
 }
 
-void version()
+void version(void)
 {
 	fprintf(stderr, "compress 4.1\n");
 	fprintf(stderr, "Options: ");

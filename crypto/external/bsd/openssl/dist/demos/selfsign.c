@@ -10,7 +10,7 @@
 
 int mkit(X509 **x509p, EVP_PKEY **pkeyp, int bits, int serial, int days);
 
-int main()
+int main(void)
 {
     BIO *bio_err;
     X509 *x509 = NULL;
@@ -50,10 +50,7 @@ int main()
 # define MS_FAR
 #endif
 
-static void MS_CALLBACK callback(p, n, arg)
-int p;
-int n;
-void *arg;
+static void MS_CALLBACK callback(int p, int n, void *arg)
 {
     char c = 'B';
 
@@ -68,12 +65,7 @@ void *arg;
     fputc(c, stderr);
 }
 
-int mkit(x509p, pkeyp, bits, serial, days)
-X509 **x509p;
-EVP_PKEY **pkeyp;
-int bits;
-int serial;
-int days;
+int mkit(X509 **x509p, EVP_PKEY **pkeyp, int bits, int serial, int days)
 {
     X509 *x;
     EVP_PKEY *pk;

@@ -223,8 +223,7 @@ gettype(char *t, const char *const *names)
 
 #if 0
 static void
-error(err)
-	int err;
+error(int err)
 {
 	char *p;
 

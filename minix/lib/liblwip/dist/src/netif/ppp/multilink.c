@@ -88,7 +88,7 @@ static int owns_unit (TDB_DATA pid, int unit);
 #define process_exists(n)	(kill((n), 0) == 0 || errno != ESRCH)
 
 void
-mp_check_options()
+mp_check_options(void)
 {
 	lcp_options *wo = &lcp_wantoptions[0];
 	lcp_options *ao = &lcp_allowoptions[0];
@@ -116,7 +116,7 @@ mp_check_options()
  * if we are doing multilink.
  */
 int
-mp_join_bundle()
+mp_join_bundle(void)
 {
 	lcp_options *go = &lcp_gotoptions[0];
 	lcp_options *ho = &lcp_hisoptions[0];
@@ -254,7 +254,7 @@ mp_join_bundle()
 	return 0;
 }
 
-void mp_exit_bundle()
+void mp_exit_bundle(void)
 {
 	lock_db();
 	remove_bundle_link();
@@ -272,7 +272,7 @@ static void sendhup(char *str)
 	}
 }
 
-void mp_bundle_terminated()
+void mp_bundle_terminated(void)
 {
 	TDB_DATA key;
 
@@ -341,7 +341,7 @@ static void make_bundle_links(int append)
 		free(p);
 }
 
-static void remove_bundle_link()
+static void remove_bundle_link(void)
 {
 	TDB_DATA key, rec;
 	char entry[32];
@@ -404,10 +404,7 @@ static void iterate_bundle_links(void (*func)(char *))
 }
 
 static int
-parse_num(str, key, valp)
-     char *str;
-     const char *key;
-     int *valp;
+parse_num(char *str, const char *key, int *valp)
 {
 	char *p, *endp;
 	int i;
@@ -428,9 +425,7 @@ parse_num(str, key, valp)
  * Check whether the pppd identified by `key' still owns ppp unit `unit'.
  */
 static int
-owns_unit(key, unit)
-     TDB_DATA key;
-     int unit;
+owns_unit(TDB_DATA key, int unit)
 {
 	char ifkey[32];
 	TDB_DATA kd, vd;
@@ -449,8 +444,7 @@ owns_unit(key, unit)
 }
 
 static int
-get_default_epdisc(ep)
-     struct epdisc *ep;
+get_default_epdisc(struct epdisc *ep)
 {
 	char *p;
 	struct hostent *hp;
@@ -490,8 +484,7 @@ static char *endp_class_names[] = {
 };
 
 char *
-epdisc_to_str(ep)
-     struct epdisc *ep;
+epdisc_to_str(struct epdisc *ep)
 {
 	static char str[MAX_ENDP_LEN*3+8];
 	u_char *p = ep->value;
@@ -541,9 +534,7 @@ static int hexc_val(int c)
 }
 
 int
-str_to_epdisc(ep, str)
-     struct epdisc *ep;
-     char *str;
+str_to_epdisc(struct epdisc *ep, char *str)
 {
 	int i, l;
 	char *p, *endp;

@@ -31,7 +31,7 @@ int test__cmpdi2(di_int a, di_int b, si_int expected)
 
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 
-int main()
+int main(void)
 {
     if (test__cmpdi2(0, 0, 1))
         return 1;

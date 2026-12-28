@@ -241,7 +241,7 @@ static int pageshift;		/* log base 2 of the pagesize */
 #define pagetok(size) ((size) << pageshift)
 
 /* take a process, make it a mach task, and grab all the info out */
-void do_threads_calculations();
+void do_threads_calculations(struct osf1_top_proc *thisproc);
 
 /*
  * Because I dont feel like repeatedly grunging through the kernel with
@@ -363,8 +363,7 @@ struct statics *statics;
     return(0);
 }
 
-char *format_header(uname_field)
-register char *uname_field;
+char *format_header(register char *uname_field)
 {
     register char *ptr;
 
@@ -377,8 +376,7 @@ register char *uname_field;
     return(header);
 }
 
-void get_system_info(si)
-struct system_info *si;
+void get_system_info(struct system_info *si)
 {
     struct tbl_loadavg labuf;
     struct tbl_sysinfo sibuf;
@@ -462,10 +460,8 @@ struct system_info *si;
 
 static struct handle handle;
 
-caddr_t get_process_info(si, sel, compare_index)
-struct system_info *si;
-struct process_select *sel;
-int compare_index;
+caddr_t get_process_info(struct system_info *si, struct process_select *sel,
+        int compare_index)
 {
     register int i;
     register int total_procs;
@@ -560,9 +556,7 @@ int compare_index;
 
 char fmt[MAX_COLS];		/* static area where result is built */
 
-char *format_next_process(handle, get_userid)
-caddr_t handle;
-char *(*get_userid)();
+char *format_next_process(caddr_t handle, char *(*get_userid)())
 {
     register struct osf1_top_proc *pp;
     register long cputime;
@@ -879,8 +873,7 @@ int pid;
  * copy of the proc structure, to make it faster and easier to get at
  * later.
  */
-void do_threads_calculations(thisproc)
-struct osf1_top_proc *thisproc; 
+void do_threads_calculations(struct osf1_top_proc *thisproc)
 {
   int j;
   task_t  thistask;

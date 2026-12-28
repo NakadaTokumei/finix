@@ -124,7 +124,7 @@ exit_syslog(void)
     initialized = FALSE;
 }
 
-static void init_logger_addr()
+static void init_logger_addr(void)
 {
     struct hostent * phe = NULL;
 
@@ -154,7 +154,7 @@ use_default:
  * Close desriptor used to write to system logger.
  */
 ROKEN_LIB_FUNCTION void ROKEN_LIB_CALL
-closelog()
+closelog(void)
 {
     if ( !initialized )
         return;

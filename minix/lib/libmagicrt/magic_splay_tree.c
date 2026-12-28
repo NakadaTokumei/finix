@@ -162,10 +162,10 @@ splay_tree_splay (splay_tree sp, splay_tree_key key)
         || (cmp2 < 0 && !c->left)
         || (cmp2 > 0 && !c->right))
       {
-    if (cmp1 < 0)
-      rotate_left (&sp->root, n, c);
-    else
-      rotate_right (&sp->root, n, c);
+        if (cmp1 < 0)
+          rotate_left (&sp->root, n, c);
+        else
+          rotate_right (&sp->root, n, c);
         return;
       }
 

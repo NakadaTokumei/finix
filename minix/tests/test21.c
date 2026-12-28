@@ -38,9 +38,7 @@ void test21n(void);
 void test21o(void);
 int get_link(char *name);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
 
   int i, m = 0xFFFF;
@@ -70,7 +68,7 @@ char *argv[];
   return(-1);	/* Unreachable */
 }
 
-void test21a()
+void test21a(void)
 {
 /* Test rename(). */
 
@@ -231,7 +229,7 @@ void test21a()
 
   
 
-void test21b()
+void test21b(void)
 {
 /* Test mkdir() and rmdir(). */
 
@@ -263,7 +261,7 @@ void test21b()
   }
 }
 
-void test21c()
+void test21c(void)
 {
 /* Test mkdir() and rmdir(). */
 
@@ -290,7 +288,7 @@ void test21c()
   if (rmdir("D1") != 0) e(17);
 }
   
-void test21d()
+void test21d(void)
 {
 /* Test making directories with files and directories in them. */
 
@@ -336,7 +334,7 @@ void test21d()
 
 }
 
-void test21e()
+void test21e(void)
 {
 /* Test error conditions. */
   
@@ -371,7 +369,7 @@ void test21e()
   if (rmdir("D1") != 0) e(22);
 }
 
-void test21f()
+void test21f(void)
 {
 /* The rename() function affects the link count of all the files and
  * directories it goes near.  Test to make sure it gets everything ok.
@@ -407,7 +405,7 @@ void test21f()
   if (rmdir("D1") != 0) e(11);
 }
 
-void test21g()
+void test21g(void)
 {
   int fd, D1_before, D1_after, D2_before, D2_after, x_link, y_link;
 
@@ -436,7 +434,7 @@ void test21g()
   if (rmdir("D2") != 0) e(15);
 }
 
-void test21h()
+void test21h(void)
 {
   int D1_before, D1_after, x_link, y_link;
 
@@ -459,7 +457,7 @@ void test21h()
   if (rmdir("D1") != 0) e(11);
 }
 
-void test21i()
+void test21i(void)
 {
   int D1_before, D1_after, D2_before, D2_after, x_link, y_link;
 
@@ -491,7 +489,7 @@ void test21i()
   if (rmdir("D2") != 0) e(18);
 }
 
-void test21k()
+void test21k(void)
 {
 /* Now test the same 4 cases, except when the target exists. */
 
@@ -518,7 +516,7 @@ void test21k()
   if (rmdir("D1") != 0) e(12);
 }
 
-void test21l()
+void test21l(void)
 {
   int fd, D1_before, D1_after, D2_before, D2_after, x_link, y_link;
 
@@ -549,7 +547,7 @@ void test21l()
   if (rmdir("D2") != 0) e(17);
 }
 
-void test21m()
+void test21m(void)
 {
   int D1_before, D1_after, x_link, y_link;
 
@@ -573,7 +571,7 @@ void test21m()
   if (rmdir("D1") != 0) e(12);
 }
 
-void test21n()
+void test21n(void)
 {
   int D1_before, D1_after, D2_before, D2_after, x_link, y_link;
 
@@ -606,7 +604,7 @@ void test21n()
   if (rmdir("D2") != 0) e(19);
 }
 
-void test21o()
+void test21o(void)
 {
   /* Test trying to remove . and .. */
   subtest = 14;
@@ -626,8 +624,7 @@ void test21o()
   if (rmdir("D1") != 0) e(14);
 }
 
-int get_link(name)
-char *name;
+int get_link(char *name)
 {
   struct stat statbuf;
 

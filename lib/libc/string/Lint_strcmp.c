@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 int
-strcmp(s1, s2)
-	const char *s1, *s2;
+strcmp(const char *s1, const char *s2)
 {
 	return (0);
 }

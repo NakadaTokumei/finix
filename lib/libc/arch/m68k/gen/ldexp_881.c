@@ -42,9 +42,7 @@ __RCSID("$NetBSD: ldexp_881.c,v 1.3 2008/04/28 20:22:56 martin Exp $");
  * ldexp(value, exp): return value * (2 ** exp).
  */
 double
-ldexp(value, exp2)
-	double value;
-	int exp2;
+ldexp(double value, int exp2)
 {
 	double temp;
 

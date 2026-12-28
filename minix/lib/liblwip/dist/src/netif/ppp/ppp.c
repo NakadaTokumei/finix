@@ -1631,7 +1631,7 @@ void update_link_stats(int u) {
   link_stats.pkts_out  -= old_link_stats.pkts_out;
 }
 
-void print_link_stats() {
+void print_link_stats(void) {
   /*
    * Print connect time and statistics.
    */

@@ -94,7 +94,7 @@ int cb(int p, int n)
     fflush(stdout);
 }
 
-main()
+main(void)
 {
     int i;
     BIGNUM *n;

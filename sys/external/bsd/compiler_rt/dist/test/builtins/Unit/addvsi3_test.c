@@ -30,7 +30,7 @@ int test__addvsi3(si_int a, si_int b)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
 //     test__addvsi3(0x80000000, -1);  // should abort
 //     test__addvsi3(-1, 0x80000000);  // should abort

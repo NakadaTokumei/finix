@@ -949,7 +949,7 @@ sef_local_startup(void)
 }
 
 static int
-tda19988_env_parse()
+tda19988_env_parse(void)
 {
 	int r;
 	long int cec_busl;

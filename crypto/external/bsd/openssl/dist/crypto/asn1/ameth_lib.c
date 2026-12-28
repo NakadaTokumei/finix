@@ -100,7 +100,7 @@ DECLARE_STACK_OF(EVP_PKEY_ASN1_METHOD)
 static STACK_OF(EVP_PKEY_ASN1_METHOD) *app_methods = NULL;
 
 #ifdef TEST
-void main()
+void main(void)
 {
     int i;
     for (i = 0;

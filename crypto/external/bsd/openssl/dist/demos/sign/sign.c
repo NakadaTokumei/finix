@@ -77,7 +77,7 @@
 #include <openssl/pem.h>
 #include <openssl/ssl.h>
 
-int main()
+int main(void)
 {
     int err;
     int sig_len;

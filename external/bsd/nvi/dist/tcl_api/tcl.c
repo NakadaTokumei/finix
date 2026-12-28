@@ -62,11 +62,8 @@ extern GS *__global_list;			/* XXX */
  * Usage: viFindScreen file
  */
 static int
-tcl_fscreen(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_fscreen(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 
@@ -90,11 +87,8 @@ tcl_fscreen(clientData, interp, argc, argv)
  * Usage: viAppendLine screenId lineNumber text
  */
 static int
-tcl_aline(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_aline(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -124,11 +118,8 @@ tcl_aline(clientData, interp, argc, argv)
  * Usage: viDelLine screenId lineNum
  */
 static int
-tcl_dline(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_dline(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -158,11 +149,8 @@ tcl_dline(clientData, interp, argc, argv)
  * Usage: viGetLine screenId lineNumber
  */
 static int
-tcl_gline(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_gline(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	size_t len;
@@ -201,11 +189,8 @@ tcl_gline(clientData, interp, argc, argv)
  * Usage: viInsertLine screenId lineNumber text
  */
 static int
-tcl_iline(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_iline(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -235,11 +220,8 @@ tcl_iline(clientData, interp, argc, argv)
  * Usage: viLastLine screenId
  */
 static int
-tcl_lline(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_lline(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	db_recno_t last;
@@ -271,11 +253,8 @@ tcl_lline(clientData, interp, argc, argv)
  * Usage: viSetLine screenId lineNumber text
  */
 static int
-tcl_sline(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_sline(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -306,11 +285,8 @@ tcl_sline(clientData, interp, argc, argv)
  * Usage: viGetMark screenId mark
  */
 static int
-tcl_getmark(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_getmark(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	MARK cursor;
 	SCR *sp;
@@ -348,11 +324,8 @@ tcl_getmark(clientData, interp, argc, argv)
  * Usage: viSetMark screenId mark line column
  */
 static int
-tcl_setmark(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_setmark(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	MARK cursor;
 	SCR *sp;
@@ -389,11 +362,8 @@ tcl_setmark(clientData, interp, argc, argv)
  * Usage: viGetCursor screenId
  */
 static int
-tcl_getcursor(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_getcursor(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	MARK cursor;
 	SCR *sp;
@@ -431,11 +401,8 @@ tcl_getcursor(clientData, interp, argc, argv)
  * Usage: viSetCursor screenId line column
  */
 static int
-tcl_setcursor(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_setcursor(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	MARK cursor;
 	SCR *sp;
@@ -471,11 +438,8 @@ tcl_setcursor(clientData, interp, argc, argv)
  * Usage: viMsg screenId text
  */
 static int
-tcl_msg(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_msg(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 
@@ -500,11 +464,8 @@ tcl_msg(clientData, interp, argc, argv)
  * Usage: viNewScreen screenId [file]
  */
 static int
-tcl_iscreen(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_iscreen(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp, *nsp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -537,11 +498,8 @@ tcl_iscreen(clientData, interp, argc, argv)
  * Usage: viEndScreen screenId
  */
 static int
-tcl_escreen(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_escreen(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -570,11 +528,8 @@ tcl_escreen(clientData, interp, argc, argv)
  * Usage: viSwitchScreen screenId screenId
  */
 static int
-tcl_swscreen(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_swscreen(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp, *new;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -606,11 +561,8 @@ tcl_swscreen(clientData, interp, argc, argv)
  * Usage: viMapKey screenId key tclproc
  */
 static int
-tcl_map(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_map(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -641,11 +593,8 @@ tcl_map(clientData, interp, argc, argv)
  * Usage: viUnmMapKey screenId key
  */
 static int
-tcl_unmap(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_unmap(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -674,11 +623,8 @@ tcl_unmap(clientData, interp, argc, argv)
  * Usage: viSetOpt screenId command
  */
 static int
-tcl_opts_set(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_opts_set(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -713,11 +659,8 @@ tcl_opts_set(clientData, interp, argc, argv)
  * Usage: viGetOpt screenId option
  */
 static int
-tcl_opts_get(clientData, interp, argc, argv)
-	ClientData clientData;
-	Tcl_Interp *interp;
-	int argc;
-	char **argv;
+tcl_opts_get(ClientData clientData, Tcl_Interp *interp, int argc,
+        char **argv)
 {
 	SCR *sp;
 	void (*scr_msg) __P((SCR *, mtype_t, char *, size_t));
@@ -749,8 +692,7 @@ tcl_opts_get(clientData, interp, argc, argv)
  * PUBLIC: int tcl_init __P((GS *));
  */
 int
-tcl_init(gp)
-	GS *gp;
+tcl_init(GS *gp)
 {
 	gp->tcl_interp = Tcl_CreateInterp();
 	if (Tcl_Init(gp->tcl_interp) == TCL_ERROR)
@@ -793,10 +735,7 @@ tcl_init(gp)
  * thing a Tcl routine does, and, if it fails, the last as well.
  */
 static int 
-getscreenid(interp, spp, id, name)
-	Tcl_Interp *interp;
-	SCR **spp;
-	char *id, *name;
+getscreenid(Tcl_Interp *interp, SCR **spp, char *id, char *name)
 {
 	int scr_no;
 	char buf[64];
@@ -820,10 +759,7 @@ getscreenid(interp, spp, id, name)
  * This code assumes that both db_recno_t and size_t are larger than ints.
  */
 static int
-getint(interp, msg, s, intp)
-	Tcl_Interp *interp;
-	char *msg, *s;
-	int *intp;
+getint(Tcl_Interp *interp, char *msg, char *s, int *intp)
 {
 	char buf[64];
 
@@ -844,11 +780,7 @@ getint(interp, msg, s, intp)
  *	Tcl, not in nvi.
  */
 static void
-msghandler(sp, mtype, msg, len)
-	SCR *sp;
-	mtype_t mtype;
-	char *msg;
-	size_t len;
+msghandler(SCR *sp, mtype_t mtype, char *msg, size_t len)
 {
 	/* Replace the trailing <newline> with an EOS. */
 	msg[len - 1] = '\0';

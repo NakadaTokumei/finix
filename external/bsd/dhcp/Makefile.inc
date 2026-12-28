@@ -7,7 +7,8 @@ WARNS?=	1	# XXX -Wshadow -Wcast-qual -Wsign-compare
 USE_FORT?= yes	# network client/server
 CWARNFLAGS.clang+=	-Wno-tautological-compare \
 			-Wno-conversion -Wno-constant-logical-operand \
-			-Wno-format-security -Wno-error=unused-const-variable
+			-Wno-format-security -Wno-error=unused-const-variable \
+			-Wno-error=cast-function-type-mismatch
 
 DIST:=	${.PARSEDIR}/dist
 BIND:=	${.PARSEDIR}/../bind/dist

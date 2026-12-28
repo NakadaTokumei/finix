@@ -354,7 +354,7 @@ long double x[][2] =
 
 #endif
 
-int main()
+int main(void)
 {
 #if !_ARCH_PPC
     const unsigned N = sizeof(x) / sizeof(x[0]);

@@ -4,7 +4,7 @@
 
 USE_WIDECHAR?=yes
 
-CWARNFLAGS.clang+=	-Wno-uninitialized -Wno-format-security
+CWARNFLAGS.clang+=	-Wno-uninitialized -Wno-format-security -Wno-string-compare -Wno-cast-function-type-mismatch
 
 .if defined(__MINIX)
 .if !empty(DBG:M-Og) || !empty(CFLAGS:M-Og) || \

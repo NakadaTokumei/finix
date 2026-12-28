@@ -39,7 +39,7 @@
 #include <ctype.h>
 #include <krb5/hex.h>
 
-static const char hexchar[16] = "0123456789ABCDEF";
+static const char hexchar[] = "0123456789ABCDEF";
 
 static int
 pos(char c)

@@ -284,7 +284,7 @@ IMPLEMENT_STACK_OF(ASN1_STRING_TABLE)
 
 #ifdef STRING_TABLE_TEST
 
-main()
+main(void)
 {
     ASN1_STRING_TABLE *tmp;
     int i, last_nid = -1;

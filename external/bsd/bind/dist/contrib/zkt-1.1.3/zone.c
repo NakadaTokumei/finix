@@ -64,7 +64,7 @@ static	char	zone_estr[255+1];
 /*****************************************************************
 **	zone_alloc ()
 *****************************************************************/
-static	zone_t	*zone_alloc ()
+static	zone_t	*zone_alloc (void)
 {
 	zone_t	*zp;
 
@@ -270,7 +270,7 @@ int	zone_readdir (const char *dir, const char *zone, const char *zfile, zone_t *
 **	zone_geterrstr ()
 **	return error string 
 *****************************************************************/
-const	char	*zone_geterrstr ()
+const	char	*zone_geterrstr (void)
 {
 	return zone_estr;
 }

@@ -24,7 +24,7 @@ int max_error = 2;
 int main(void);
 void quit(void);
 
-int main()
+int main(void)
 {
   int stat_loc, pipefd[2];
   register int i;

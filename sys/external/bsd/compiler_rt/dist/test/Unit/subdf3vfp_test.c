@@ -30,7 +30,7 @@ int test__subdf3vfp(double a, double b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__subdf3vfp(1.0, 1.0))

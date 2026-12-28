@@ -66,19 +66,19 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test20a()
+void test20a(void)
 {				/* Test normal operation. */
   subtest = 1;
   System("rm -rf ../DIR_20/*");
 }
 
-void test20b()
+void test20b(void)
 {
   subtest = 2;
   System("rm -rf ../DIR_20/*");
 }
 
-void test20c()
+void test20c(void)
 {
   subtest = 3;
   System("rm -rf ../DIR_20/*");
@@ -89,7 +89,7 @@ void test20c()
 ** the fork. Do a ``exec()'' call with a funny argv[0] and check the return
 ** value.
 */
-void test20d()
+void test20d(void)
 {				/* Test locks with ``fork()'' and ``exec().'' */
   int fd3, fd4, fd5, fd6, fd7, fd8;
   int stat_loc;
@@ -248,7 +248,7 @@ void test20d()
 ** and 4. It should not be possible to lock fd no. 3, but it should be
 ** possible to lock fd no. 4. See ``test20d()'' for usage of this routine.
 */
-int do_check()
+int do_check(void)
 {
   int i;
   int retval = 0;

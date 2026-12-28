@@ -57,7 +57,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test24a()
+void test24a(void)
 {				/* Test normal operations. */
   int fd3, fd4, fd5;
   DIR *dirp;
@@ -161,7 +161,7 @@ void test24a()
   if (closedir(dirp) != 0) e(35);	/* close parent's foo */
 }
 
-void test24b()
+void test24b(void)
 {
 /* See what happens with too many dir's open.  Check if file size seems ok, 
  * and independency.
@@ -171,7 +171,6 @@ void test24b()
   DIR *dirp[OVERFLOW_DIR_NR], *dp;
   struct dirent *dep, *dep1, *dep2;
   char *name;	/* buffer for file name, and count */
-  int dot = 0, dotdot = 0;
   int max_name_length;
 
   subtest = 2;
@@ -207,12 +206,9 @@ void test24b()
   /* Now change i-th X to Y in name buffer record file of length i. */
   if ((dp = opendir("foo")) == ((DIR *) NULL)) e(6);
   while ((dep = readdir(dp)) != DIRENT0) {
-	if (strcmp("..", dep->d_name) == 0)
-		dotdot++;
-	else if (strcmp(".", dep->d_name) == 0)
-		dot++;
-	else
-		name[strlen(dep->d_name)] += 1;	/* 'X' + 1 == 'Y' */
+	if (strcmp("..", dep->d_name) == 0 || strcmp(".", dep->d_name) == 0)
+		continue;
+	name[strlen(dep->d_name)] += 1;	/* 'X' + 1 == 'Y' */
   }
   if (closedir(dp) != 0) e(7);
   for (i = 1; i <= max_name_length; i++) {	/* Check if every length */
@@ -246,7 +242,7 @@ void test24b()
   free(name);
 }
 
-void test24c()
+void test24c(void)
 {
 /* Test whether wrong things go wrong right. */
 
@@ -296,8 +292,7 @@ void test24c()
   if (errno != ENOTDIR) e(23);
 }
 
-void chk_dir(dirp)		/* dir should contain             */
-DIR *dirp;			/* (`f1', `f3', `f5', `.', `..')  */
+void chk_dir(DIR *dirp)
 {				/* no more, no less               */
   int f1 = 0, f2 = 0, f3 = 0, f4 = 0, f5 = 0,	/* counters for all */
    other = 0, dot = 0, dotdot = 0;	/* possible entrys */
@@ -345,7 +340,7 @@ DIR *dirp;			/* (`f1', `f3', `f5', `.', `..')  */
   subtest = oldsubtest;
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

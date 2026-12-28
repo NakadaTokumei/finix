@@ -273,6 +273,12 @@ TerminalRestoreState(void)
  */
 
 
+static void
+ayt_status_sig(int sig __unused)
+{
+	(void)ayt_status();
+}
+
 void
 TerminalNewMode(int f)
 {
@@ -443,7 +449,7 @@ TerminalNewMode(int f)
 # endif
 	}
     } else {
-	(void) signal(SIGINFO, (void (*)(int)) ayt_status);
+	(void) signal(SIGINFO, ayt_status_sig);
 	(void) signal(SIGTSTP, SIG_DFL);
 	(void) sigsetmask(sigblock(0) & ~(1<<(SIGTSTP-1)));
 	tmp_tc = old_tc;
@@ -471,8 +477,8 @@ TerminalSpeeds(long *ispeed, long *ospeed)
     if (in == 0)
 	in = out;
 
-	*ispeed = in;
-	*ospeed = out;
+    *ispeed = in;
+    *ospeed = out;
 }
 
 int

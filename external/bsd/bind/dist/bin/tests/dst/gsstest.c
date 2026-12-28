@@ -92,7 +92,7 @@ static gss_ctx_id_t *gssctxp = &gssctx;
 
 static void initctx1(isc_task_t *task, isc_event_t *event);
 static void sendquery(isc_task_t *task, isc_event_t *event);
-static void setup();
+static void setup(void);
 
 static void
 console(isc_task_t *task, isc_event_t *event)

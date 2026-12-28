@@ -333,16 +333,16 @@ int do_svrctl(void)
   	 	 sizeof(local_param_overrides[local_params].value))
   		return EINVAL;
 
-          if ((s = sys_datacopy(who_e, (vir_bytes) sysgetenv.key,
-            SELF, (vir_bytes) local_param_overrides[local_params].name,
-               sysgetenv.keylen)) != OK)
-               	return s;
-          if ((s = sys_datacopy(who_e, (vir_bytes) sysgetenv.val,
-            SELF, (vir_bytes) local_param_overrides[local_params].value,
-              sysgetenv.vallen)) != OK)
-               	return s;
-            local_param_overrides[local_params].name[sysgetenv.keylen] = '\0';
-            local_param_overrides[local_params].value[sysgetenv.vallen] = '\0';
+  	if ((s = sys_datacopy(who_e, (vir_bytes) sysgetenv.key,
+  	    SELF, (vir_bytes) local_param_overrides[local_params].name,
+  	    sysgetenv.keylen)) != OK)
+  		return s;
+  	if ((s = sys_datacopy(who_e, (vir_bytes) sysgetenv.val,
+  	    SELF, (vir_bytes) local_param_overrides[local_params].value,
+  	    sysgetenv.vallen)) != OK)
+  		return s;
+  	local_param_overrides[local_params].name[sysgetenv.keylen] = '\0';
+  	local_param_overrides[local_params].value[sysgetenv.vallen] = '\0';
 
   	local_params++;
 

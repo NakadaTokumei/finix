@@ -20627,7 +20627,7 @@ du_int tests[][4] =
 {0xFFFFFFFFFFFFFFFFuLL, 0xFFFFFFFFFFFFFFFFuLL, 0x0000000000000001uLL, 0x0000000000000000uLL}
 };
 
-int main()
+int main(void)
 {
     const unsigned N = sizeof(tests) / sizeof(tests[0]);
     unsigned i;

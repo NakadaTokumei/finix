@@ -235,7 +235,7 @@ icharset(name, no_error)
  * Define a charset, given a locale name.
  */
 	static void
-ilocale()
+ilocale(void)
 {
 	register int c;
 
@@ -304,7 +304,7 @@ setbinfmt(s, fmtvarptr, default_fmt)
  *
  */
 	static void
-set_charset()
+set_charset(void)
 {
 	char *s;
 
@@ -375,7 +375,7 @@ set_charset()
  * Initialize charset data structures.
  */
 	public void
-init_charset()
+init_charset(void)
 {
 	char *s;
 

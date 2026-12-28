@@ -64,8 +64,7 @@ static const u_char charmap[] = {
 };
 
 int
-strcasecmp(s1, s2)
-	const char *s1, *s2;
+strcasecmp(const char *s1, const char *s2)
 {
 	register const u_char *cm = charmap,
 			*us1 = (u_char *)s1,
@@ -78,9 +77,7 @@ strcasecmp(s1, s2)
 }
 
 int
-strncasecmp(s1, s2, n)
-	const char *s1, *s2;
-	register int n;
+strncasecmp(const char *s1, const char *s2, register int n)
 {
 	register const u_char *cm = charmap,
 			*us1 = (u_char *)s1,

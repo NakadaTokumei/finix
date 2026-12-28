@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test26a()
+void test26a(void)
 {				/* Test normal operation. */
   int fd;
   char buf[20];
@@ -118,7 +118,7 @@ void test26a()
   if (close(fd) != 0) e(36);
 }
 
-void test26b()
+void test26b(void)
 {
   int fd1, fd2, fd3;
   int stat_loc;
@@ -169,7 +169,7 @@ void test26b()
   if (close(fd3) != 0) e(19);
 }
 
-void test26c()
+void test26c(void)
 {				/* Test error returns. */
   int fd;
   int tube[2];

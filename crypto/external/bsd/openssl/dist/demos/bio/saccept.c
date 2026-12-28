@@ -20,15 +20,13 @@
 
 BIO *in = NULL;
 
-void close_up()
+void close_up(void)
 {
     if (in != NULL)
         BIO_free(in);
 }
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     char *port = NULL;
     BIO *ssl_bio, *tmp;

@@ -70,8 +70,7 @@ map_unmap_fkeys(int map)
 #define pressed(start, end, bitfield, key) \
 	(((start) <= (key)) && ((end) >= (key)) && \
 	 bit_isset((bitfield), ((key) - (start) + 1)))
-int do_fkey_pressed(m)
-message *m;					/* notification message */
+int do_fkey_pressed(message *m)
 {
   int s, h;
   int fkeys, sfkeys;

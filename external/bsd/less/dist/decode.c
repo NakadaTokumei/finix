@@ -296,7 +296,7 @@ expand_special_keys(table, len)
  * Initialize the command lists.
  */
 	public void
-init_cmds()
+init_cmds(void)
 {
 	/*
 	 * Add the default command tables.

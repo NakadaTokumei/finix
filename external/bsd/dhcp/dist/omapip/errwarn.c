@@ -176,9 +176,7 @@ int log_debug (const char *fmt, ...)
 
 /* Find %m in the input string and substitute an error message string. */
 
-void do_percentm (obuf, ibuf)
-     char *obuf;
-     const char *ibuf;
+void do_percentm(char *obuf, const char *ibuf)
 {
 	const char *s = ibuf;
 	char *p = obuf;
@@ -221,8 +219,7 @@ void do_percentm (obuf, ibuf)
 }
 
 #ifdef NO_STRERROR
-char *strerror (err)
-	int err;
+char *strerror(int err)
 {
 	extern char *sys_errlist [];
 	extern int sys_nerr;
@@ -237,7 +234,7 @@ char *strerror (err)
 #endif /* NO_STRERROR */
 
 #ifdef _WIN32
-char *pWSAError ()
+char *pWSAError (void)
 {
   int err = WSAGetLastError ();
 

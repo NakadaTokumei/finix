@@ -103,7 +103,7 @@ struct sec_buffer {
     uint32_t offset;
 };
 
-static const unsigned char ntlmsigature[8] = "NTLMSSP\x00";
+static const unsigned char ntlmsigature[8] __attribute__((__nonstring__)) = "NTLMSSP\x00";
 
 /*
  *

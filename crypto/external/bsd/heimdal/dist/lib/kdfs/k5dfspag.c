@@ -138,7 +138,7 @@ static int (*dpagaix)(int, int, int, int, int, int) = 0;
 
 static sigjmp_buf setpag_buf;
 
-static sigtype mysig()
+static sigtype mysig(void)
 {
   siglongjmp(setpag_buf, 1);
 }
@@ -150,9 +150,7 @@ static sigtype mysig()
  *
  */
 
-static int  krb5_dfs_pag_syscall(opt1,opt2)
-  int opt1;
-  int opt2;
+static int  krb5_dfs_pag_syscall(int opt1, int opt2)
 {
   handler sa1, osa1;
   handler sa2, osa2;
@@ -198,8 +196,7 @@ static int  krb5_dfs_pag_syscall(opt1,opt2)
  * and return its value.
  */
 
-int krb5_dfs_newpag(new_pag)
-  int new_pag;
+int krb5_dfs_newpag(int new_pag)
 {
   return(krb5_dfs_pag_syscall(AFSCALL_SETPAG, new_pag));
 }
@@ -210,7 +207,7 @@ int krb5_dfs_newpag(new_pag)
  * get the current PAG. Used mostly as a test.
  */
 
-int krb5_dfs_getpag()
+int krb5_dfs_getpag(void)
 {
   return(krb5_dfs_pag_syscall(AFSCALL_GETPAG, 0));
 }
@@ -246,12 +243,8 @@ int krb5_dfs_getpag()
  * DEE - 7/97
  */
 
-int krb5_dfs_pag(context, flag, principal, luser)
-	krb5_context context;
-    int flag; /* 1 if a forwarded TGT is to be used */
-	krb5_principal principal;
-	const char *luser;
-
+int krb5_dfs_pag(krb5_context context, int flag, krb5_principal principal,
+        const char *luser)
 {
 
   struct stat stx;
@@ -359,10 +352,8 @@ int krb5_dfs_pag(context, flag, principal, luser)
  */
 
 krb5_boolean
-krb5_dfs_pag(context, principal, luser)
-	krb5_context context;
-	krb5_principal principal;
-	const char *luser;
+krb5_dfs_pag(krb5_context context, krb5_principal principal,
+        const char *luser)
 {
 	return(0);
 }

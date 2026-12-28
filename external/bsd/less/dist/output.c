@@ -45,7 +45,7 @@ extern int bl_fg_color, bl_bg_color;
  * Display the line which is in the line buffer.
  */
 	public void
-put_line()
+put_line(void)
 {
 	register int c;
 	register int i;
@@ -95,7 +95,7 @@ static char *ob = obuf;
  * overwritten or scrolled away.
  */
 	public void
-flush()
+flush(void)
 {
 	register int n;
 	register int fd;
@@ -495,7 +495,7 @@ less_printf(fmt, parg)
  * become the next command.
  */
 	public void
-get_return()
+get_return(void)
 {
 	int c;
 

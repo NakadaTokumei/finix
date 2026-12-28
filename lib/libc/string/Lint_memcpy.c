@@ -9,10 +9,7 @@
 
 /*ARGSUSED*/
 void *
-memcpy(dst, src, len)
-	void *dst;
-	const void *src;
-	size_t len;
+memcpy(void *dst, const void *src, size_t len)
 {
 	return (0);
 }

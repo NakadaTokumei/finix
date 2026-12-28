@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 char *
-strcpy(dst, src)
-	char *dst;
-	const char *src;
+strcpy(char *dst, const char *src)
 {
 	return (0);
 }

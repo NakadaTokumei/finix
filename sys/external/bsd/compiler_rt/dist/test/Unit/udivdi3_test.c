@@ -27,7 +27,7 @@ int test__udivdi3(du_int a, du_int b, du_int expected_q)
     return q != expected_q;
 }
 
-int main()
+int main(void)
 {
     if (test__udivdi3(0, 1, 0))
         return 1;

@@ -256,7 +256,7 @@ static unsigned char dh2048_g[] = {
     0x02,
 };
 
-DH *get_dh2048()
+DH *get_dh2048(void)
 {
     DH *dh;
 
@@ -672,7 +672,7 @@ typedef struct {
     char buff[1];
 } EBCDIC_OUTBUFF;
 
-BIO_METHOD *BIO_f_ebcdic_filter()
+BIO_METHOD *BIO_f_ebcdic_filter(void)
 {
     return (&methods_ebcdic);
 }

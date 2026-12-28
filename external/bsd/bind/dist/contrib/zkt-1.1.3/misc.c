@@ -772,7 +772,7 @@ void	verbmesg (int verblvl, const zconf_t *conf, char *fmt, ...)
 /*****************************************************************
 **	logflush ()
 *****************************************************************/
-void logflush ()
+void logflush (void)
 {
         fflush (stdout);
 }
@@ -975,7 +975,7 @@ char	*age2str (time_t sec)
 /*****************************************************************
 **	start_timer ()
 *****************************************************************/
-time_t	start_timer ()
+time_t	start_timer (void)
 {
 	return (time(NULL));
 }

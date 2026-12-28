@@ -47,7 +47,7 @@ int test__subvti3(ti_int a, ti_int b)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
 //     test__subvti3(make_ti(0x8000000000000000LL, 0), 1);  // should abort

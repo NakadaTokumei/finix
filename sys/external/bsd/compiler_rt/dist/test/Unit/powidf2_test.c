@@ -29,7 +29,7 @@ int test__powidf2(double a, si_int b, double expected)
     return !correct;
 }
 
-int main()
+int main(void)
 {
     if (test__powidf2(0, 0, 1))
         return 1;

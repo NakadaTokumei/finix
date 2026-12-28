@@ -199,7 +199,7 @@ static	optSheet sheets[] = {
 /* callbacks */
 
 #if defined(SelfTest)
-void __vi_cancel_cb()
+void __vi_cancel_cb(void)
 {
     puts( "cancelled" );
 }

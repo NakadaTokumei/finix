@@ -26,9 +26,7 @@ void parent1(int childpid);
 void func(int s);
 void child1(void);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0xFFFF;
 
@@ -45,7 +43,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test1a()
+void test1a(void)
 {
   int i, n, pid;
 
@@ -63,7 +61,7 @@ void test1a()
   }
 }
 
-void parent()
+void parent(void)
 {
 
   int n;
@@ -72,14 +70,13 @@ void parent()
   wait(&n);
 }
 
-void child(i)
-int i;
+void child(int i)
 {
   (void) getpid();
   exit(100+i);
 }
 
-void test1b()
+void test1b(void)
 {
   int i, k;
 
@@ -98,8 +95,7 @@ void test1b()
   }
 }
 
-void parent1(childpid)
-int childpid;
+void parent1(int childpid)
 {
 
   int n;
@@ -110,14 +106,13 @@ int childpid;
   wait(&n);
 }
 
-void func(s)
-int s;				/* for ANSI */
+void func(int s)
 {
   glov++;
   gct++;
 }
 
-void child1()
+void child1(void)
 {
   while (glov == 0);
   exit(gct);

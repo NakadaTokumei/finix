@@ -80,7 +80,7 @@ tinythread(void *arg)
 }
 
 void
-rumptest_tsleep()
+rumptest_tsleep(void)
 {
 	struct lwp *notbigl[NTHREADS];
 	int rv, i;

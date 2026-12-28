@@ -35,7 +35,7 @@ char assumption_1[sizeof(long double) * CHAR_BIT == 128] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #if __LDBL_MANT_DIG__ == 113
     if (test__fixtfsi(makeInf128(), 0x7fffffff))

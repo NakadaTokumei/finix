@@ -1805,7 +1805,7 @@ static void nistp_single_test(const struct nistp_test_params *test)
     BN_CTX_free(ctx);
 }
 
-static void nistp_tests()
+static void nistp_tests(void)
 {
     unsigned i;
 

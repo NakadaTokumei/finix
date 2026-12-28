@@ -222,7 +222,7 @@ const	char	*lg_lvl2str (lg_lvl_t level)
 **	lg_geterrcnt () -- returns the current value of the internal
 **	error counter
 *****************************************************************/
-long	lg_geterrcnt ()
+long	lg_geterrcnt (void)
 {
 	return lg_errcnt;
 }
@@ -240,7 +240,7 @@ long	lg_seterrcnt (long value)
 **	lg_reseterrcnt () -- resets the internal error counter to 0
 **	returns the current value 
 *****************************************************************/
-long	lg_reseterrcnt ()
+long	lg_reseterrcnt (void)
 {
 	return lg_seterrcnt (0L);
 }
@@ -284,7 +284,7 @@ int	lg_open (const char *progname, const char *facility, const char *syslevel, c
 **	return 0 if no error log file is currently open,
 **	otherwise the return code of fclose is returned.
 *****************************************************************/
-int	lg_close ()
+int	lg_close (void)
 {
 	int	ret = 0;
 
@@ -330,7 +330,7 @@ int	lg_zone_start (const char *dir, const char *domain)
 **		 0 on success
 **		 -1 on file open error
 *****************************************************************/
-int	lg_zone_end ()
+int	lg_zone_end (void)
 {
 	if ( lg_fp && lg_fpsave )
 	{

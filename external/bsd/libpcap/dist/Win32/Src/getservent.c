@@ -55,8 +55,7 @@ static char *serv_aliases[MAXALIASES];
 int _serv_stayopen;
 
 void
-setservent(f)
-	int f;
+setservent(int f)
 {
 	if (servf == NULL)
 		servf = fopen(SERVDB, "r" );
@@ -66,7 +65,7 @@ setservent(f)
 }
 
 void
-endservent()
+endservent(void)
 {
 	if (servf) {
 		fclose(servf);
@@ -76,7 +75,7 @@ endservent()
 }
 
 struct servent *
-getservent()
+getservent(void)
 {
 	char *p;
 	register char *cp, **q;

@@ -896,10 +896,11 @@ getbpbinfo(int fd, const char *fname, const char *dtype, int iflag,
 	    return -1;
 	bpb->spt = nsectors;
     }
-    if (!bpb->hds)
+    if (!bpb->hds) {
 	if (ckgeom(fname, ntracks, "drive heads") == -1)
 	    return -1;
 	bpb->hds = ntracks;
+    }
     if (!bpb->bsec)
 	bpb->bsec = size;
 

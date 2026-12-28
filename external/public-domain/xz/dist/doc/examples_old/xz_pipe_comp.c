@@ -117,7 +117,7 @@ int xz_compress (FILE *in_file, FILE *out_file)
 	return ret;
 }
 
-int main ()
+int main (void)
 {
 	int ret;
 

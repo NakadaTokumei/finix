@@ -475,7 +475,7 @@ static struct loption option[] =
  * Initialize each option to its default value.
  */
 	public void
-init_option()
+init_option(void)
 {
 	register struct loption *o;
 	char *p;

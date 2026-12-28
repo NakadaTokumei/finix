@@ -1,122 +1,194 @@
-#	$NetBSD: Makefile,v 1.30 2015/01/29 20:41:36 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMSupport
 
-NOGCCERROR=	yes
-
 .include <bsd.init.mk>
 
-.PATH: ${LLVM_SRCDIR}/lib/Support
+.PATH: \
+	${LLVM_SRCDIR}/lib/Support \
+	${LLVM_SRCDIR}/lib/Support/BLAKE3
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/Support
 
-SRCS+=	APFloat.cpp \
+CPPFLAGS+=	-DBLAKE3_NO_AVX512 -DBLAKE3_NO_AVX2 -DBLAKE3_NO_SSE41 -DBLAKE3_NO_SSE2 -DBLAKE3_USE_NEON=0
+
+SRCS+= \
+	blake3.c \
+	blake3_dispatch.c \
+	blake3_portable.c \
+	ABIBreak.cpp \
+	AMDGPUMetadata.cpp \
+	APFixedPoint.cpp \
+	APFloat.cpp \
 	APInt.cpp \
 	APSInt.cpp \
-	ARMBuildAttrs.cpp \
+	ARMBuildAttributes.cpp \
+	AArch64AttributeParser.cpp \
+	AArch64BuildAttributes.cpp \
+	ARMAttributeParser.cpp \
 	ARMWinEH.cpp \
+	AllocToken.cpp \
 	Allocator.cpp \
+	AutoConvert.cpp \
+	Base64.cpp \
+	BalancedPartitioning.cpp \
+	BinaryStreamError.cpp \
+	BinaryStreamReader.cpp \
+	BinaryStreamRef.cpp \
+	BinaryStreamWriter.cpp \
 	BlockFrequency.cpp \
 	BranchProbability.cpp \
+	BuryPointer.cpp \
+	CachePruning.cpp \
+	Caching.cpp \
+	CHERICapabilityFormat.cpp \
 	circular_raw_ostream.cpp \
+	Chrono.cpp \
+	COM.cpp \
+	CodeGenCoverage.cpp \
 	CommandLine.cpp \
 	Compression.cpp \
-	ConvertUTF.c \
+	CRC.cpp \
+	ConvertUTF.cpp \
+	ConvertEBCDIC.cpp \
 	ConvertUTFWrapper.cpp \
 	CrashRecoveryContext.cpp \
+	CSKYAttributes.cpp \
+	CSKYAttributeParser.cpp \
 	DataExtractor.cpp \
-	DataStream.cpp \
 	Debug.cpp \
+	DebugCounter.cpp \
 	DeltaAlgorithm.cpp \
+	DeltaTree.cpp \
+	DivisionByConstantInfo.cpp \
 	DAGDeltaAlgorithm.cpp \
-	Dwarf.cpp \
+	DJB.cpp \
+	DXILABI.cpp \
+	DynamicAPInt.cpp \
+	ELFAttributes.cpp \
+	ELFAttrParserCompact.cpp \
+	ELFAttrParserExtended.cpp \
+	Error.cpp \
 	ErrorHandling.cpp \
-	FileOutputBuffer.cpp \
+	ExponentialBackoff.cpp \
+	ExtensibleRTTI.cpp \
+	FileCollector.cpp \
 	FileUtilities.cpp \
+	FileOutputBuffer.cpp \
+	FloatingPointMode.cpp \
 	FoldingSet.cpp \
 	FormattedStream.cpp \
+	FormatVariadic.cpp \
+	GlobPattern.cpp \
 	GraphWriter.cpp \
-	Hashing.cpp \
+	HexagonAttributeParser.cpp \
+	HexagonAttributes.cpp \
+	InitLLVM.cpp \
+	InstructionCost.cpp \
 	IntEqClasses.cpp \
 	IntervalMap.cpp \
-	IntrusiveRefCntPtr.cpp \
-	IsInf.cpp \
-	IsNAN.cpp \
+	Jobserver.cpp \
+	JSON.cpp \
+	KnownBits.cpp \
+	KnownFPClass.cpp \
 	LEB128.cpp \
 	LineIterator.cpp \
 	Locale.cpp \
 	LockFileManager.cpp \
-	MD5.cpp \
 	ManagedStatic.cpp \
 	MathExtras.cpp \
+	MemAlloc.cpp \
 	MemoryBuffer.cpp \
-	MemoryObject.cpp \
-	Options.cpp \
+	MemoryBufferRef.cpp \
+	ModRef.cpp \
+	MD5.cpp \
+	MSP430Attributes.cpp \
+	MSP430AttributeParser.cpp \
+	Mustache.cpp \
+	NativeFormatting.cpp \
+	OptimizedStructLayout.cpp \
+	Optional.cpp \
+	OptionStrCmp.cpp \
+	PGOOptions.cpp \
+	Parallel.cpp \
 	PluginLoader.cpp \
 	PrettyStackTrace.cpp \
+	RandomNumberGenerator.cpp \
+	IntegerInclusiveInterval.cpp \
 	Regex.cpp \
+	RewriteBuffer.cpp \
+	RewriteRope.cpp \
+	RISCVAttributes.cpp \
+	RISCVAttributeParser.cpp \
+	RISCVISAUtils.cpp \
+	ScaledNumber.cpp \
+	ScopedPrinter.cpp \
+	SHA1.cpp \
+	SHA256.cpp \
+	Signposts.cpp \
+	SipHash.cpp \
+	SlowDynamicAPInt.cpp \
 	SmallPtrSet.cpp \
 	SmallVector.cpp \
 	SourceMgr.cpp \
 	SpecialCaseList.cpp \
 	Statistic.cpp \
-	StreamingMemoryObject.cpp \
 	StringExtras.cpp \
 	StringMap.cpp \
-	StringPool.cpp \
+	StringSaver.cpp \
 	StringRef.cpp \
+	SuffixTreeNode.cpp \
+	SuffixTree.cpp \
 	SystemUtils.cpp \
-	TargetRegistry.cpp \
+	TarWriter.cpp \
+	TextEncoding.cpp \
+	ThreadPool.cpp \
+	TimeProfiler.cpp \
 	Timer.cpp \
 	ToolOutputFile.cpp \
-	Triple.cpp \
+	TrieRawHashMap.cpp \
 	Twine.cpp \
 	Unicode.cpp \
-	Watchdog.cpp \
+	UnicodeCaseFold.cpp \
+	UnicodeNameToCodepoint.cpp \
+	UnicodeNameToCodepointGenerated.cpp \
+	VersionTuple.cpp \
+	VirtualFileSystem.cpp \
+	VirtualOutputBackend.cpp \
+	VirtualOutputBackends.cpp \
+	VirtualOutputConfig.cpp \
+	VirtualOutputError.cpp \
+	VirtualOutputFile.cpp \
+	Win64EH.cpp \
+	WithColor.cpp \
 	YAMLParser.cpp \
 	YAMLTraits.cpp \
 	raw_os_ostream.cpp \
 	raw_ostream.cpp \
+	raw_ostream_proxy.cpp \
+	raw_socket_stream.cpp \
 	regcomp.c \
 	regerror.c \
 	regexec.c \
 	regfree.c \
-	regstrlcpy.c
-
-SRCS+=	Atomic.cpp \
+	regstrlcpy.c \
+	xxhash.cpp \
+	Z3Solver.cpp \
+	Atomic.cpp \
 	DynamicLibrary.cpp \
 	Errno.cpp \
-	Host.cpp \
 	Memory.cpp \
-	Mutex.cpp \
 	Path.cpp \
 	Process.cpp \
 	Program.cpp \
+	ProgramStack.cpp \
 	RWMutex.cpp \
-	RandomNumberGenerator.cpp \
-	ScaledNumber.cpp \
-	SearchForAddressOfSpecialSymbol.cpp \
 	Signals.cpp \
-	ThreadLocal.cpp \
 	Threading.cpp \
-	TimeValue.cpp \
-	Valgrind.cpp
+	Valgrind.cpp \
+	Watchdog.cpp \
+	zOSLibFunctions.cpp
 
-.PATH: ${LLVM_SRCDIR}/lib/Support/Unix
-
-SRCS+=	Host.inc \
-	Memory.inc \
-	Mutex.inc \
-	Path.inc \
-	Process.inc \
-	Program.inc \
-	RWMutex.inc \
-	Signals.inc \
-	Watchdog.inc \
-	ThreadLocal.inc \
-	TimeValue.inc
-
-.for src in ${SRCS:M*.c}
-CPPFLAGS.${src}+=	-std=gnu99
-.endfor
+# LLVM LINK_COMPONENTS: Demangle
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

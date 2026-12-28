@@ -58,7 +58,7 @@ dev_findvendor(char *buf, size_t len, const char *words, size_t nwords,
 {
 	size_t n;
 
-	for (n = 0; n < nvendors; n++) {
+	for (n = 0; n < nvendors; ) {
 		if (vendors[n] == vendor)
 			return dev_untokenstring(words, &vendors[n + 1],
 			    buf, len);
@@ -67,6 +67,7 @@ dev_findvendor(char *buf, size_t len, const char *words, size_t nwords,
 		n++;
 		while (vendors[n] != 0 && n < nvendors)
 			n++;
+		n++;
 	}
 	snprintf(buf, len, "vendor %4.4x", vendor);
 	return NULL;

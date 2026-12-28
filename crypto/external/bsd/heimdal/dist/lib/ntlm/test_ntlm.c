@@ -188,7 +188,7 @@ test_keys(void)
 	*password = "test1234",
 	*target = "TESTNT";
     const unsigned char
-	serverchallenge[8] = "\x67\x7f\x1c\x55\x7a\x5e\xe9\x6c";
+	serverchallenge[8] __attribute__((__nonstring__)) = "\x67\x7f\x1c\x55\x7a\x5e\xe9\x6c";
     struct ntlm_buf infotarget, infotarget2, answer, key;
     unsigned char ntlmv2[16], ntlmv2_1[16];
     int ret;
@@ -261,9 +261,9 @@ test_ntlm2_session_resp(void)
 	"\xb7\x9d\x5a\xd1\xf4\xee\xd3\xdf"
 	"\x82\xac\xa4\xc3\x68\x1d\xd4\x55";
 
-    const unsigned char client_nonce[8] =
+    const unsigned char client_nonce[8] __attribute__((__nonstring__)) =
 	"\xff\xff\xff\x00\x11\x22\x33\x44";
-    const unsigned char server_challenge[8] =
+    const unsigned char server_challenge[8] __attribute__((__nonstring__)) =
 	"\x01\x23\x45\x67\x89\xab\xcd\xef";
 
     const unsigned char ntlm_hash[16] =

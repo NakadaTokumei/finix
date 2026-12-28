@@ -26,9 +26,7 @@ void test11b(void);
 void test11c(void);
 void test11d(void);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0xFFFF;
 
@@ -58,7 +56,7 @@ char *argv[];
   return(-1);
 }
 
-void test11a()
+void test11a(void)
 {
 /* Test exec */
   int n, fd;
@@ -110,7 +108,7 @@ void test11a()
   }
 }
 
-void test11b()
+void test11b(void)
 {
   int n;
   char *argv[5];
@@ -131,7 +129,7 @@ void test11b()
   }
 }
 
-void test11c()
+void test11c(void)
 {
 /* Test getlogin().  This test  MUST run setuid root. */
 
@@ -174,7 +172,7 @@ void test11c()
   fclose(stream);
 }
 
-void test11d()
+void test11d(void)
 {
   int fd;
   struct stat statbuf;

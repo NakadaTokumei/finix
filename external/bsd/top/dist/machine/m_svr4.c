@@ -177,7 +177,7 @@ char *memorynames[] =
 {"K real, ", "K active, ", "K free, ", "K swap, ", "K free swap", NULL};
 
 /* forward reference for qsort comparison function */
-int proc_compare();
+int proc_compare(struct prpsinfo **pp1, struct prpsinfo **pp2);
 
 static int kmem = -1;
 static int nproc;
@@ -191,10 +191,10 @@ static DIR *proc_dir;
 extern int errno;
 extern char *sys_errlist[];
 extern char *myname;
-extern int check_nlist ();
-extern int getkval ();
+extern int check_nlist (register struct nlist *nlst);
+extern int getkval (unsigned long offset, int *ptr, int size, char *refstr);
 extern void perror ();
-extern void getptable ();
+extern void getptable (struct prpsinfo *baseptr);
 extern void quit ();
 extern int nlist ();
 

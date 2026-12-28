@@ -49,7 +49,7 @@ int hgfs_init(const struct sffs_table **tablep)
 /*===========================================================================*
  *				hgfs_cleanup				     *
  *===========================================================================*/
-void hgfs_cleanup()
+void hgfs_cleanup(void)
 {
 /* Clean up state.
  */

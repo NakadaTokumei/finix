@@ -150,23 +150,37 @@ ti_puts(const TERMINAL *term, const char *str, int affcnt,
 	    str, affcnt, outc, args);
 }
 
+struct _ti_outc_ctx {
+	int (*outc)(int);
+};
+
+static int
+_ti_outc_trampoline(int c, void *arg)
+{
+	const struct _ti_outc_ctx *ctx = arg;
+
+	return ctx->outc(c);
+}
+
 int
 ti_putp(const TERMINAL *term, const char *str)
 {
+	struct _ti_outc_ctx ctx = { putchar };
 
 	_DIAGASSERT(term != NULL);
 	_DIAGASSERT(str != NULL);
-	return ti_puts(term, str, 1, (int (*)(int, void *))putchar, NULL);
+	return ti_puts(term, str, 1, _ti_outc_trampoline, &ctx);
 }
 
 int
 tputs(const char *str, int affcnt, int (*outc)(int))
 {
+	struct _ti_outc_ctx ctx = { outc };
 
 	_DIAGASSERT(str != NULL);
 	_DIAGASSERT(outc != NULL);
 	return _ti_puts(1, ospeed, PC, str, affcnt,
-	    (int (*)(int, void *))outc, NULL);
+	    _ti_outc_trampoline, &ctx);
 }
 
 int

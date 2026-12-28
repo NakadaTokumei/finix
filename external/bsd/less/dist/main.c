@@ -67,9 +67,7 @@ extern int	pr_type;
  * Entry point.
  */
 int
-main(argc, argv)
-	int argc;
-	char *argv[];
+main(int argc, char *argv[])
 {
 	IFILE ifile;
 	char *s;

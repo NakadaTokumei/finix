@@ -10,7 +10,7 @@ __weak_alias(pipe, _pipe)
 #endif
 
 int
-pipe2(int fild[2], int flags)
+pipe2(int *fild, int flags)
 {
 	message m;
 
@@ -25,7 +25,7 @@ pipe2(int fild[2], int flags)
 }
 
 int
-pipe(int fild[2])
+pipe(int *fild)
 {
 	return pipe2(fild, 0);
 }

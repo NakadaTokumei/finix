@@ -243,8 +243,7 @@ void *xmalloc(long size)
 /*
  * Initialize globals, get kernel offsets and stuff...
  */
-int machine_init(statics)
-    struct statics *statics;
+int machine_init(struct statics *statics)
 {
 #ifdef OLD
     if ((kmem = open(KMEM, O_RDONLY)) == -1) {
@@ -293,8 +292,7 @@ int machine_init(statics)
     return(0);
 }
 
-char *format_header(uname_field)
-    register char *uname_field;
+char *format_header(register char *uname_field)
 {
     register char *ptr;
 
@@ -310,8 +308,7 @@ char *format_header(uname_field)
 
 
 
-void get_system_info(si)
-    struct system_info *si;
+void get_system_info(struct system_info *si)
 {
 #ifdef OLD
     long long load_avg[3];
@@ -412,10 +409,8 @@ void get_system_info(si)
 
 static struct handle handle;
 
-caddr_t get_process_info(si, sel, compare_index)
-    struct system_info *si;
-    struct process_select *sel;
-    int compare_index;
+caddr_t get_process_info(struct system_info *si, struct process_select *sel,
+        int compare_index)
 {
     int i, nproc;
     int active_procs = 0, total_procs = 0;
@@ -533,9 +528,7 @@ char fmt[128];		/* static area where result is built */
 #define weighted_cpu(pp) (PROCTIME(pp) == 0 ? 0.0 : \
                         (((PROCTIME(pp)*100.0)/(curtime-pi->pi_start))))
 
-char *format_next_process(handle, get_userid)
-    caddr_t handle;
-    char *(*get_userid)();
+char *format_next_process(caddr_t handle, char *(*get_userid)())
 {
     register struct handle *hp;
     register struct procentry64 *pi;
@@ -595,11 +588,7 @@ char *format_next_process(handle, get_userid)
  *  	    really didn't want the overhead of another argument).
  *  	
  */
-int getkval(offset, ptr, size, refstr)
-    unsigned long offset;
-    caddr_t ptr;
-    int size;
-    char *refstr;
+int getkval(unsigned long offset, caddr_t ptr, int size, char *refstr)
 {
     int upper_2gb = 0;
 
@@ -670,9 +659,7 @@ static unsigned char sorted_state[] =
 /* compare_cpu - the comparison function for sorting by cpu percentage */
 
 int
-compare_cpu(ppi1, ppi2)
-    struct procentry64 **ppi1;
-    struct procentry64 **ppi2;
+compare_cpu(struct procentry64 **ppi1, struct procentry64 **ppi2)
 {
     register struct procentry64 *pi1 = *ppi1, *pi2 = *ppi2;
     register int result;
@@ -692,9 +679,7 @@ compare_cpu(ppi1, ppi2)
 /* compare_size - the comparison function for sorting by total memory usage */
 
 int
-compare_size(ppi1, ppi2)
-    struct procentry64 **ppi1;
-    struct procentry64 **ppi2;
+compare_size(struct procentry64 **ppi1, struct procentry64 **ppi2)
 {
     register struct procentry64 *pi1 = *ppi1, *pi2 = *ppi2;
     register int result;
@@ -714,9 +699,7 @@ compare_size(ppi1, ppi2)
 /* compare_res - the comparison function for sorting by resident set size */
 
 int
-compare_res(ppi1, ppi2)
-    struct procentry64 **ppi1;
-    struct procentry64 **ppi2;
+compare_res(struct procentry64 **ppi1, struct procentry64 **ppi2)
 {
     register struct procentry64 *pi1 = *ppi1, *pi2 = *ppi2;
     register int result;
@@ -736,9 +719,7 @@ compare_res(ppi1, ppi2)
 /* compare_time - the comparison function for sorting by total cpu time */
 
 int
-compare_time(ppi1, ppi2)
-    struct procentry64 **ppi1;
-    struct procentry64 **ppi2;
+compare_time(struct procentry64 **ppi1, struct procentry64 **ppi2)
 {
     register struct procentry64 *pi1 = *ppi1, *pi2 = *ppi2;
     register int result;
@@ -758,9 +739,7 @@ compare_time(ppi1, ppi2)
 /* compare_prio - the comparison function for sorting by cpu percentage */
 
 int
-compare_prio(ppi1, ppi2)
-    struct procentry64 **ppi1;
-    struct procentry64 **ppi2;
+compare_prio(struct procentry64 **ppi1, struct procentry64 **ppi2)
 {
     register struct procentry64 *pi1 = *ppi1, *pi2 = *ppi2;
     register int result;
@@ -777,8 +756,7 @@ compare_prio(ppi1, ppi2)
 }
     
 
-int proc_owner(pid)
-int pid;
+int proc_owner(int pid)
 {
    register struct procentry64 **prefp = pref;
    register int cnt = pref_len;

@@ -712,7 +712,7 @@ atl2_recv(struct netdriver_data * data, size_t max)
 		size = max;
 
 	/* Copy out the packet. */
-		netdriver_copyout(data, 0, rxd->data, size);
+	netdriver_copyout(data, 0, rxd->data, size);
 
 	/* We are done with this packet.  Move on to the next. */
 	atl2_rx_advance(TRUE /*next*/);

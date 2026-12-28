@@ -24,7 +24,7 @@
 
 #include <stdio.h>
 
-int main ()
+int main (void)
 {
    int i;
    for (i = 0; i < 48500000 ; i++)

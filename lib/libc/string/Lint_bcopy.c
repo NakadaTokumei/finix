@@ -9,9 +9,6 @@
 
 /*ARGSUSED*/
 void
-bcopy(src, dst, len)
-	const void *src;
-	void *dst;
-	size_t len;
+bcopy(const void *src, void *dst, size_t len)
 {
 }

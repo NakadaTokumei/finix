@@ -64,7 +64,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test28a()
+void test28a(void)
 {
   int mode;			/* used in for loop */
   struct stat st;
@@ -158,7 +158,7 @@ void test28a()
   if (st.st_mtime >= time2) e(44);
 }
 
-void test28b()
+void test28b(void)
 {				/* Test critical values. */
   struct stat st;
   DIR *dirp;
@@ -332,7 +332,7 @@ void test28b()
   if (rmdir("foo") != 0) e(71);	/* clean up */
 }
 
-void test28c()
+void test28c(void)
 {				/* Test error handeling. */
   subtest = 3;
 
@@ -377,7 +377,7 @@ void test28c()
   System("rm -rf foo");		/* clean up */
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

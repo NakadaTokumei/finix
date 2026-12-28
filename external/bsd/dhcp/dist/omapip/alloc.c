@@ -251,7 +251,7 @@ dmalloc_reuse(void *foo, const char *file, int line, int justref) {
 	dmalloc_outstanding += dp -> size;
 }
 
-void dmalloc_dump_outstanding ()
+void dmalloc_dump_outstanding (void)
 {
 	static unsigned long dmalloc_cutoff_point;
 	struct dmalloc_preamble *dp;
@@ -447,7 +447,7 @@ static int dmalloc_find_entry (struct dmalloc_preamble *dp,
 		return dmalloc_find_entry (dp, array, 0, middle);
 }
 
-void omapi_print_dmalloc_usage_by_caller ()
+void omapi_print_dmalloc_usage_by_caller (void)
 {
 	struct dmalloc_preamble *dp;
 	int ccur, cmax, i;
@@ -682,8 +682,8 @@ isc_result_t omapi_object_dereference (omapi_object_t **h,
 				omapi_object_dereference
 					(&hp -> outer, file, line);
 /*			if (!hp -> type -> freer) */
-				rc_register (file, line, h, hp,
-					     0, 1, hp -> type -> rc_flag);
+			rc_register (file, line, h, hp,
+				     0, 1, hp -> type -> rc_flag);
 			if (handle_reference) {
 				if (omapi_handle_clear(hp->handle) != 
 				    ISC_R_SUCCESS) {

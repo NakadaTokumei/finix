@@ -466,7 +466,7 @@ sef_cb_init(int type, sef_init_info_t * UNUSED(info))
 }
 
 static void
-sef_local_startup()
+sef_local_startup(void)
 {
 	/* Register init callbacks. */
 	sef_setcb_init_fresh(sef_cb_init);

@@ -291,13 +291,18 @@ static void load_update(void)
 	kloadinfo.last_clock = kclockinfo.uptime;
 }
 
+static int timer_irq_handler(struct irq_hook *hook)
+{
+	(void)hook;
+	return timer_int_handler();
+}
+
 int boot_cpu_init_timer(unsigned freq)
 {
 	if (init_local_timer(freq))
 		return -1;
 
-	if (register_local_timer_handler(
-				(irq_handler_t) timer_int_handler))
+	if (register_local_timer_handler(timer_irq_handler))
 		return -1;
 
 	return 0;

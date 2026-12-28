@@ -65,7 +65,7 @@ int test__muloti4(ti_int a, ti_int b, ti_int expected, int expected_overflow)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__muloti4(0, 0, 0, 0))

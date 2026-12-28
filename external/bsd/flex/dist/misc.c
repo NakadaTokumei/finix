@@ -94,9 +94,7 @@ static void sko_pop(bool* dc)
 }
 
 /* Append "#define defname value\n" to the running buffer. */
-void action_define (defname, value)
-     const char *defname;
-     int value;
+void action_define(const char *defname, int value)
 {
 	char    buf[MAXLINE];
 	char   *cpy;
@@ -141,8 +139,7 @@ static void action_m4_define (const char *defname, const char * value)
 #endif
 
 /* Append "new_text" to the running buffer. */
-void add_action (new_text)
-     const char   *new_text;
+void add_action(const char *new_text)
 {
 	int     len = strlen (new_text);
 
@@ -170,9 +167,7 @@ void add_action (new_text)
 
 /* allocate_array - allocate memory for an integer array of the given size */
 
-void   *allocate_array (size, element_size)
-     int size;
-     size_t element_size;
+void   *allocate_array(int size, size_t element_size)
 {
 	register void *mem;
 	size_t  num_bytes = element_size * size;
@@ -188,8 +183,7 @@ void   *allocate_array (size, element_size)
 
 /* all_lower - true if a string is all lower-case */
 
-int all_lower (str)
-     register char *str;
+int all_lower(register char *str)
 {
 	while (*str) {
 		if (!isascii ((Char) * str) || !islower ((Char) * str))
@@ -203,8 +197,7 @@ int all_lower (str)
 
 /* all_upper - true if a string is all upper-case */
 
-int all_upper (str)
-     register char *str;
+int all_upper(register char *str)
 {
 	while (*str) {
 		if (!isascii ((Char) * str) || !isupper ((Char) * str))
@@ -229,8 +222,7 @@ int intcmp (const void *a, const void *b)
  *		and exits.
  */
 
-void check_char (c)
-     int c;
+void check_char(int c)
 {
 	if (c >= CSIZE)
 		lerrsf (_("bad character '%s' detected in check_char()"),
@@ -246,8 +238,7 @@ void check_char (c)
 
 /* clower - replace upper-case letter to lower-case */
 
-Char clower (c)
-     register int c;
+Char clower(register int c)
 {
 	return (Char) ((isascii (c) && isupper (c)) ? tolower (c) : c);
 }
@@ -255,8 +246,7 @@ Char clower (c)
 
 /* copy_string - returns a dynamically allocated copy of a string */
 
-char   *copy_string (str)
-     register const char *str;
+char   *copy_string(register const char *str)
 {
 	register const char *c1;
 	register char *c2;
@@ -283,8 +273,7 @@ char   *copy_string (str)
  *    returns a dynamically allocated copy of a (potentially) unsigned string
  */
 
-Char   *copy_unsigned_string (str)
-     register Char *str;
+Char   *copy_unsigned_string(register Char *str)
 {
 	register Char *c;
 	Char   *copy;
@@ -316,7 +305,7 @@ int cclcmp (const void *a, const void *b)
 
 /* dataend - finish up a block of data declarations */
 
-void dataend ()
+void dataend (void)
 {
 	/* short circuit any output */
 	if (gentables) {
@@ -334,7 +323,7 @@ void dataend ()
 
 /* dataflush - flush generated data statements */
 
-void dataflush ()
+void dataflush (void)
 {
 	/* short circuit any output */
 	if (!gentables)
@@ -357,8 +346,7 @@ void dataflush ()
 
 /* flexerror - report an error message and terminate */
 
-void flexerror (msg)
-     const char *msg;
+void flexerror(const char *msg)
 {
 	fprintf (stderr, "%s: %s\n", program_name, msg);
 	flexend (1);
@@ -367,8 +355,7 @@ void flexerror (msg)
 
 /* flexfatal - report a fatal error message and terminate */
 
-void flexfatal (msg)
-     const char *msg;
+void flexfatal(const char *msg)
 {
 	fprintf (stderr, _("%s: fatal internal error, %s\n"),
 		 program_name, msg);
@@ -378,8 +365,7 @@ void flexfatal (msg)
 
 /* htoi - convert a hexadecimal digit string to an integer value */
 
-int htoi (str)
-     Char str[];
+int htoi(Char str[])
 {
 	unsigned int result;
 
@@ -391,9 +377,7 @@ int htoi (str)
 
 /* lerrif - report an error message formatted with one integer argument */
 
-void lerrif (msg, arg)
-     const char *msg;
-     int arg;
+void lerrif(const char *msg, int arg)
 {
 	char    errmsg[MAXLINE];
 
@@ -404,8 +388,7 @@ void lerrif (msg, arg)
 
 /* lerrsf - report an error message formatted with one string argument */
 
-void lerrsf (msg, arg)
-	const char *msg, arg[];
+void lerrsf(const char *msg, const char arg[])
 {
 	char    errmsg[MAXLINE];
 
@@ -432,9 +415,7 @@ void lerrsf_fatal (const char *msg, ...)
 
 /* line_directive_out - spit out a "#line" statement */
 
-void line_directive_out (output_file, do_infile)
-     FILE   *output_file;
-     int do_infile;
+void line_directive_out(FILE *output_file, int do_infile)
 {
 	char    directive[MAXLINE], filename[MAXLINE];
 	char   *s1, *s2, *s3;
@@ -482,7 +463,7 @@ void line_directive_out (output_file, do_infile)
  *               representing where the user's section 1 definitions end
  *		 and the prolog begins
  */
-void mark_defs1 ()
+void mark_defs1 (void)
 {
 	defs1_offset = 0;
 	action_array[action_index++] = '\0';
@@ -494,7 +475,7 @@ void mark_defs1 ()
 /* mark_prolog - mark the current position in the action array as
  *               representing the end of the action prolog
  */
-void mark_prolog ()
+void mark_prolog (void)
 {
 	action_array[action_index++] = '\0';
 	action_offset = action_index;
@@ -506,8 +487,7 @@ void mark_prolog ()
  *
  * Generates a data statement initializing the current 2-D array to "value".
  */
-void mk2data (value)
-     int value;
+void mk2data(int value)
 {
 	/* short circuit any output */
 	if (!gentables)
@@ -536,8 +516,7 @@ void mk2data (value)
  * Generates a data statement initializing the current array element to
  * "value".
  */
-void mkdata (value)
-     int value;
+void mkdata(int value)
 {
 	/* short circuit any output */
 	if (!gentables)
@@ -562,8 +541,7 @@ void mkdata (value)
 
 /* myctoi - return the integer represented by a string of digits */
 
-int myctoi (array)
-     const char *array;
+int myctoi(const char *array)
 {
 	int     val = 0;
 
@@ -575,8 +553,7 @@ int myctoi (array)
 
 /* myesc - return character corresponding to escape sequence */
 
-Char myesc (array)
-     Char array[];
+Char myesc(Char array[])
 {
 	Char    c, esc_char;
 
@@ -663,8 +640,7 @@ Char myesc (array)
 
 /* otoi - convert an octal digit string to an integer value */
 
-int otoi (str)
-     Char str[];
+int otoi(Char str[])
 {
 	unsigned int result;
 
@@ -677,60 +653,48 @@ int otoi (str)
  *	 generated scanner, keeping track of the line count.
  */
 
-void out (str)
-     const char *str;
+void out(const char *str)
 {
 	fputs (str, stdout);
 }
 
-void out_dec (fmt, n)
-     const char *fmt;
-     int n;
+void out_dec(const char *fmt, int n)
 {
 	fprintf (stdout, fmt, n);
 }
 
-void out_dec2 (fmt, n1, n2)
-     const char *fmt;
-     int n1, n2;
+void out_dec2(const char *fmt, int n1, int n2)
 {
 	fprintf (stdout, fmt, n1, n2);
 }
 
-void out_hex (fmt, x)
-     const char *fmt;
-     unsigned int x;
+void out_hex(const char *fmt, unsigned int x)
 {
 	fprintf (stdout, fmt, x);
 }
 
-void out_str (fmt, str)
-     const char *fmt, str[];
+void out_str(const char *fmt, const char str[])
 {
 	fprintf (stdout,fmt, str);
 }
 
-void out_str3 (fmt, s1, s2, s3)
-     const char *fmt, s1[], s2[], s3[];
+void out_str3(const char *fmt, const char s1[], const char s2[],
+        const char s3[])
 {
 	fprintf (stdout,fmt, s1, s2, s3);
 }
 
-void out_str_dec (fmt, str, n)
-     const char *fmt, str[];
-     int n;
+void out_str_dec(const char *fmt, const char str[], int n)
 {
 	fprintf (stdout,fmt, str, n);
 }
 
-void outc (c)
-     int c;
+void outc(int c)
 {
 	fputc (c, stdout);
 }
 
-void outn (str)
-     const char *str;
+void outn(const char *str)
 {
 	fputs (str,stdout);
     fputc('\n',stdout);
@@ -753,8 +717,7 @@ void out_m4_define (const char* def, const char* val)
  * The returned string is in static storage.
  */
 
-char   *readable_form (c)
-     register int c;
+char   *readable_form(register int c)
 {
 	static char rform[10];
 
@@ -798,10 +761,7 @@ char   *readable_form (c)
 
 /* reallocate_array - increase the size of a dynamic array */
 
-void   *reallocate_array (array, size, element_size)
-     void   *array;
-     int size;
-     size_t element_size;
+void   *reallocate_array(void *array, int size, size_t element_size)
 {
 	register void *new_array;
 	size_t  num_bytes = element_size * size;
@@ -820,7 +780,7 @@ void   *reallocate_array (array, size, element_size)
  *    Copies skelfile or skel array to stdout until a line beginning with
  *    "%%" or EOF is found.
  */
-void skelout ()
+void skelout (void)
 {
 	char    buf_storage[MAXLINE];
 	char   *buf = buf_storage;
@@ -951,8 +911,7 @@ void skelout ()
  * element_n.  Formats the output with spaces and carriage returns.
  */
 
-void transition_struct_out (element_v, element_n)
-     int element_v, element_n;
+void transition_struct_out(int element_v, int element_n)
 {
 
 	/* short circuit any output */
@@ -977,8 +936,7 @@ void transition_struct_out (element_v, element_n)
 /* The following is only needed when building flex's parser using certain
  * broken versions of bison.
  */
-void   *yy_flex_xmalloc (size)
-     int size;
+void   *yy_flex_xmalloc(int size)
 {
 	void   *result = flex_alloc ((size_t) size);
 
@@ -995,9 +953,7 @@ void   *yy_flex_xmalloc (size)
  * Sets region_ptr[0] through region_ptr[size_in_bytes - 1] to zero.
  */
 
-void zero_out (region_ptr, size_in_bytes)
-     char   *region_ptr;
-     size_t size_in_bytes;
+void zero_out(char *region_ptr, size_t size_in_bytes)
 {
 	register char *rp, *rp_end;
 
@@ -1011,8 +967,7 @@ void zero_out (region_ptr, size_in_bytes)
 /* Remove all '\n' and '\r' characters, if any, from the end of str.
  * str can be any null-terminated string, or NULL.
  * returns str. */
-char   *chomp (str)
-     char   *str;
+char   *chomp(char *str)
 {
 	char   *p = str;
 

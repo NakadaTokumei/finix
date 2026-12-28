@@ -353,7 +353,7 @@ float x[][2] =
 
 };
 
-int main()
+int main(void)
 {
     const unsigned N = sizeof(x) / sizeof(x[0]);
     unsigned i, j;

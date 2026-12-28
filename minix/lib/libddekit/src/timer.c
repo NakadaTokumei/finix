@@ -55,7 +55,7 @@ static void ddekit_timer_thread(void *data);
 /*****************************************************************************
  *    lock_timer                                                             *
  ****************************************************************************/
-static void lock_timer() 
+static void lock_timer(void) 
 {
 	ddekit_lock_lock(&lock);
 }
@@ -63,7 +63,7 @@ static void lock_timer()
 /*****************************************************************************
  *    unlock_timer                                                           *
  ****************************************************************************/
-static void unlock_timer() 
+static void unlock_timer(void) 
 {
 	ddekit_lock_unlock(&lock);
 }
@@ -273,7 +273,7 @@ void _ddekit_timer_interrupt(void)
 /*****************************************************************************
  *    _ddekit_timer_update                                                   *
  ****************************************************************************/
-void _ddekit_timer_update()
+void _ddekit_timer_update(void)
 {
 	lock_timer();
 

@@ -15,8 +15,8 @@
 #include "tests.h"
 
 
-static const uint8_t test_string[9] = "123456789";
-static const uint8_t test_unaligned[12] = "xxx123456789";
+static const uint8_t test_string[9] __attribute__((__nonstring__)) = "123456789";
+static const uint8_t test_unaligned[12] __attribute__((__nonstring__)) = "xxx123456789";
 
 
 static bool

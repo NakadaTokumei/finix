@@ -46,7 +46,7 @@ int have_billing_classes;
 
 /* Build the default classification rule tree. */
 
-void classification_setup ()
+void classification_setup (void)
 {
 	/* eval ... */
 	default_classification_rules = (struct executable_statement *)0;
@@ -64,17 +64,14 @@ void classification_setup ()
 		&default_collection;
 }
 
-void classify_client (packet)
-	struct packet *packet;
+void classify_client(struct packet *packet)
 {
 	execute_statements (NULL, packet, NULL, NULL, packet->options, NULL,
 			    &global_scope, default_classification_rules, NULL);
 }
 
-int check_collection (packet, lease, collection)
-	struct packet *packet;
-	struct lease *lease;
-	struct collection *collection;
+int check_collection(struct packet *packet, struct lease *lease,
+        struct collection *collection)
 {
 	struct class *class, *nc;
 	struct data_string data;
@@ -203,9 +200,7 @@ int check_collection (packet, lease, collection)
 	return matched;
 }
 
-void classify (packet, class)
-	struct packet *packet;
-	struct class *class;
+void classify(struct packet *packet, struct class *class)
 {
 	if (packet -> class_count < PACKET_MAX_CLASSES)
 		class_reference (&packet -> classes [packet -> class_count++],
@@ -255,9 +250,7 @@ isc_result_t find_class (struct class **class, const char *name,
 	return ISC_R_NOTFOUND;
 }
 
-int unbill_class (lease, class)
-	struct lease *lease;
-	struct class *class;
+int unbill_class(struct lease *lease, struct class *class)
 {
 	int i;
 
@@ -275,9 +268,7 @@ int unbill_class (lease, class)
 	return 1;
 }
 
-int bill_class (lease, class)
-	struct lease *lease;
-	struct class *class;
+int bill_class(struct lease *lease, struct class *class)
 {
 	int i;
 

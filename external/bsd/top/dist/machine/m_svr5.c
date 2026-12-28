@@ -182,15 +182,15 @@ char *ordernames[] =
 {"state", "cpu", "size", "res", "time", "pid", "uid", "rpid", "ruid", NULL};
 
 /* forward definitions for comparison functions */
-int proc_compare();
-int compare_cpu();
-int compare_size();
-int compare_res();
-int compare_time();
-int compare_pid();
-int compare_uid();
-int compare_rpid();
-int compare_ruid();
+int proc_compare(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_cpu(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_size(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_res(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_time(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_pid(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_uid(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_rpid(struct prpsinfo **pp1, struct prpsinfo **pp2);
+int compare_ruid(struct prpsinfo **pp1, struct prpsinfo **pp2);
 
 int (*proc_compares[])() = {
     proc_compare,
@@ -217,10 +217,10 @@ extern int errno;
 extern char *sys_errlist[];
 extern char *myname;
 extern long percentages ();
-extern int check_nlist ();
-extern int getkval ();
+extern int check_nlist (register struct nlist *nlst);
+extern int getkval (unsigned long offset, int *ptr, int size, char *refstr);
 extern void perror ();
-extern void getptable ();
+extern void getptable (struct prpsinfo *baseptr);
 extern void quit ();
 extern int nlist ();
 
@@ -1138,7 +1138,7 @@ static int get_cpustates(int *new)
 
 
 /* initialises kernel metrics access and gets #cpus */
-static int kmet_init()
+static int kmet_init(void)
 {
     uint32 *ncpu_p;
 
@@ -1178,7 +1178,7 @@ static int kmet_init()
 
 /* done with kernel metrics access */
 static int
-kmet_done()
+kmet_done(void)
 {
     if ( mas_close( md ) < 0 )
     {
@@ -1210,7 +1210,7 @@ kmet_get_cpu( int type, char *desc)
 }
 
 static int
-kmet_get_freemem()
+kmet_get_freemem(void)
 {
     dl_t            *fm_p, fm, fmc, denom;
     time_t          td1;
@@ -1246,7 +1246,7 @@ kmet_get_freemem()
  * return # of processes currently executing on system
  */
 static int
-kmet_get_nproc()
+kmet_get_nproc(void)
 {
     uint32 *p;
     if ((p = (uint32 *)mas_get_met( md, PROCUSE, 0 )) == NULL )

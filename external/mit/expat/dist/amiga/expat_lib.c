@@ -120,7 +120,7 @@ static struct Resident __attribute__((used)) lib_res = {
 };
 
 
-int32 _start()
+int32 _start(void)
 {
 	return RETURN_FAIL;
 }

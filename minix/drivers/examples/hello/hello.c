@@ -80,7 +80,7 @@ static int sef_cb_lu_state_save(int UNUSED(state), int UNUSED(flags)) {
     return OK;
 }
 
-static int lu_state_restore() {
+static int lu_state_restore(void) {
 /* Restore the state. */
     u32_t value;
 
@@ -91,7 +91,7 @@ static int lu_state_restore() {
     return OK;
 }
 
-static void sef_local_startup()
+static void sef_local_startup(void)
 {
     /*
      * Register init callbacks. Use the same function for all event types

@@ -326,7 +326,7 @@ unsigned char *io_data;
 int io_len;
 
 void
-handle_bwr()
+handle_bwr(void)
 {
 	/* handle buffer write ready interrupts. These happen in a non
 	 * predictable way (eg. we send a request but don't know if we are
@@ -356,7 +356,7 @@ handle_bwr()
 }
 
 void
-handle_brr()
+handle_brr(void)
 {
 	/* handle buffer read ready interrupts. genrally these happen afther
 	 * the data is read from the sd card. */
@@ -691,7 +691,7 @@ mmc_send_app_cmd(struct sd_card_regs *card, struct mmc_command *c)
 }
 
 int
-card_goto_idle_state()
+card_goto_idle_state(void)
 {
 	struct mmc_command command;
 	command.cmd = MMC_GO_IDLE_STATE;
@@ -706,7 +706,7 @@ card_goto_idle_state()
 }
 
 int
-card_identification()
+card_identification(void)
 {
 	struct mmc_command command;
 	command.cmd = SD_SEND_IF_COND;	/* Send CMD8 */

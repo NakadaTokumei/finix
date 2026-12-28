@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 size_t
-strlen(s)
-	const char *s;
+strlen(const char *s)
 {
 	return (0);
 }

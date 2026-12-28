@@ -37,10 +37,7 @@
 #define MAXFILENAME (256)
 
 #ifdef WIN32
-uLong filetime(f, tmzip, dt)
-    char *f;                /* name of file to get info on */
-    tm_zip *tmzip;             /* return value: access, modific. and creation times */
-    uLong *dt;             /* dostime */
+uLong filetime(char *f, tm_zip *tmzip, uLong *dt)
 {
   int ret = 0;
   {
@@ -61,10 +58,7 @@ uLong filetime(f, tmzip, dt)
 }
 #else
 #ifdef unix
-uLong filetime(f, tmzip, dt)
-    char *f;               /* name of file to get info on */
-    tm_zip *tmzip;         /* return value: access, modific. and creation times */
-    uLong *dt;             /* dostime */
+uLong filetime(char *f, tm_zip *tmzip, uLong *dt)
 {
   int ret=0;
   struct stat s;        /* results of stat() */
@@ -103,10 +97,7 @@ uLong filetime(f, tmzip, dt)
   return ret;
 }
 #else
-uLong filetime(f, tmzip, dt)
-    char *f;                /* name of file to get info on */
-    tm_zip *tmzip;             /* return value: access, modific. and creation times */
-    uLong *dt;             /* dostime */
+uLong filetime(char *f, tm_zip *tmzip, uLong *dt)
 {
     return 0;
 }
@@ -116,8 +107,7 @@ uLong filetime(f, tmzip, dt)
 
 
 
-int check_exist_file(filename)
-    const char* filename;
+int check_exist_file(const char *filename)
 {
     FILE* ftestexist;
     int ret = 1;
@@ -129,13 +119,13 @@ int check_exist_file(filename)
     return ret;
 }
 
-void do_banner()
+void do_banner(void)
 {
     printf("MiniZip 1.01b, demo of zLib + Zip package written by Gilles Vollant\n");
     printf("more info at http://www.winimage.com/zLibDll/unzip.html\n\n");
 }
 
-void do_help()
+void do_help(void)
 {
     printf("Usage : minizip [-o] [-a] [-0 to -9] [-p password] file.zip [files_to_add]\n\n" \
            "  -o  Overwrite existing file.zip\n" \
@@ -185,9 +175,7 @@ int getFileCrc(const char* filenameinzip,void*buf,unsigned long size_buf,unsigne
     return err;
 }
 
-int main(argc,argv)
-    int argc;
-    char *argv[];
+int main(int argc, char *argv[])
 {
     int i;
     int opt_overwrite=0;

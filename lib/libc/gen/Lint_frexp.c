@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 double
-frexp(value, eptr)
-	double value;
-	int *eptr;
+frexp(double value, int *eptr)
 {
 	return(0);
 }

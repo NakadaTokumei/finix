@@ -39,7 +39,7 @@ int test__popcountsi2(si_int a)
 
 char assumption_2[sizeof(si_int)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
     if (test__popcountsi2(0))
         return 1;

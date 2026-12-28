@@ -46,7 +46,7 @@ int test__addvti3(ti_int a, ti_int b)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
 // should abort

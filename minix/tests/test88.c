@@ -491,12 +491,12 @@ test88a(void)
 	 * without IPC_CREAT is undefined, so we do not test for that here.
 	 */
 	if (semget(KEY_A, 1, 0600) != -1) e(0);
-	if (errno != ENOENT);
+	if (errno != ENOENT) e(0);
 
 	if ((id[0] = semget(KEY_A, 1, IPC_CREAT | IPC_EXCL | 0600)) < 0) e(0);
 
 	if (semget(KEY_B, 1, 0600) != -1) e(0);
-	if (errno != ENOENT);
+	if (errno != ENOENT) e(0);
 
 	if ((id[1] = semget(KEY_B, 1, IPC_CREAT | 0600)) < 0) e(0);
 
@@ -506,7 +506,7 @@ test88a(void)
 	if (id[2] != id[0]) e(0);
 
 	if ((id[2] = semget(KEY_B, 1, IPC_CREAT | 0600)) < 0) e(0);
-	if (id[2] != id[2]) e(0);
+	if (id[2] != id[1]) e(0);
 
 	if (semget(KEY_A, 1, IPC_CREAT | IPC_EXCL | 0600) != -1) e(0);
 	if (errno != EEXIST) e(0);

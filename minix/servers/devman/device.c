@@ -184,7 +184,7 @@ devman_static_info_read(char *ptr, size_t len, off_t offset, void *data)
 /*===========================================================================*
  *           devman_init_devices                                             *
  *===========================================================================*/
-void devman_init_devices() 
+void devman_init_devices(void) 
 {
 	event_inode.data   =  &event_inode_data;
 	event_inode.read_fn =  devman_event_read;

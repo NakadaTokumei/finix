@@ -75,7 +75,7 @@ int main(int argc, char *argv[])
   return 1;
 }
 
-void test35a()
+void test35a(void)
 {				/* Test normal operation. */
   struct stat st;
   struct utimbuf ub;
@@ -145,7 +145,7 @@ void test35a()
   System("rm -rf ../DIR_35/*");
 }
 
-void test35b()
+void test35b(void)
 {
   subtest = 2;
 
@@ -167,7 +167,7 @@ void test35b()
   System("rm -rf ../DIR_35/*");
 }
 
-void test35c()
+void test35c(void)
 {
   gid_t gid, gid2;
   uid_t uid, uid2;
@@ -280,7 +280,7 @@ void test35c()
   System("rm -rf ../DIR_35/*");
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;
@@ -312,9 +312,7 @@ void makelongnames()
 ** <user_name>:<passwd>:<uid>:<gid>:<other_stuff>
 ** If no uids and gids can be found, it will only return 0 ids.
 */
-void getids(r_uid, r_gid)
-uid_t *r_uid;
-gid_t *r_gid;
+void getids(uid_t *r_uid, gid_t *r_gid)
 {
   char line[N];
   unsigned char *p;

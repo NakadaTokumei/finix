@@ -35,12 +35,12 @@ extern void __enable_execute_stack(void* addr);
 
 typedef int (*pfunc)(void);
 
-int func1() 
+int func1(void) 
 {
     return 1;
 }
 
-int func2() 
+int func2(void) 
 {
     return 2;
 }
@@ -48,7 +48,7 @@ int func2()
 
 
 
-int main()
+int main(void)
 {
     unsigned char execution_buffer[128];
     // mark stack page containing execution_buffer to be executable

@@ -34,3 +34,4 @@ LIBCOMMONDIR!=	cd ${.CURDIR}/../common && ${PRINTOBJDIR}
 .endif
 
 .endif # __MAKEFILE_INC_INCLUDED__
+CWARNFLAGS.clang+=	-Wno-deprecated-non-prototype

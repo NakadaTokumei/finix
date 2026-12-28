@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 double
-ldexp(val, exp)
-	double val;
-	int exp;
+ldexp(double val, int exp)
 {
 	return(0);
 }

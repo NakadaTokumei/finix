@@ -16,6 +16,7 @@ CPPFLAGS+=	-DHAVE_CONFIG_H
 
 .if defined(__MINIX)
 CWARNFLAGS.gcc+=	-Wno-maybe-uninitialized
+CWARNFLAGS.clang+=	-Wno-address-of-packed-member
 .endif # defined(__MINIX)
 
 SRCS+=		auth.c hmac_md5.c

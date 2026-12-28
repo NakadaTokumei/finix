@@ -1,17 +1,18 @@
-#	$NetBSD: Makefile,v 1.20 2015/01/29 20:41:35 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMAnalysis
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/Analysis
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/Analysis
 
-SRCS+=	AliasAnalysis.cpp \
-	AliasAnalysisCounter.cpp \
+SRCS+= \
+	AliasAnalysis.cpp \
 	AliasAnalysisEvaluator.cpp \
-	AliasDebugger.cpp \
 	AliasSetTracker.cpp \
 	Analysis.cpp \
+	AssumeBundleQueries.cpp \
 	AssumptionCache.cpp \
 	BasicAliasAnalysis.cpp \
 	BlockFrequencyInfo.cpp \
@@ -19,52 +20,122 @@ SRCS+=	AliasAnalysis.cpp \
 	BranchProbabilityInfo.cpp \
 	CFG.cpp \
 	CFGPrinter.cpp \
-	CFLAliasAnalysis.cpp \
+	CFGSCCPrinter.cpp \
 	CGSCCPassManager.cpp \
+	CallGraph.cpp \
+	CallGraphSCCPass.cpp \
+	CallPrinter.cpp \
 	CaptureTracking.cpp \
+	CmpInstAnalysis.cpp \
+	CostModel.cpp \
 	CodeMetrics.cpp \
 	ConstantFolding.cpp \
-	CostModel.cpp \
+	CtxProfAnalysis.cpp \
+	CycleAnalysis.cpp \
+	DDG.cpp \
+	DDGPrinter.cpp \
+	ConstraintSystem.cpp \
 	Delinearization.cpp \
+	DemandedBits.cpp \
 	DependenceAnalysis.cpp \
+	DependenceGraphBuilder.cpp \
+	DevelopmentModeInlineAdvisor.cpp \
+	DomConditionCache.cpp \
 	DomPrinter.cpp \
+	DomTreeUpdater.cpp \
 	DominanceFrontier.cpp \
-	FunctionTargetTransformInfo.cpp \
+	DXILResource.cpp \
+	DXILMetadataAnalysis.cpp \
+	EphemeralValuesCache.cpp \
+	FloatingPointPredicateUtils.cpp \
+	FunctionPropertiesAnalysis.cpp \
+	GlobalsModRef.cpp \
+	GuardUtils.cpp \
+	HashRecognize.cpp \
+	HeatUtils.cpp \
+	IR2Vec.cpp \
+	IRSimilarityIdentifier.cpp \
+	IVDescriptors.cpp \
 	IVUsers.cpp \
+	ImportedFunctionsInliningStatistics.cpp \
+	IndirectCallPromotionAnalysis.cpp \
+	InlineCost.cpp \
+	InlineAdvisor.cpp \
+	InlineOrder.cpp \
 	InstCount.cpp \
+	InstructionPrecedenceTracking.cpp \
 	InstructionSimplify.cpp \
-	Interval.cpp \
-	IntervalPartition.cpp \
-	JumpInstrTableInfo.cpp \
+	InteractiveModelRunner.cpp \
+	KernelInfo.cpp \
+	LastRunTrackingAnalysis.cpp \
+	LazyBranchProbabilityInfo.cpp \
+	LazyBlockFrequencyInfo.cpp \
 	LazyCallGraph.cpp \
 	LazyValueInfo.cpp \
-	LibCallAliasAnalysis.cpp \
-	LibCallSemantics.cpp \
 	Lint.cpp \
 	Loads.cpp \
+	Local.cpp \
+	LoopAccessAnalysis.cpp \
+	LoopAnalysisManager.cpp \
+	LoopCacheAnalysis.cpp \
+	LoopNestAnalysis.cpp \
+	LoopUnrollAnalyzer.cpp \
 	LoopInfo.cpp \
 	LoopPass.cpp \
-	MemDepPrinter.cpp \
+	MLInlineAdvisor.cpp \
+	MemDerefPrinter.cpp \
 	MemoryBuiltins.cpp \
 	MemoryDependenceAnalysis.cpp \
+	MemoryLocation.cpp \
+	MemoryProfileInfo.cpp \
+	MemorySSA.cpp \
+	MemorySSAUpdater.cpp \
+	ModelUnderTrainingRunner.cpp \
 	ModuleDebugInfoPrinter.cpp \
-	NoAliasAnalysis.cpp \
+	ModuleSummaryAnalysis.cpp \
+	MustExecute.cpp \
+	NoInferenceModelRunner.cpp \
+	ObjCARCAliasAnalysis.cpp \
+	ObjCARCAnalysisUtils.cpp \
+	ObjCARCInstKind.cpp \
+	OptimizationRemarkEmitter.cpp \
+	OverflowInstAnalysis.cpp \
 	PHITransAddr.cpp \
+	PhiValues.cpp \
 	PostDominators.cpp \
+	ProfileSummaryInfo.cpp \
 	PtrUseVisitor.cpp \
 	RegionInfo.cpp \
 	RegionPass.cpp \
 	RegionPrinter.cpp \
+	ReplayInlineAdvisor.cpp \
+	RuntimeLibcallInfo.cpp \
 	ScalarEvolution.cpp \
 	ScalarEvolutionAliasAnalysis.cpp \
-	ScalarEvolutionExpander.cpp \
+	ScalarEvolutionDivision.cpp \
 	ScalarEvolutionNormalization.cpp \
-	ScopedNoAliasAA.cpp \
-	SparsePropagation.cpp \
+	StaticDataProfileInfo.cpp \
+	StackLifetime.cpp \
+	StackSafetyAnalysis.cpp \
+	StructuralHash.cpp \
+	SyntheticCountsUtils.cpp \
+	TFLiteUtils.cpp \
+	TargetLibraryInfo.cpp \
 	TargetTransformInfo.cpp \
+	TensorSpec.cpp \
 	Trace.cpp \
+	TrainingLogger.cpp \
 	TypeBasedAliasAnalysis.cpp \
-	ValueTracking.cpp
+	TypeMetadataUtils.cpp \
+	UniformityAnalysis.cpp \
+	ScopedNoAliasAA.cpp \
+	ValueLattice.cpp \
+	ValueLatticeUtils.cpp \
+	ValueTracking.cpp \
+	VectorUtils.cpp
+
+# TableGen/generated deps from CMake: analysis_gen intrinsics_gen
+# LLVM LINK_COMPONENTS: BinaryFormat Core FrontendHLSL Object ProfileData Support TargetParser
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

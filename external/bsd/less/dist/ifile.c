@@ -204,7 +204,7 @@ getoff_ifile(ifile)
  * Return the number of ifiles.
  */
 	public int
-nifile()
+nifile(void)
 {
 	return (ifiles);
 }
@@ -338,7 +338,7 @@ set_filestate(ifile, filestate)
 
 #if 0
 	public void
-if_dump()
+if_dump(void)
 {
 	register struct ifile *p;
 

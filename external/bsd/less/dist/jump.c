@@ -28,7 +28,7 @@ extern int top_scroll;
  * Jump to the end of the file.
  */
 	public void
-jump_forw()
+jump_forw(void)
 {
 	POSITION pos;
 	POSITION end_pos;
@@ -99,7 +99,7 @@ jump_back(linenum)
  * Repaint the screen.
  */
 	public void
-repaint()
+repaint(void)
 {
 	struct scrpos scrpos;
 	/*

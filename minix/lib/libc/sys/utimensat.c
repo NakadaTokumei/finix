@@ -17,7 +17,7 @@
  * Are not handled the following cases:
  * . utimensat(fd, "some/path", , ) path to a file relative to some open fd
  */
-int utimensat(int fd, const char *name, const struct timespec tv[2],
+int utimensat(int fd, const char *name, const struct timespec *tv,
     int flags)
 {
   message m;

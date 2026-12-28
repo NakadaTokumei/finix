@@ -39,7 +39,7 @@ int test__divmodsi4(si_int a, si_int b,
 }
 
 
-int main()
+int main(void)
 {
     if (test__divmodsi4(0, 1, 0, 0))
         return 1;

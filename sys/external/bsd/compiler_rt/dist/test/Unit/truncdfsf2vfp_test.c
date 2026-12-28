@@ -30,7 +30,7 @@ int test__truncdfsf2vfp(double a)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__truncdfsf2vfp(0.0))

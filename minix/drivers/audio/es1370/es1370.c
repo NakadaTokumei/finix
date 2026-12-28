@@ -218,7 +218,7 @@ static int reset(int chan) {
 }
 
 
-int drv_reset() {
+int drv_reset(void) {
 	return OK;
 }
 

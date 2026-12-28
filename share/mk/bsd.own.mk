@@ -453,11 +453,13 @@ TOOL_LLC.clang=		${TOOLDIR}/bin/llc
 TOOL_CC.pcc=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-pcc
 TOOL_CPP.pcc=		${TOOLDIR}/libexec/${MACHINE_GNU_PLATFORM}-cpp
 TOOL_CXX.pcc=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-p++
+.endif	# EXTERNAL_TOOLCHAIN						# }
 
 #
 # Make sure DESTDIR is set, so that builds with these tools always
 # get appropriate -nostdinc, -nostdlib, etc. handling.  The default is
 # <empty string>, meaning start from /, the root directory.
+# Applied for both in-tree TOOLDIR and EXTERNAL_TOOLCHAIN builds.
 #
 DESTDIR?=
 
@@ -470,7 +472,6 @@ CPPFLAGS+=	--sysroot=/
 LDFLAGS+=	--sysroot=/
 .  endif
 .endif
-.endif	# EXTERNAL_TOOLCHAIN						# }
 
 DBSYM=		${TOOLDIR}/bin/${MACHINE_GNU_PLATFORM}-dbsym
 ELF2AOUT=	${TOOLDIR}/bin/${_TOOL_PREFIX}m68k-elf2aout
@@ -517,6 +518,7 @@ TOOL_INDXBIB=		${TOOLDIR}/bin/${_TOOL_PREFIX}indxbib
 TOOL_INSTALLBOOT=	${TOOLDIR}/bin/${_TOOL_PREFIX}installboot
 TOOL_INSTALL_INFO=	${TOOLDIR}/bin/${_TOOL_PREFIX}install-info
 TOOL_JOIN=		${TOOLDIR}/bin/${_TOOL_PREFIX}join
+TOOL_LLVM_MIN_TBLGEN=	${TOOLDIR}/bin/${_TOOL_PREFIX}llvm-min-tblgen
 TOOL_LLVM_TBLGEN=		${TOOLDIR}/bin/${_TOOL_PREFIX}llvm-tblgen
 TOOL_M4=		${TOOLDIR}/bin/${_TOOL_PREFIX}m4
 TOOL_MACPPCFIXCOFF=	${TOOLDIR}/bin/${_TOOL_PREFIX}macppc-fixcoff
@@ -647,11 +649,14 @@ TOOL_JOIN=		join
 # LSC: A full path has to be provided, as this is also used as a make
 #      target.
 .  if  exists(/usr/pkg/bin/llvm-tblgen)
+TOOL_LLVM_MIN_TBLGEN=	/usr/pkg/bin/llvm-min-tblgen
 TOOL_LLVM_TBLGEN=	/usr/pkg/bin/llvm-tblgen
 .  else
+TOOL_LLVM_MIN_TBLGEN=	/usr/bin/llvm-min-tblgen
 TOOL_LLVM_TBLGEN=	/usr/bin/llvm-tblgen
 .  endif # exists(/usr/pkg/bin/llvm-tblgen)
 .else
+TOOL_LLVM_MIN_TBLGEN=	llvm-min-tblgen
 TOOL_LLVM_TBLGEN=	llvm-tblgen
 .endif # defined(__MINIX)
 TOOL_M4=		m4
@@ -1263,7 +1268,9 @@ _MKVARS.yes= \
 
 #MINIX-specific vars
 _MKVARS.yes+= \
-	MKSYSDEBUG MKLIVEUPDATE MKLLVMCMDS
+	MKSYSDEBUG MKLIVEUPDATE
+# LLVM 23.1.8 bootstrap: build clang driver first; enable optional llvm tools later
+MKLLVMCMDS?=	no
 .if (${MACHINE_ARCH} == "i386")
 _MKVARS.yes+= \
 	MKWATCHDOG MKACPI MKAPIC MKDEBUGREG MKINSTALLBOOT MKPCI

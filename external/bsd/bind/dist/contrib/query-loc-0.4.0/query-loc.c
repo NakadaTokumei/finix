@@ -9,9 +9,7 @@ char *progname;
 short debug;
 
 int
-main (argc, argv)
-     int argc;
-     char *argv[];
+main(int argc, char *argv[])
 {
   extern char *optarg;
   extern int optind;

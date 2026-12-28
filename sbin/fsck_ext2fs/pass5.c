@@ -170,7 +170,7 @@ pass5(void)
 
 		/* fill in unused par of the inode map */
 		for (i = fs->e2fs.e2fs_ipg / NBBY; i < (uint32_t)fs->e2fs_bsize; i++)
-			ibmap[i] = 0xff; 
+			ibmap[i] = (char)0xff;
 
 		dbase = c * sblock.e2fs.e2fs_bpg +
 		    sblock.e2fs.e2fs_first_dblock;

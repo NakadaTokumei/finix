@@ -9,11 +9,7 @@
 
 /*ARGSUSED*/
 int
-ptrace(request, pid, addr, data)
-	int request;
-	pid_t pid;
-	caddr_t addr;
-	int data;
+ptrace(int request, pid_t pid, caddr_t addr, int data)
 {
 	return (0);
 }

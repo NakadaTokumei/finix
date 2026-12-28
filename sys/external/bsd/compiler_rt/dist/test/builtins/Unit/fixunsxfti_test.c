@@ -50,7 +50,7 @@ char assumption_3[sizeof(long double)*CHAR_BIT == 128] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CRT_HAS_128BIT
     if (test__fixunsxfti(0.0, 0))

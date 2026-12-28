@@ -12,14 +12,13 @@
  * 0xfffffffc.
  */
 
-main()
+main(void)
 {
     f(5);
     f(0);
 }
 
-int f(a)
-int a;
+int f(int a)
 {
     switch (a & 7) {
     case 7:

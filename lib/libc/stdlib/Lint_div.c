@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 div_t
-div(num, denom)
-	int num, denom;
+div(int num, int denom)
 {
 	div_t rv = { 0 };
 	return (rv);

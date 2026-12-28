@@ -56,10 +56,7 @@ static char	*vb;				/* Visible bell string. */
  * PUBLIC: #endif
  */
 int
-waddnstr(w, s, n)
-	WINDOW *w;
-	char *s;
-	int n;
+waddnstr(WINDOW *w, char *s, int n)
 {
 	int ch;
 
@@ -78,7 +75,7 @@ waddnstr(w, s, n)
  * PUBLIC: #endif
  */
 void
-beep()
+beep(void)
 {
 	(void)write(1, "\007", 1);	/* '\a' */
 }
@@ -94,7 +91,7 @@ beep()
  * PUBLIC: #endif
  */
 void
-flash()
+flash(void)
 {
 	if (vb != NULL) {
 		(void)tputs(vb, 1, cl_putchar);
@@ -114,9 +111,7 @@ flash()
  * PUBLIC: #endif
  */
 void
-idlok(win, bf)
-	WINDOW *win;
-	int bf;
+idlok(WINDOW *win, int bf)
 {
 	return;
 }
@@ -132,9 +127,7 @@ idlok(win, bf)
  * PUBLIC: #endif
  */
 int
-keypad(a, on)
-	void *a;
-	int on;
+keypad(void *a, int on)
 {
 	char *p;
 
@@ -156,9 +149,7 @@ keypad(a, on)
  * PUBLIC: #endif
  */
 void *
-newterm(a, b, c)
-	const char *a;
-	FILE *b, *c;
+newterm(const char *a, FILE *b, FILE *c)
 {
 	return (initscr());
 }
@@ -174,9 +165,7 @@ newterm(a, b, c)
  * PUBLIC: #endif
  */
 void
-setupterm(ttype, fno, errp)
-	char *ttype;
-	int fno, *errp;
+setupterm(char *ttype, int fno, int *errp)
 {
 	static char buf[2048];
 	char *p;
@@ -293,8 +282,7 @@ lcmp(const void *a, const void *b)
  * PUBLIC: #endif
  */
 char *
-tigetstr(name)
-	const char *name;
+tigetstr(const char *name)
 {
 	static char sbuf[256];
 	TL *tlp;
@@ -337,8 +325,7 @@ tigetstr(name)
  * PUBLIC: #endif
  */
 int
-tigetnum(name)
-	const char *name;
+tigetnum(const char *name)
 {
 	TL *tlp;
 	int val;

@@ -22,10 +22,7 @@ static int initialized = 0;
 /*===========================================================================*
  *				asynsend3				     *
  *===========================================================================*/
-int asynsend3(dst, mp, fl)
-endpoint_t dst;
-message *mp;
-int fl;
+int asynsend3(endpoint_t dst, message *mp, int fl)
 {
   int i, r, src_ind, dst_ind;
   unsigned flags;
@@ -109,7 +106,7 @@ int fl;
 		printf("asynsend: copying entry %d to %d\n", src_ind, dst_ind);
 #endif
 		if (src_ind != dst_ind) msgtable[dst_ind] = msgtable[src_ind];
-			dst_ind++;
+		dst_ind++;
 	}
 
 	/* Mark unused entries empty */
@@ -141,7 +138,7 @@ int fl;
 /*===========================================================================*
  *				senda_reload				     *
  *===========================================================================*/
-int senda_reload()
+int senda_reload(void)
 {
   int len;
 

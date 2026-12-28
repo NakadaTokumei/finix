@@ -22,13 +22,12 @@
  * compile with -DFIXBUG to remove the bug when optimising.
  */
 
-void inc(a)
-int *a;
+void inc(int *a)
 {
     (*a)++;
 }
 
-main()
+main(void)
 {
     int p = 0;
 #ifdef FIXBUG

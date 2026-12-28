@@ -219,7 +219,7 @@ void terror(char *);
 extern char version[];
 
 	void
-usage()
+usage(void)
 {
 	fprintf(stderr, "usage: lesskey [-o output] [input]\n");
 	exit(1);
@@ -342,7 +342,7 @@ parse_args(argc, argv)
  * Initialize data structures.
  */
 	void
-init_tables()
+init_tables(void)
 {
 	cmdtable.names = cmdnames;
 	cmdtable.pbuffer = cmdtable.buffer;

@@ -2301,7 +2301,7 @@ VarQuote(char *str)
 static char *
 VarHash(char *str)
 {
-    static const char    hexdigits[16] = "0123456789abcdef";
+    static const char    hexdigits[] = "0123456789abcdef";
     Buffer         buf;
     size_t         len, len2;
     unsigned char  *ustr = (unsigned char *)str;

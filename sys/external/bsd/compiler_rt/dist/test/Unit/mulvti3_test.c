@@ -45,7 +45,7 @@ int test__mulvti3(ti_int a, ti_int b, ti_int expected)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__mulvti3(0, 0, 0))

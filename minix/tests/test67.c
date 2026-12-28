@@ -28,7 +28,7 @@ void start_socket_server(int port);
 int start_socket_client(int port, int flag);
 
 void
-copy_subtests()
+copy_subtests(void)
 {
 	char *subtests[] = { "t67a", "t67b" };
 	char copy_cmd[8 + PATH_MAX + 1];
@@ -43,7 +43,7 @@ copy_subtests()
 }
 
 void
-test_open_file_cloexec()
+test_open_file_cloexec(void)
 {
 	int flags;
 	pid_t pid;
@@ -86,7 +86,7 @@ test_open_file_cloexec()
 }
 
 void
-test_open_file_fork()
+test_open_file_fork(void)
 {
 	int flags;
 	pid_t pid;
@@ -225,7 +225,7 @@ start_socket_server(int port)
 }
 
 void
-test_open_socket_cloexec()
+test_open_socket_cloexec(void)
 {
 /* This subtest will start a server and client using TCP. The client will
  * open the socket with SOCK_CLOEXEC turned on, so that after a fork+exec, the

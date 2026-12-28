@@ -28,12 +28,12 @@ extern void __clear_cache(void* start, void* end);
 
 typedef int (*pfunc)(void);
 
-int func1() 
+int func1(void) 
 {
     return 1;
 }
 
-int func2() 
+int func2(void) 
 {
     return 2;
 }
@@ -42,7 +42,7 @@ int func2()
 
 unsigned char execution_buffer[128];
 
-int main()
+int main(void)
 {
     // make executable the page containing execution_buffer 
     char* start = (char*)((uintptr_t)execution_buffer & (-4095));

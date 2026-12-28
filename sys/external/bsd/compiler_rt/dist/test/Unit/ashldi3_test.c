@@ -31,7 +31,7 @@ int test__ashldi3(di_int a, si_int b, di_int expected)
 
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 
-int main()
+int main(void)
 {
     if (test__ashldi3(0x0123456789ABCDEFLL, 0, 0x123456789ABCDEFLL))
         return 1;

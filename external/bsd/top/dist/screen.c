@@ -164,7 +164,7 @@ putstdout(TPUTS_PUTC_ARGTYPE ch)
 }
 
 void
-screen_getsize()
+screen_getsize(void)
 
 {
     char *go;
@@ -359,7 +359,7 @@ screen_readtermcap(int interactive)
 }
 
 void
-screen_init()
+screen_init(void)
 
 {
     /* get the old settings for safe keeping */
@@ -453,7 +453,7 @@ screen_init()
 }
 
 void
-screen_end()
+screen_end(void)
 
 {
     /* move to the lower left, clear the line and send "te" */
@@ -484,7 +484,7 @@ screen_end()
 }
 
 void
-screen_reinit()
+screen_reinit(void)
 
 {
     /* install our settings if it is a terminal */

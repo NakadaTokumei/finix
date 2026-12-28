@@ -63,9 +63,7 @@
 #include "meth.h"
 #include <openssl/err.h>
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     METHOD_CTX *top, *tmp1, *tmp2;
 

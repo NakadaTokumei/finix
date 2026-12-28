@@ -36,7 +36,7 @@ void setup() __attribute__((constructor));
 void cleanup() __attribute__((destructor));
 
 
-void setup()
+void setup(void)
 {
 	ExpatBase = IExec->OpenLibrary("expat.library", 53);
 	IExpat = (struct ExpatIFace*)IExec->GetInterface(ExpatBase, "main", 1, NULL);
@@ -47,7 +47,7 @@ void setup()
 }
 
 
-void cleanup()
+void cleanup(void)
 {
 	IExec->DropInterface((struct Interface*)IExpat);
 	IExpat = 0;

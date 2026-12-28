@@ -31,7 +31,7 @@ int test__eqsf2vfp(float a, float b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__eqsf2vfp(0.0, 0.0))

@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 int
-swapcontext(oucp, ucp)
-	ucontext_t *oucp;
-	const ucontext_t *ucp;
+swapcontext(ucontext_t *oucp, const ucontext_t *ucp)
 {
 
 	return (0);

@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 fp_rnd
-fpsetround(r)
-	fp_rnd r;
+fpsetround(fp_rnd r)
 {
 	fp_rnd rv = { 0 };
 

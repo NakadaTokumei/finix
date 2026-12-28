@@ -1,6 +1,7 @@
 # $NetBSD: Makefile,v 1.17 2012/08/10 12:10:30 joerg Exp $
 
 WARNS?=	4
+CWARNFLAGS.clang+=	-Wno-address-of-packed-member
 
 .include <bsd.own.mk>
 

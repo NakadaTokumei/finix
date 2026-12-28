@@ -53,10 +53,7 @@ const char	*vi_progname = "vi";		/* Global: program name. */
  * PUBLIC: int vi_run __P((IPVI *, int, char *[]));
  */
 int
-vi_run(ipvi, argc, argv)
-	IPVI *ipvi;
-	int argc;
-	char *argv[];
+vi_run(IPVI *ipvi, int argc, char *argv[])
 {
 	struct stat sb;
 	int pflag, rpipe[2], wpipe[2];
@@ -177,7 +174,7 @@ vi_run(ipvi, argc, argv)
  *	Fatal error.
  */
 static void
-fatal()
+fatal(void)
 {
 	(void)fprintf(stderr, "%s: %s\n", vi_progname, strerror(errno));
 	exit (1);
@@ -253,7 +250,7 @@ arg_format(char *execp, int *argcp, char **argvp[], int i_fd, int o_fd)
  *	Pause and let the user attach a debugger.
  */
 static void
-attach()
+attach(void)
 {
 	int fd;
 	char ch;

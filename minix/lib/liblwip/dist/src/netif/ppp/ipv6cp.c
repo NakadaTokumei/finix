@@ -335,8 +335,7 @@ static char *llv6_ntoa(eui64_t ifaceid);
  * setifaceid - set the interface identifiers manually
  */
 static int
-setifaceid(argv)
-    char **argv;
+setifaceid(char **argv)
 {
     char *comma, *arg, c;
     ipv6cp_options *wo = &ipv6cp_wantoptions[0];
@@ -1065,7 +1064,7 @@ endswitch:
  * ipv6_check_options - check that any IP-related options are OK,
  * and assign appropriate defaults.
  */
-static void ipv6_check_options() {
+static void ipv6_check_options(void) {
     ipv6cp_options *wo = &ipv6cp_wantoptions[0];
 
     if (!ipv6cp_protent.enabled_flag)
@@ -1339,8 +1338,7 @@ static void ipv6cp_finished(fsm *f) {
  * has finished.
  */
 static void
-ipv6cp_script_done(arg)
-    void *arg;
+ipv6cp_script_done(void *arg)
 {
     ipv6cp_script_pid = 0;
     switch (ipv6cp_script_state) {
@@ -1365,8 +1363,7 @@ ipv6cp_script_done(arg)
  * interface-name tty-name speed local-LL remote-LL.
  */
 static void
-ipv6cp_script(script)
-    char *script;
+ipv6cp_script(char *script)
 {
     char strspeed[32], strlocal[32], strremote[32];
     char *argv[8];

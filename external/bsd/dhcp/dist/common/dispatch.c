@@ -199,12 +199,8 @@ isclib_timer_callback(isc_task_t  *taskp,
 #define USEC_MAX 1000000
 #define DHCP_SEC_MAX  0xFFFFFFFF
 
-void add_timeout (when, where, what, ref, unref)
-	struct timeval *when;
-	void (*where) (void *);
-	void *what;
-	tvref_t ref;
-	tvunref_t unref;
+void add_timeout(struct timeval *when, void (*where) (void *), void *what,
+        tvref_t ref, tvunref_t unref)
 {
 	struct timeout *t, *q;
 	int usereset = 0;
@@ -374,9 +370,7 @@ void add_timeout (when, where, what, ref, unref)
 	return;
 }
 
-void cancel_timeout (where, what)
-	void (*where) (void *);
-	void *what;
+void cancel_timeout(void (*where) (void *), void *what)
 {
 	struct timeout *t, *q;
 
@@ -415,7 +409,7 @@ void cancel_timeout (where, what)
 }
 
 #if defined (DEBUG_MEMORY_LEAKAGE_ON_EXIT)
-void cancel_all_timeouts ()
+void cancel_all_timeouts (void)
 {
 	struct timeout *t, *n;
 	for (t = timeouts; t; t = n) {
@@ -428,7 +422,7 @@ void cancel_all_timeouts ()
 	}
 }
 
-void relinquish_timeouts ()
+void relinquish_timeouts (void)
 {
 	struct timeout *t, *n;
 	for (t = free_timeouts; t; t = n) {

@@ -61,7 +61,7 @@ thread(void *arg)
 }
 
 void
-rumptest_busypage()
+rumptest_busypage(void)
 {
 	struct lwp *newl;
 	int rv;

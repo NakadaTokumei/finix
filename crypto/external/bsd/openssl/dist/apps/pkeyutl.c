@@ -345,7 +345,7 @@ int MAIN(int argc, char **argv)
     return ret;
 }
 
-static void usage()
+static void usage(void)
 {
     BIO_printf(bio_err, "Usage: pkeyutl [options]\n");
     BIO_printf(bio_err, "-in file        input file\n");

@@ -29,13 +29,11 @@ static void
 genblock(int b, char *blockdata, int blocksize, u32_t seed)
 {
 	u32_t *p = (u32_t *) blockdata,
-		*plimit = (u32_t *) (blockdata + blocksize),
-		i = 0;
+		*plimit = (u32_t *) (blockdata + blocksize);
 
 	srandom(seed ^ b);
 
 	for(p = (u32_t *) blockdata; p < plimit; p++) {
-		i++;
 		*p = random();
 	}
 }

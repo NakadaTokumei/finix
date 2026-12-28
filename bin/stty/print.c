@@ -85,7 +85,7 @@ print(struct termios *tp, struct winsize *wp, int queue, const char *ldisc,
 #define	on(f)	((tmp&f) != 0)
 #define put(n, f, d) \
 	if (fmt >= STTY_BSD || on(f) != d) \
-		bput(n + on(f));
+		bput(&(n)[on(f)]);
 
 	/* "local" flags */
 	tmp = tp->c_lflag;
@@ -153,7 +153,7 @@ print(struct termios *tp, struct winsize *wp, int queue, const char *ldisc,
 		bput("cs8");
 		break;
 	}
-	bput("-parenb" + on(PARENB));
+	bput(&"-parenb"[on(PARENB)]);
 	put("-parodd", PARODD, 0);
 	put("-hupcl", HUPCL, 1);
 	put("-clocal", CLOCAL, 0);

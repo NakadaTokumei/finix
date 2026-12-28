@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 int
-brk(addr)
-	void *addr;
+brk(void *addr)
 {
 	return (0);
 }

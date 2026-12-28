@@ -49,7 +49,7 @@ static char rcsid[] = "$NetBSD: mul.c,v 1.4 2003/08/07 16:43:19 agc Exp $";
 
 #include <stdio.h>
 
-main()
+main(void)
 {
 	union { long long q; unsigned int v[2]; } a, b, m;
 	char buf[300];

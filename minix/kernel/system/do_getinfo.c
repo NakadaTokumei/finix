@@ -216,10 +216,10 @@ int do_getinfo(struct proc * caller, message * m_ptr)
 
   if(r != OK) return r;
 
-	if(wipe_rnd_bin >= 0 && wipe_rnd_bin < RANDOM_SOURCES) {
-		krandom.bin[wipe_rnd_bin].r_size = 0;
-		krandom.bin[wipe_rnd_bin].r_next = 0;
-	}
+  if(wipe_rnd_bin >= 0 && wipe_rnd_bin < RANDOM_SOURCES) {
+	krandom.bin[wipe_rnd_bin].r_size = 0;
+	krandom.bin[wipe_rnd_bin].r_next = 0;
+  }
 
   return(OK);
 }

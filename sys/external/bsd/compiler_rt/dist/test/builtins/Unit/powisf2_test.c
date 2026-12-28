@@ -29,7 +29,7 @@ int test__powisf2(float a, si_int b, float expected)
     return !correct;
 }
 
-int main()
+int main(void)
 {
     if (test__powisf2(0, 0, 1))
         return 1;

@@ -67,9 +67,7 @@ void test37o(void);
 void clearsigstate(void);
 void wait_for(int pid);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0377777;
 
@@ -105,7 +103,7 @@ char *argv[];
   return(-1);	/* Unreachable */
 }
 
-void test37a()
+void test37a(void)
 {
 /* Test signal set management. */
 
@@ -209,14 +207,12 @@ void test37a()
   if (sigismember(&s, SIGPWR) != 0) e(82);
 }
 
-void func1(sig)
-int sig;
+void func1(int sig)
 {
   sig1++;
 }
 
-void func2(sig)
-int sig;
+void func2(int sig)
 {
   sig2++;
 }
@@ -241,7 +237,7 @@ static int sigmemcmp(sigset_t *s1, sigset_t *s2, int size)
 	return mismatch;
 }
 
-void test37b()
+void test37b(void)
 {
 /* Test sigprocmask and sigpending. */
   int i;
@@ -399,14 +395,12 @@ void test37b()
 int x;
 sigset_t glo_vol_set;
 
-void catch1(signo)
-int signo;
+void catch1(int signo)
 {
   x = 42;
 }
 
-void catch2(signo)
-int signo;
+void catch2(int signo)
 {
   if (sigprocmask(SIG_BLOCK, (sigset_t *)NULL, (sigset_t *) &glo_vol_set) != 0)
 	e(1);
@@ -415,7 +409,7 @@ int signo;
 /* Verify that signal(2), which is now built on top of sigaction(2), still
 * works.
 */
-void test37c()
+void test37c(void)
 {
   pid_t pid;
   sigset_t sigset_var;
@@ -493,8 +487,7 @@ void test37c()
 static int y;
 static int z;
 
-void catch3(signo)
-int signo;
+void catch3(int signo)
 {
   if (z == 1) {			/* catching a nested signal */
 	y = 2;
@@ -506,7 +499,7 @@ int signo;
   y = 1;
 }
 
-void test37d()
+void test37d(void)
 {
   struct sigaction act;
 
@@ -531,8 +524,7 @@ void test37d()
 * previous signal mask is restored when the signal handler returns.
 */
 
-void catch4(signo)
-int signo;
+void catch4(int signo)
 {
   sigset_t oset;
   sigset_t set;
@@ -546,7 +538,7 @@ int signo;
   if (sigmemcmp(&oset, &set, sizeof(set))) e(5007);
 }
 
-void test37e()
+void test37e(void)
 {
   struct sigaction act, oact;
   sigset_t set, oset;
@@ -575,13 +567,12 @@ void test37e()
 
 /* Test the basic functionality of sigsuspend(2). */
 
-void catch5(signo)
-int signo;
+void catch5(int signo)
 {
   x = 1;
 }
 
-void test37f()
+void test37f(void)
 {
   sigset_t set;
   int r;
@@ -627,21 +618,19 @@ void test37f()
 * invoked.
 */
 
-void sigint_handler(signo)
-int signo;
+void sigint_handler(int signo)
 {
   x = 1;
   z++;
 }
 
-void sigpipe_handler(signo)
-int signo;
+void sigpipe_handler(int signo)
 {
   x = 2;
   z++;
 }
 
-void test37g()
+void test37g(void)
 {
   sigset_t set;
   int r;
@@ -697,28 +686,25 @@ void test37g()
 * two handlers will be invoked.
 */
 
-void sighup8(signo)
-int signo;
+void sighup8(int signo)
 {
   x = 1;
   z++;
 }
 
-void sigpip8(signo)
-int signo;
+void sigpip8(int signo)
 {
   x = 1;
   z++;
 }
 
-void sigter8(signo)
-int signo;
+void sigter8(int signo)
 {
   x = 2;
   z++;
 }
 
-void test37h()
+void test37h(void)
 {
   sigset_t set;
   int r;
@@ -773,19 +759,17 @@ void test37h()
 * that these signals are delivered.
 */
 
-void sighup9(signo)
-int signo;
+void sighup9(int signo)
 {
   y++;
 }
 
-void sigter9(signo)
-int signo;
+void sigter9(int signo)
 {
   z++;
 }
 
-void test37i()
+void test37i(void)
 {
   sigset_t set;
   struct sigaction act;
@@ -832,19 +816,17 @@ void test37i()
 * should remain pending.
 */
 
-void sighup10(signo)
-int signo;
+void sighup10(int signo)
 {
   y++;
 }
 
-void sigalrm_handler10(signo)
-int signo;
+void sigalrm_handler10(int signo)
 {
   z++;
 }
 
-void test37j()
+void test37j(void)
 {
   sigset_t set, set2;
   struct sigaction act;
@@ -882,11 +864,11 @@ void test37j()
 
 /*--------------------------------------------------------------------------*/
 
-void test37k()
+void test37k(void)
 {
   subtest = 11;
 }
-void test37l()
+void test37l(void)
 {
   subtest = 12;
 }
@@ -928,7 +910,7 @@ TEST_SETJMP(test37m, 13, jmp_buf,    setjmp(jb),       longjmp(jb, 1),    1)
 TEST_SETJMP(test37p, 16, sigjmp_buf, sigsetjmp(jb, 0), siglongjmp(jb, 1), 0)
 TEST_SETJMP(test37q, 17, sigjmp_buf, sigsetjmp(jb, 1), siglongjmp(jb, 1), 1)
 
-void longjerr()
+void longjerr(void)
 {
   e(5);
 }
@@ -940,10 +922,7 @@ void longjerr()
 * Catch a signal.  While in signal handler do setjmp/longjmp.
 */
 
-void catch14(signo, code, scp)
-int signo;
-int code;
-struct sigcontext *scp;
+void catch14(int signo, int code, struct sigcontext *scp)
 {
   jmp_buf jb;
 
@@ -957,7 +936,7 @@ struct sigcontext *scp;
   e(2);
 }
 
-void test37n()
+void test37n(void)
 {
   struct sigaction act;
   typedef void(*sighandler_t) (int sig);
@@ -985,8 +964,7 @@ void test37n()
  */
 jmp_buf glo_jb;
 
-void catch15(signo)
-int signo;
+void catch15(int signo)
 {
   z++;
   longjmp(glo_jb, 7);
@@ -994,7 +972,7 @@ int signo;
 
 }
 
-void test37o()
+void test37o(void)
 {
   struct sigaction act;
   int k;
@@ -1016,7 +994,7 @@ void test37o()
   if (kill(getpid(), SIGALRM) == -1) e(5);
 }
 
-void clearsigstate()
+void clearsigstate(void)
 {
   int i;
   sigset_t sigset_var;
@@ -1028,8 +1006,7 @@ void clearsigstate()
   sigprocmask(SIG_UNBLOCK, &sigset_var, (sigset_t *)NULL);
 }
 
-void wait_for(pid)
-pid_t pid;
+void wait_for(pid_t pid)
 {
 /* Expect exactly one child, and that it exits with 0. */
 

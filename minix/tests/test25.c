@@ -68,7 +68,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test25a()
+void test25a(void)
 {				/* Test fcntl flags. */
   subtest = 1;
 
@@ -85,7 +85,7 @@ void test25a()
   if (!(EXCLUDE(O_RDWR, ADDIT))) e(7);
 }
 
-void test25b()
+void test25b(void)
 {				/* Test normal operation. */
 
 #define BUF_SIZE 1024
@@ -353,16 +353,14 @@ void test25b()
   }
 }
 
-void test25c()
+void test25c(void)
 {				/* Test normal operation Part two. */
   int fd1, fd2;
   char buf[BUF_SIZE];
   struct stat st;
   int stat_loc;
-  static int iteration=0;
 
   subtest = 3;
-  iteration++;
 
   System("rm -rf ../DIR_25/*");
 
@@ -541,7 +539,7 @@ void test25c()
   }
 }
 
-void test25d()
+void test25d(void)
 {
   int fd;
 
@@ -559,7 +557,7 @@ void test25d()
   MaxPath[strlen(MaxPath) - 1] = '/';	/* make ././.../a */
 }
 
-void test25e()
+void test25e(void)
 {
   int fd, does_truncate;
   char *noread = "noread";	/* Name for unreadable file. */
@@ -684,7 +682,7 @@ void test25e()
   ToLongPath[PATH_MAX - 1] = '/';
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

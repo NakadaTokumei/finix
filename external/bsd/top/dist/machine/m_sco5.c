@@ -203,9 +203,9 @@ static struct proc **pref;
 
 /* forward definitions for comparison functions */
 int proc_compare();
-int compare_cpu();
-int compare_size();
-int compare_time();
+int compare_cpu(struct proc **pp1, struct proc **pp2);
+int compare_size(struct proc **pp1, struct proc **pp2);
+int compare_time(struct proc **pp1, struct proc **pp2);
 
 int (*proc_compares[])() = {
     proc_compare,   /* state, pri, time, size */

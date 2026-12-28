@@ -30,7 +30,7 @@ int test__fixdfsivfp(double a)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__fixdfsivfp(0.0))

@@ -1,4 +1,4 @@
-void eth_mac_irq()
+void eth_mac_irq(void)
 {
   /* Service MAC IRQ here */
 

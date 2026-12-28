@@ -197,7 +197,7 @@ ddekit_usb_info(struct ddekit_usb_dev * UNUSED(dev), long type, long value)
 }
 
 
-static void _ddekit_usb_thread()
+static void _ddekit_usb_thread(void)
 { 
 	struct ddekit_minix_msg_q *mq = ddekit_minix_create_msg_q(USB_BASE, 
 	                                    USB_BASE + 0x1000);

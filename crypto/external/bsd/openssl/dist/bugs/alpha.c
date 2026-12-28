@@ -71,14 +71,12 @@
 
 #define TYPE    unsigned int
 
-void func(a, b)
-TYPE *a;
-TYPE b;
+void func(TYPE *a, TYPE b)
 {
     printf("%ld -1 == %ld\n", a[0], b);
 }
 
-main()
+main(void)
 {
     TYPE data[5] = { 1L, 2L, 3L, 4L, 5L };
     TYPE *p;

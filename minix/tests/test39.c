@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test39a()
+void test39a(void)
 {
   int g, p;
 

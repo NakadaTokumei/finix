@@ -1,57 +1,123 @@
-#	$NetBSD: Makefile,v 1.12 2015/01/29 20:41:36 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangCodeGen
 
 .include <bsd.init.mk>
 
-.PATH: ${CLANG_SRCDIR}/lib/CodeGen
+.PATH: \
+	${CLANG_SRCDIR}/lib/CodeGen \
+	${CLANG_SRCDIR}/lib/CodeGen/Targets
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/CodeGen
 
-SRCS+=	BackendUtil.cpp \
+_MK_OBJ_SUBDIRS!=	mkdir -p TargetBuiltins Targets
+
+SRCS+= \
+	ABIInfo.cpp \
+	ABIInfoImpl.cpp \
+	BackendUtil.cpp \
 	CGAtomic.cpp \
 	CGBlocks.cpp \
 	CGBuiltin.cpp \
 	CGCUDANV.cpp \
 	CGCUDARuntime.cpp \
+	CGCXX.cpp \
+	CGCXXABI.cpp \
 	CGCall.cpp \
 	CGClass.cpp \
 	CGCleanup.cpp \
-	CGCXX.cpp \
-	CGCXXABI.cpp \
+	CGCoroutine.cpp \
 	CGDebugInfo.cpp \
 	CGDecl.cpp \
 	CGDeclCXX.cpp \
 	CGException.cpp \
 	CGExpr.cpp \
 	CGExprAgg.cpp \
+	CGExprCXX.cpp \
 	CGExprComplex.cpp \
 	CGExprConstant.cpp \
-	CGExprCXX.cpp \
 	CGExprScalar.cpp \
+	CGGPUBuiltin.cpp \
+	CGHLSLRuntime.cpp \
+	CGHLSLBuiltins.cpp \
 	CGLoopInfo.cpp \
+	CGNonTrivialStruct.cpp \
 	CGObjC.cpp \
 	CGObjCGNU.cpp \
 	CGObjCMac.cpp \
 	CGObjCRuntime.cpp \
 	CGOpenCLRuntime.cpp \
 	CGOpenMPRuntime.cpp \
+	CGOpenMPRuntimeGPU.cpp \
+	CGPointerAuth.cpp \
 	CGRecordLayoutBuilder.cpp \
 	CGStmt.cpp \
 	CGStmtOpenMP.cpp \
-	CGVTables.cpp \
 	CGVTT.cpp \
+	CGVTables.cpp \
 	CodeGenABITypes.cpp \
 	CodeGenAction.cpp \
 	CodeGenFunction.cpp \
 	CodeGenModule.cpp \
 	CodeGenPGO.cpp \
+	CodeGenSYCL.cpp \
 	CodeGenTBAA.cpp \
 	CodeGenTypes.cpp \
+	ConstantInitBuilder.cpp \
 	CoverageMappingGen.cpp \
 	ItaniumCXXABI.cpp \
+	HLSLBufferLayoutBuilder.cpp \
+	LinkInModulesPass.cpp \
+	MacroPPCallbacks.cpp \
 	MicrosoftCXXABI.cpp \
 	ModuleBuilder.cpp \
+	ModuleLinker.cpp \
+	ObjectFilePCHContainerWriter.cpp \
+	PatternInit.cpp \
+	QualTypeMapper.cpp \
 	SanitizerMetadata.cpp \
-	TargetInfo.cpp
+	SwiftCallingConv.cpp \
+	TargetBuiltins/ARM.cpp \
+	TargetBuiltins/AVR.cpp \
+	TargetBuiltins/AMDGPU.cpp \
+	TargetBuiltins/DirectX.cpp \
+	TargetBuiltins/Hexagon.cpp \
+	TargetBuiltins/NVPTX.cpp \
+	TargetBuiltins/PPC.cpp \
+	TargetBuiltins/RISCV.cpp \
+	TargetBuiltins/SPIR.cpp \
+	TargetBuiltins/SystemZ.cpp \
+	TargetBuiltins/WebAssembly.cpp \
+	TargetBuiltins/X86.cpp \
+	TargetInfo.cpp \
+	AArch64.cpp \
+	Targets/AMDGPU.cpp \
+	ARC.cpp \
+	Targets/ARM.cpp \
+	Targets/AVR.cpp \
+	BPF.cpp \
+	CSKY.cpp \
+	Targets/DirectX.cpp \
+	Targets/Hexagon.cpp \
+	Lanai.cpp \
+	LoongArch.cpp \
+	M68k.cpp \
+	MSP430.cpp \
+	Mips.cpp \
+	Targets/NVPTX.cpp \
+	Targets/PPC.cpp \
+	Targets/RISCV.cpp \
+	Targets/SPIR.cpp \
+	Sparc.cpp \
+	Targets/SystemZ.cpp \
+	TCE.cpp \
+	VE.cpp \
+	Targets/WebAssembly.cpp \
+	Targets/X86.cpp \
+	XCore.cpp \
+	TrapReasonBuilder.cpp \
+	VarBypassDetector.cpp
+
+# TableGen/generated deps from CMake: vt_gen intrinsics_gen ClangDriverOptions target_parser_gen
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

@@ -368,9 +368,7 @@ int copy(char *dir1, struct sorted *sp, char *cbuf2)
   }
   res = 0;
   if (dflag) return(0);		/* backup -d means only directories */
-  strcpy(cbuf1, dir1);
-  strncat(cbuf1, "/", (size_t)1);
-  strncat(cbuf1, sp->namep, (size_t)NAME_SIZE);	/* cbuf1 = source file name */
+  snprintf(cbuf1, sizeof(cbuf1), "%s/%.*s", dir1, NAME_SIZE, sp->namep);	/* cbuf1 = source file name */
 
   /* At this point, cbuf1 contains the source file name, cbuf2 the target. */
   fd1 = open(cbuf1, O_RDONLY);
@@ -562,7 +560,7 @@ void newdisk(char *dir)
   }
 }
 
-void usage()
+void usage(void)
 {
   fprintf(stderr, "Usage: %s [-djmnorstvz] dir1 dir2\n", pname);
   exit(2);

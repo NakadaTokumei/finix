@@ -93,7 +93,7 @@ static void multi_search();
  * updating the screen.
  */
 	static void
-cmd_exec()
+cmd_exec(void)
 {
 #if HILITE_SEARCH
 	clear_attn();
@@ -120,7 +120,7 @@ start_mca(action, prompt, mlist, cmdflags)
 }
 
 	public int
-in_mca()
+in_mca(void)
 {
 	return (mca != 0 && mca != A_PREFIX);
 }
@@ -129,7 +129,7 @@ in_mca()
  * Set up the display to start a new search command.
  */
 	static void
-mca_search()
+mca_search(void)
 {
 #if HILITE_SEARCH
 	if (search_type & SRCH_FILTER)
@@ -171,7 +171,7 @@ mca_search()
  * Set up the display to start a new toggle-option command.
  */
 	static void
-mca_opt_toggle()
+mca_opt_toggle(void)
 {
 	int no_prompt;
 	int flag;
@@ -205,7 +205,7 @@ mca_opt_toggle()
  * Execute a multicharacter command.
  */
 	static void
-exec_mca()
+exec_mca(void)
 {
 	register char *cbuf;
 
@@ -633,7 +633,7 @@ mca_char(c)
  * Discard any buffered file data.
  */
 	static void
-clear_buffers()
+clear_buffers(void)
 {
 	if (!(ch_getflags() & CH_CANSEEK))
 		return;
@@ -648,7 +648,7 @@ clear_buffers()
  * Make sure the screen is displayed.
  */
 	static void
-make_display()
+make_display(void)
 {
 	/*
 	 * If nothing is displayed yet, display starting from initial_scrpos.
@@ -688,7 +688,7 @@ make_display()
  * Display the appropriate prompt.
  */
 	static void
-prompt()
+prompt(void)
 {
 	register constant char *p;
 
@@ -772,7 +772,7 @@ prompt()
  * Display the less version message.
  */
 	public void
-dispversion()
+dispversion(void)
 {
 	PARG parg;
 
@@ -787,7 +787,7 @@ dispversion()
  * (characters previously given to ungetcc or ungetsc).
  */
 	public int
-getcc()
+getcc(void)
 {
 	if (unget_end) 
 	{
@@ -1017,7 +1017,7 @@ forw_loop(until_hilite)
  * Accept and execute commands until a quit command.
  */
 	public void
-commands()
+commands(void)
 {
 	register int c;
 	register int action;

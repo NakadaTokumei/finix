@@ -45,7 +45,7 @@ char assumption_3[sizeof(double)*CHAR_BIT == 64] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__floattidf(0, 0.0))

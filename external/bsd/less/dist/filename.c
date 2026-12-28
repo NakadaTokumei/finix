@@ -110,7 +110,7 @@ shell_unquote(str)
  * Get the shell's escape character.
  */
 	public char *
-get_meta_escape()
+get_meta_escape(void)
 {
 	char *s;
 
@@ -124,7 +124,7 @@ get_meta_escape()
  * Get the characters which the shell considers to be "metacharacters".
  */
 	static char *
-metachars()
+metachars(void)
 {
 	static char *mchars = NULL;
 
@@ -1101,7 +1101,7 @@ filesize(f)
  * 
  */
 	public char *
-shell_coption()
+shell_coption(void)
 {
 	return ("-c");
 }

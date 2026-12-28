@@ -1715,7 +1715,7 @@ cd9660_level2_convert_filename(iso9660_disk *diskStructure, const char *oldname,
 			    *oldname == ',' && strlen(oldname) == 4)
 				break;
 
-			 if (islower((unsigned char)*oldname))
+			if (islower((unsigned char)*oldname))
 				*newname++ = toupper((unsigned char)*oldname);
 			else if (isupper((unsigned char)*oldname) ||
 			    isdigit((unsigned char)*oldname))

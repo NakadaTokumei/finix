@@ -48,7 +48,7 @@ char assumption_2[sizeof(di_int)*CHAR_BIT == 64] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__popcountti2(0))

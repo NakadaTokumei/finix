@@ -73,7 +73,7 @@ int main(int argc, char *argv[])
   return 1;
 }
 
-void test36a()
+void test36a(void)
 {				/* Test normal operation. */
   subtest = 1;
   System("rm -rf ../DIR_36/*");
@@ -113,26 +113,25 @@ void test36a()
 
 }
 
-void test36b()
+void test36b(void)
 {
   subtest = 2;
   System("rm -rf ../DIR_36/*");
 }
 
-void test36c()
+void test36c(void)
 {
   subtest = 3;
   System("rm -rf ../DIR_36/*");
 }
 
-void test36d()
+void test36d(void)
 {
   subtest = 4;
   System("rm -rf ../DIR_36/*");
 }
 
-int not_provided_option(option)
-int option;
+int not_provided_option(int option)
 {
   char **p;
 
@@ -142,8 +141,7 @@ int option;
   return 0;
 }
 
-int provided_option(option, minimum)
-int option, minimum;
+int provided_option(int option, int minimum)
 {
   char **p;
 
@@ -162,8 +160,7 @@ int option, minimum;
   return 0;
 }
 
-int variating_option(option, minimum)
-int option, minimum;
+int variating_option(int option, int minimum)
 {
   char **p;
 

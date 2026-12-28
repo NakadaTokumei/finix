@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 int
-getcontext(ucp)
-	ucontext_t *ucp;
+getcontext(ucontext_t *ucp)
 {
 
 	return (0);

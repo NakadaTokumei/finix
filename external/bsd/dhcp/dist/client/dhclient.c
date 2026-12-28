@@ -746,7 +746,7 @@ main(int argc, char **argv) {
 	return 0;
 }
 
-static void usage()
+static void usage(void)
 {
 	log_info("%s %s", message, PACKAGE_VERSION);
 	log_info(copyright);
@@ -855,23 +855,17 @@ isc_result_t find_class (struct class **c,
 	return 0;
 }
 
-int check_collection (packet, lease, collection)
-	struct packet *packet;
-	struct lease *lease;
-	struct collection *collection;
+int check_collection(struct packet *packet, struct lease *lease,
+        struct collection *collection)
 {
 	return 0;
 }
 
-void classify (packet, class)
-	struct packet *packet;
-	struct class *class;
+void classify(struct packet *packet, struct class *class)
 {
 }
 
-int unbill_class (lease, class)
-	struct lease *lease;
-	struct class *class;
+int unbill_class(struct lease *lease, struct class *class)
 {
 	return 0;
 }
@@ -914,8 +908,7 @@ int find_subnet (struct subnet **sp,
 #include <sys/cdefs.h>
 __RCSID("$NetBSD: dhclient.c,v 1.9 2014/07/12 12:09:37 spz Exp $");
 
-void state_reboot (cpp)
-	void *cpp;
+void state_reboot(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -956,8 +949,7 @@ void state_reboot (cpp)
 /* Called when a lease has completely expired and we've been unable to
    renew it. */
 
-void state_init (cpp)
-	void *cpp;
+void state_init(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -982,8 +974,7 @@ void state_init (cpp)
  * received and a configurable period of time has passed.
  */
 
-void state_selecting (cpp)
-	void *cpp;
+void state_selecting(void *cpp)
 {
 	struct client_state *client = cpp;
 	struct client_lease *lp, *next, *picked;
@@ -1087,8 +1078,7 @@ compare_hw_address(const char *name, struct packet *packet) {
 /* state_requesting is called when we receive a DHCPACK message after
    having sent out one or more DHCPREQUEST packets. */
 
-void dhcpack (packet)
-	struct packet *packet;
+void dhcpack(struct packet *packet)
 {
 	struct interface_info *ip = packet -> interface;
 	struct client_state *client;
@@ -1248,8 +1238,7 @@ void dhcpack (packet)
 	bind_lease (client);
 }
 
-void bind_lease (client)
-	struct client_state *client;
+void bind_lease(struct client_state *client)
 {
 	struct timeval tv;
 
@@ -1317,8 +1306,7 @@ void bind_lease (client)
    expected to unicast a DHCPREQUEST to the server that gave us our
    original lease. */
 
-void state_bound (cpp)
-	void *cpp;
+void state_bound(void *cpp)
 {
 	struct client_state *client = cpp;
 	struct option_cache *oc;
@@ -1359,8 +1347,7 @@ void state_bound (cpp)
 /* state_stop is called when we've been told to shut down.   We unconfigure
    the interfaces, and then stop operating until told otherwise. */
 
-void state_stop (cpp)
-	void *cpp;
+void state_stop(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -1381,30 +1368,26 @@ void state_stop (cpp)
 	}
 }
 
-int commit_leases ()
+int commit_leases (void)
 {
 	return 0;
 }
 
-int write_lease (lease)
-	struct lease *lease;
+int write_lease(struct lease *lease)
 {
 	return 0;
 }
 
-int write_host (host)
-	struct host_decl *host;
+int write_host(struct host_decl *host)
 {
 	return 0;
 }
 
-void db_startup (testp)
-	int testp;
+void db_startup(int testp)
 {
 }
 
-void bootp (packet)
-	struct packet *packet;
+void bootp(struct packet *packet)
 {
 	struct iaddrmatchlist *ap;
 	char addrbuf[4*16];
@@ -1436,8 +1419,7 @@ void bootp (packet)
 
 }
 
-void dhcp (packet)
-	struct packet *packet;
+void dhcp(struct packet *packet)
 {
 	struct iaddrmatchlist *ap;
 	void (*handler) (struct packet *);
@@ -1542,8 +1524,7 @@ dhcpv6(struct packet *packet) {
 }
 #endif /* DHCPv6 */
 
-void dhcpoffer (packet)
-	struct packet *packet;
+void dhcpoffer(struct packet *packet)
 {
 	struct interface_info *ip = packet -> interface;
 	struct client_state *client;
@@ -1669,9 +1650,8 @@ void dhcpoffer (packet)
 /* Allocate a client_lease structure and initialize it from the parameters
    in the specified packet. */
 
-struct client_lease *packet_to_lease (packet, client)
-	struct packet *packet;
-	struct client_state *client;
+struct client_lease *packet_to_lease(struct packet *packet,
+        struct client_state *client)
 {
 	struct client_lease *lease;
 	unsigned i;
@@ -1788,8 +1768,7 @@ struct client_lease *packet_to_lease (packet, client)
 	return lease;
 }
 
-void dhcpnak (packet)
-	struct packet *packet;
+void dhcpnak(struct packet *packet)
 {
 	struct interface_info *ip = packet -> interface;
 	struct client_state *client;
@@ -1859,8 +1838,7 @@ void dhcpnak (packet)
    one after the right interval has expired.  If we don't get an offer by
    the time we reach the panic interval, call the panic function. */
 
-void send_discover (cpp)
-	void *cpp;
+void send_discover(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -1972,8 +1950,7 @@ void send_discover (cpp)
    haven't yet expired, and failing that, we call the client script and
    hope it can do something. */
 
-void state_panic (cpp)
-	void *cpp;
+void state_panic(void *cpp)
 {
 	struct client_state *client = cpp;
 	struct client_lease *loop;
@@ -2082,8 +2059,7 @@ void state_panic (cpp)
 	finish_daemon ();
 }
 
-void send_request (cpp)
-	void *cpp;
+void send_request(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -2249,8 +2225,7 @@ void send_request (cpp)
 	add_timeout(&tv, send_request, client, 0, 0);
 }
 
-void send_decline (cpp)
-	void *cpp;
+void send_decline(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -2272,8 +2247,7 @@ void send_decline (cpp)
 	}
 }
 
-void send_release (cpp)
-	void *cpp;
+void send_release(void *cpp)
 {
 	struct client_state *client = cpp;
 
@@ -2481,9 +2455,7 @@ make_client_options(struct client_state *client, struct client_lease *lease,
 					    NULL, NULL);
 }
 
-void make_discover (client, lease)
-	struct client_state *client;
-	struct client_lease *lease;
+void make_discover(struct client_state *client, struct client_lease *lease)
 {
 	unsigned char discover = DHCPDISCOVER;
 	struct option_state *options = (struct option_state *)0;
@@ -2544,9 +2516,7 @@ void make_discover (client, lease)
 }
 
 
-void make_request (client, lease)
-	struct client_state *client;
-	struct client_lease *lease;
+void make_request(struct client_state *client, struct client_lease *lease)
 {
 	unsigned char request = DHCPREQUEST;
 	struct option_cache *oc;
@@ -2631,9 +2601,7 @@ void make_request (client, lease)
 #endif
 }
 
-void make_decline (client, lease)
-	struct client_state *client;
-	struct client_lease *lease;
+void make_decline(struct client_state *client, struct client_lease *lease)
 {
 	unsigned char decline = DHCPDECLINE;
 	struct option_cache *oc;
@@ -2689,9 +2657,7 @@ void make_decline (client, lease)
 #endif
 }
 
-void make_release (client, lease)
-	struct client_state *client;
-	struct client_lease *lease;
+void make_release(struct client_state *client, struct client_lease *lease)
 {
 	unsigned char request = DHCPRELEASE;
 	struct option_cache *oc;
@@ -2745,8 +2711,7 @@ void make_release (client, lease)
 #endif
 }
 
-void destroy_client_lease (lease)
-	struct client_lease *lease;
+void destroy_client_lease(struct client_lease *lease)
 {
 	if (lease -> server_name)
 		dfree (lease -> server_name, MDL);
@@ -2759,7 +2724,7 @@ void destroy_client_lease (lease)
 FILE *leaseFile = NULL;
 int leases_written = 0;
 
-void rewrite_client_leases ()
+void rewrite_client_leases (void)
 {
 	struct interface_info *ip;
 	struct client_state *client;
@@ -3107,11 +3072,8 @@ write_client6_lease(struct client_state *client, struct dhc6_lease *lease,
 	return ISC_R_SUCCESS;
 }
 
-int write_client_lease (client, lease, rewrite, makesure)
-	struct client_state *client;
-	struct client_lease *lease;
-	int rewrite;
-	int makesure;
+int write_client_lease(struct client_state *client, struct client_lease *lease,
+        int rewrite, int makesure)
 {
 	struct data_string ds;
 	int errors = 0;
@@ -3251,10 +3213,8 @@ int write_client_lease (client, lease, rewrite, makesure)
 char scriptName [256];
 FILE *scriptFile;
 
-void script_init (client, reason, medium)
-	struct client_state *client;
-	const char *reason;
-	struct string_list *medium;
+void script_init(struct client_state *client, const char *reason,
+        struct string_list *medium)
 {
 	struct string_list *sl, *next;
 
@@ -3323,10 +3283,8 @@ void client_option_envadd (struct option_cache *oc,
 	}
 }
 
-void script_write_params (client, prefix, lease)
-	struct client_state *client;
-	const char *prefix;
-	struct client_lease *lease;
+void script_write_params(struct client_state *client, const char *prefix,
+        struct client_lease *lease)
 {
 	int i;
 	struct data_string data;
@@ -3436,8 +3394,7 @@ void script_write_params (client, prefix, lease)
  * requested_<option_name>=1
  * If it wasn't requested there won't be a variable.
  */
-void script_write_requested(client)
-	struct client_state *client;
+void script_write_requested(struct client_state *client)
 {
 	int i;
 	struct option **req;
@@ -3455,8 +3412,7 @@ void script_write_requested(client)
 	}
 }
 
-int script_go (client)
-	struct client_state *client;
+int script_go(struct client_state *client)
 {
 	char *scriptName;
 	char *argv [2];
@@ -3569,10 +3525,7 @@ void client_envadd (struct client_state *client,
 	client -> envc++;
 }
 
-int dhcp_option_ev_name (buf, buflen, option)
-	char *buf;
-	size_t buflen;
-	struct option *option;
+int dhcp_option_ev_name(char *buf, size_t buflen, struct option *option)
 {
 	int i, j;
 	const char *s;
@@ -3673,7 +3626,7 @@ void go_daemon (void)
 		close(pfd[1]);
 }
 
-void write_client_pid_file ()
+void write_client_pid_file (void)
 {
 	FILE *pf;
 	int pfdesc;
@@ -3700,7 +3653,7 @@ void write_client_pid_file ()
 	}
 }
 
-void client_location_changed ()
+void client_location_changed (void)
 {
 	struct interface_info *ip;
 	struct client_state *client;
@@ -3733,8 +3686,7 @@ void client_location_changed ()
 	}
 }
 
-void do_release(client)
-	struct client_state *client;
+void do_release(struct client_state *client)
 {
 	struct data_string ds;
 	struct option_cache *oc;
@@ -3899,22 +3851,16 @@ isc_result_t dhclient_interface_startup_hook (struct interface_info *interface)
 /* The client should never receive a relay agent information option,
    so if it does, log it and discard it. */
 
-int parse_agent_information_option (packet, len, data)
-	struct packet *packet;
-	int len;
-	u_int8_t *data;
+int parse_agent_information_option(struct packet *packet, int len,
+        u_int8_t *data)
 {
 	return 1;
 }
 
 /* The client never sends relay agent information options. */
 
-unsigned cons_agent_information_options (cfg_options, outpacket,
-					 agentix, length)
-	struct option_state *cfg_options;
-	struct dhcp_packet *outpacket;
-	unsigned agentix;
-	unsigned length;
+unsigned cons_agent_information_options(struct option_state *cfg_options,
+        struct dhcp_packet *outpacket, unsigned agentix, unsigned length)
 {
 	return length;
 }

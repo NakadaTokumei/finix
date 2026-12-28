@@ -88,7 +88,7 @@ void pitem_free(pitem *item)
     OPENSSL_free(item);
 }
 
-pqueue_s *pqueue_new()
+pqueue_s *pqueue_new(void)
 {
     pqueue_s *pq = (pqueue_s *)OPENSSL_malloc(sizeof(pqueue_s));
     if (pq == NULL)

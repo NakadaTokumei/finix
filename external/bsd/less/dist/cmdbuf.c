@@ -135,7 +135,7 @@ static int cmd_mbc_buf_index;
  * Reset command buffer (to empty).
  */
 	public void
-cmd_reset()
+cmd_reset(void)
 {
 	cp = cmdbuf;
 	*cp = '\0';
@@ -150,7 +150,7 @@ cmd_reset()
  * Clear command line.
  */
 	public void
-clear_cmd()
+clear_cmd(void)
 {
 	cmd_col = prompt_col = 0;
 	cmd_mbc_buf_len = 0;
@@ -192,7 +192,7 @@ cmd_putstr(s)
  * How many characters are in the command buffer?
  */
 	public int
-len_cmdbuf()
+len_cmdbuf(void)
 {
 	char *s = cmdbuf;
 	char *endline = s + strlen(s);
@@ -349,7 +349,7 @@ cmd_repaint(old_cp)
  * and set cp to the corresponding char in cmdbuf.
  */
 	static void
-cmd_home()
+cmd_home(void)
 {
 	while (cmd_col > prompt_col)
 	{
@@ -368,7 +368,7 @@ cmd_home()
  * Shift the cmdbuf display left a half-screen.
  */
 	static void
-cmd_lshift()
+cmd_lshift(void)
 {
 	char *s;
 	char *save_cp;
@@ -406,7 +406,7 @@ cmd_lshift()
  * Shift the cmdbuf display right a half-screen.
  */
 	static void
-cmd_rshift()
+cmd_rshift(void)
 {
 	char *s;
 	char *save_cp;
@@ -436,7 +436,7 @@ cmd_rshift()
  * Move cursor right one character.
  */
 	static int
-cmd_right()
+cmd_right(void)
 {
 	char *pr;
 	char *ncp;
@@ -471,7 +471,7 @@ cmd_right()
  * Move cursor left one character.
  */
 	static int
-cmd_left()
+cmd_left(void)
 {
 	char *ncp;
 	int width, bswidth;
@@ -538,7 +538,7 @@ cmd_ichar(cs, clen)
  * Delete the char to the left of the cursor.
  */
 	static int
-cmd_erase()
+cmd_erase(void)
 {
 	register char *s;
 	int clen;
@@ -587,7 +587,7 @@ cmd_erase()
  * Delete the char under the cursor.
  */
 	static int
-cmd_delete()
+cmd_delete(void)
 {
 	if (*cp == '\0')
 	{
@@ -606,7 +606,7 @@ cmd_delete()
  * Delete the "word" to the left of the cursor.
  */
 	static int
-cmd_werase()
+cmd_werase(void)
 {
 	if (cp > cmdbuf && cp[-1] == ' ')
 	{
@@ -632,7 +632,7 @@ cmd_werase()
  * Delete the "word" under the cursor.
  */
 	static int
-cmd_wdelete()
+cmd_wdelete(void)
 {
 	if (*cp == ' ')
 	{
@@ -658,7 +658,7 @@ cmd_wdelete()
  * Delete all chars in the command buffer.
  */
 	static int
-cmd_kill()
+cmd_kill(void)
 {
 	if (cmdbuf[0] == '\0')
 	{
@@ -812,7 +812,7 @@ cmd_addhist(mlist, cmd)
  * Add it to the currently selected history list.
  */
 	public void
-cmd_accept()
+cmd_accept(void)
 {
 #if CMD_HISTORY
 	/*
@@ -978,7 +978,7 @@ cmd_istr(str)
  * cursor at the end of the word.
  */
 	static char *
-delimit_word()
+delimit_word(void)
 {
 	char *word = NULL;
 #if SPACES_IN_FILENAMES
@@ -1065,7 +1065,7 @@ delimit_word()
  * which start with that word, and set tk_text to that list.
  */
 	static void
-init_compl()
+init_compl(void)
 {
 	char *word;
 	char c;
@@ -1360,7 +1360,7 @@ cmd_int(frac)
  * Return a pointer to the command buffer.
  */
 	public char *
-get_cmdbuf()
+get_cmdbuf(void)
 {
 	return (cmdbuf);
 }
@@ -1370,7 +1370,7 @@ get_cmdbuf()
  * Return the last (most recent) string in the current command history.
  */
 	public char *
-cmd_lastpattern()
+cmd_lastpattern(void)
 {
 	if (curr_mlist == NULL)
 		return (NULL);
@@ -1383,7 +1383,7 @@ cmd_lastpattern()
  * Get the name of the history file.
  */
 	static char *
-histfile_name()
+histfile_name(void)
 {
 	char *home;
 	char *name;
@@ -1420,7 +1420,7 @@ histfile_name()
  * Initialize history from a .lesshist file.
  */
 	public void
-init_cmdhist()
+init_cmdhist(void)
 {
 #if CMD_HISTORY
 	struct mlist *ml = NULL;
@@ -1516,7 +1516,7 @@ save_mlist(ml, f)
  *
  */
 	public void
-save_cmdhist()
+save_cmdhist(void)
 {
 #if CMD_HISTORY
 	char *filename;

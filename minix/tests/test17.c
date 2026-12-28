@@ -111,9 +111,7 @@ void quit(void);
 /*****************************************************************************
  *                              TEST                                         *
  ****************************************************************************/
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int n, mask, i;
   pid_t child;
@@ -146,8 +144,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test(mask)
-int mask;
+void test(int mask)
 {
   umask(0);			/* not honest, but i always forget */
 
@@ -166,7 +163,7 @@ int mask;
 /*****************************************************************************
  *                              test UMASK                                   *
  ****************************************************************************/
-void test01()
+void test01(void)
 {
   int oldvalue, newvalue, tempvalue;
   int nr;
@@ -208,7 +205,7 @@ void test01()
 /*****************************************************************************
  *                              test CREAT                                   *
  ****************************************************************************/
-void test02()
+void test02(void)
 {
   int n, n1, mode;
   char a[ARSIZE], b[ARSIZE];
@@ -313,7 +310,7 @@ void test02()
 	if (errno != EISDIR) e(27);
 }				/* test02 */
 
-void test08()
+void test08(void)
 {
   subtest = 8;
 
@@ -355,7 +352,7 @@ void test08()
 /*****************************************************************************
  *                              test CHMOD                                   *
  ****************************************************************************/
-void test09()
+void test09(void)
 {
   int n;
 
@@ -417,7 +414,7 @@ void test09()
 /*****************************************************************************
  *                              test LINK/UNLINK                             *
  ****************************************************************************/
-void test10()
+void test10(void)
 {
   int n, n1;
   char a[ARSIZE], b[ARSIZE], *f, *lf;
@@ -509,8 +506,7 @@ void test10()
 
 }				/* test10 */
 
-int link_alot(bigboss)
-char *bigboss;
+int link_alot(char *bigboss)
 {
   int i;
   static char employee[6] = "aaaaa";
@@ -526,8 +522,7 @@ char *bigboss;
   return(i - 1);		/* number of linked files */
 }				/* link_alot */
 
-int unlink_alot(number)
-int number;			/* number of files to be unlinked */
+int unlink_alot(int number)
 {
   int j;
   static char employee[6] = "aaaaa";
@@ -542,13 +537,7 @@ int number;			/* number of files to be unlinked */
   return(j);			/* return number of unlinked files */
 }				/* unlink_alot */
 
-void get_new(name)
-char name[];
- /* Every call changes string 'name' to a string alphabetically          *
-  * higher. Start with "aaaaa", next value: "aaaab" .                    *
-  * N.B. after "aaaaz" comes "aaabz" and not "aaaba" (not needed).       *
-  * The last possibility will be "zzzzz".                                *
-  * Total # possibilities: 26+25*4 = 126 = MAXLINK -1 (exactly needed)   */
+void get_new(char name[])
 {
   int i;
 
@@ -563,7 +552,7 @@ char name[];
 /*****************************************************************************
  *                              test PIPE                                    *
  ****************************************************************************/
-void test11()
+void test11(void)
 {
   int n, fd[2];
   char a[ARSIZE], b[ARSIZE];
@@ -651,7 +640,7 @@ void test11()
 *                                                                            *
 *****************************************************************************/
 
-void test03()
+void test03(void)
  /* Create 8 dir.'s: "d---", "d--x", "d-w-", "d-wx", "dr--", "dr-x",     *
   * "drw-", "drwx".                                     * Then create 8 files
   * in "drwx", and some needed files in other dirs.  */
@@ -675,10 +664,7 @@ void test03()
 
 }				/* test03 */
 
-void put_file_in_dir(dirname, mode)
-char *dirname;
-int mode;
- /* Fill directory 'dirname' with file with mode 'mode'.   */
+void put_file_in_dir(char *dirname, int mode)
 {
   int nr;
 
@@ -703,8 +689,7 @@ int mode;
 *                                                                            *
 *****************************************************************************/
 
-void init_array(a)
-char *a;
+void init_array(char *a)
 {
   int i;
 
@@ -712,8 +697,7 @@ char *a;
   while (i++ < ARSIZE) *a++ = 'a' + (i % 26);
 }				/* init_array */
 
-void clear_array(b)
-char *b;
+void clear_array(char *b)
 {
   int i;
 
@@ -722,9 +706,7 @@ char *b;
 
 }				/* clear_array */
 
-int comp_array(a, b, range)
-char *a, *b;
-int range;
+int comp_array(char *a, char *b, int range)
 {
   assert(range >= 0 && range <= ARSIZE);
   while (range-- && (*a++ == *b++));
@@ -734,29 +716,23 @@ int range;
 	return(FAIL);
 }				/* comp_array */
 
-void try_close(filedes, name)
-int filedes;
-char *name;
+void try_close(int filedes, char *name)
 {
   if (close(filedes) != OK) e(90);
 }				/* try_close */
 
-void try_unlink(fname)
-char *fname;
+void try_unlink(char *fname)
 {
   if (unlink(fname) != 0) e(91);
 }				/* try_unlink */
 
-void Remove(fdes, fname)
-int fdes;
-char *fname;
+void Remove(int fdes, char *fname)
 {
   try_close(fdes, fname);
   try_unlink(fname);
 }				/* Remove */
 
-int get_mode(name)
-char *name;
+int get_mode(char *name)
 {
   struct stat stbf1;
 
@@ -776,7 +752,7 @@ char *name;
 *                                                                            *
 *****************************************************************************/
 
-int open_alot()
+int open_alot(void)
 {
   int i;
 
@@ -786,8 +762,7 @@ int open_alot()
   return(i);
 }				/* open_alot */
 
-int close_alot(number)
-int number;
+int close_alot(int number)
 {
   int i, count = 0;
 
@@ -806,7 +781,7 @@ int number;
 *                                                                            *
 *****************************************************************************/
 
-void clean_up_the_mess()
+void clean_up_the_mess(void)
 {
   int i;
   char dirname[6];
@@ -846,9 +821,7 @@ void clean_up_the_mess()
   /* FINISH */
 }				/* clean_up_the_mess */
 
-void chmod_8_dirs(sw)
-int sw;				/* if switch == 8, give all different
-			 * mode,else the same mode */
+void chmod_8_dirs(int sw)
 {
   int mode;
   int i;

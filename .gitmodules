@@ -1,0 +1,3 @@
+[submodule "external/bsd/llvm/dist"]
+	path = external/bsd/llvm/dist
+	url = git@github.com:NoneLab/minix-llvm-project.git

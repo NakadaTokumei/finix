@@ -51,7 +51,7 @@ static ddekit_lock_t lock;
 /****************************************************************************/
 /*      lock_pgtab                                                          */
 /****************************************************************************/
-static void lock_pgtab()
+static void lock_pgtab(void)
 {
 	ddekit_lock_lock(&lock);
 }
@@ -60,7 +60,7 @@ static void lock_pgtab()
 /****************************************************************************/
 /*      unlock_pgtab                                                        */
 /****************************************************************************/
-static void unlock_pgtab()
+static void unlock_pgtab(void)
 {
 	ddekit_lock_unlock(&lock);
 }
@@ -68,7 +68,7 @@ static void unlock_pgtab()
 /****************************************************************************/
 /*      dde_pgtab_region                                                    */
 /****************************************************************************/
-static struct dde_pgtab_region * allocate_region()
+static struct dde_pgtab_region * allocate_region(void)
 { 
 	struct dde_pgtab_region * res;
 
@@ -306,7 +306,7 @@ int ddekit_pgtab_get_size(const void *virt)
 /****************************************************************************/
 /*      ddekit_pgtab_init                                                   */
 /****************************************************************************/
-void ddekit_pgtab_init() {
+void ddekit_pgtab_init(void) {
 	/* called by ddekit_init() */ 
 	ddekit_lock_init(&lock);
 }

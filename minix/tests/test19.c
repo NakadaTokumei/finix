@@ -34,9 +34,7 @@ void test19g(void);
 void clraa(void);
 void pipecatcher(int s);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m;
 
@@ -58,7 +56,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test19a()
+void test19a(void)
 {
 /* Test open with O_CREAT and O_EXCL. */
 
@@ -108,7 +106,7 @@ void test19a()
   if (unlink("T19.a3") != 0) e(32);
 }
 
-void test19b()
+void test19b(void)
 {
 /* Test open with O_APPEND and O_TRUNC. */
 
@@ -139,7 +137,7 @@ void test19b()
   unlink("T19.b1");
 }
 
-void test19c()
+void test19c(void)
 {
 /* Test program for open(), close(), creat(), read(), write(), lseek(). */
 
@@ -227,7 +225,7 @@ void test19c()
   }
 }
 
-void test19d()
+void test19d(void)
 {
 /* Test read. */
 
@@ -271,7 +269,7 @@ void test19d()
   if (unlink("T19.d1") != 0) e(20);
 }
 
-void test19e()
+void test19e(void)
 {
 /* Test link, unlink, stat, fstat, dup, umask.  */
 
@@ -349,7 +347,7 @@ void test19e()
   }
 }
 
-void test19f()
+void test19f(void)
 {
 /* Test large files to see if indirect block stuff works. */
 
@@ -370,7 +368,7 @@ void test19f()
   }
 }
 
-void test19g()
+void test19g(void)
 {
 /* Test POSIX calls for pipe, read, write, lseek and close. */
 
@@ -465,14 +463,13 @@ void test19g()
   if (unlink("T19.g1") != 0) e(60);
 }
 
-void clraa()
+void clraa(void)
 {
   int i;
   for (i = 0; i < 100; i++) aa[i] = 0;
 }
 
-void pipecatcher(s)
-int s;				/* it is supposed to have an arg */
+void pipecatcher(int s)
 {
   pipesigs++;
 }

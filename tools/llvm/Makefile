@@ -1,24 +1,24 @@
-#	$NetBSD: Makefile,v 1.20 2015/03/05 10:22:25 joerg Exp $
-
+# Pure BSD make config staging for LLVM 23.1.8 (NO cmake, NO configure).
 .include <bsd.init.mk>
-
-#
-# Do *not* set HOSTPROG or HOSTLIB at this point otherwise
-# it will create a loop trying to extract the object directory.
-#
 .include "Makefile.inc"
 .include "${LLVM_TOPLEVEL}/lib/Makefile.inc"
 
-realdepends realall: config/config.status need-dl need-terminfo
+realdepends realall: config-stamp need-dl need-terminfo
 
-config/config.status: ${LLVM_SRCDIR}/configure
-	mkdir -p config
-	printf '#!/bin/sh\necho 2.7.3' > config/python
-	chmod 755 config/python
-	cd config && ${HOST_SH} ${LLVM_SRCDIR}/configure ${LLVM_CONFIGURE_ARGS} \
-	    --enable-optimized CC=${HOST_CC:Q} CXX=${HOST_CXX:Q} \
-	    --with-python=${.OBJDIR}/config/python
-# --disable-assertions
+config-stamp:
+	mkdir -p config/include/llvm/Config
+	mkdir -p config/include/llvm/Support
+	mkdir -p config/include/llvm/Transforms/IPO
+	mkdir -p config/tools/clang/include/clang/Config
+	mkdir -p config/tools/clang/include/clang/Basic
+	cp ${LLVM_TOPLEVEL}/config/llvm/Config/*.def config/include/llvm/Config/
+	cp ${LLVM_TOPLEVEL}/config/llvm/Config/*.h   config/include/llvm/Config/
+	cp ${LLVM_TOPLEVEL}/config/llvm/Support/*    config/include/llvm/Support/
+	cp ${LLVM_TOPLEVEL}/config/llvm/Transforms/IPO/* config/include/llvm/Transforms/IPO/
+	cp ${LLVM_TOPLEVEL}/config/clang/Config/*.h  config/tools/clang/include/clang/Config/
+	cp ${LLVM_TOPLEVEL}/config/clang/Basic/*     config/tools/clang/include/clang/Basic/
+	cp ${LLVM_TOPLEVEL}/config/clang/Basic/VCSVersion.inc config/tools/clang/include/VCSVersion.inc
+	touch ${.TARGET}
 
 need-dl:
 	printf '#include <dlfcn.h>\nint main(void){void *p; return dladdr(p, p);}' > need-dl.c
@@ -38,13 +38,12 @@ need-terminfo:
 			break; \
 		fi; \
 	done
+	test -f ${.TARGET} || echo > ${.TARGET}
 
-CLEANFILES+=	need-dl need-dl.c need-dl.out need-terminfo need-terminfo.c need-terminfo.out
+CLEANFILES+= config-stamp need-dl need-dl.c need-dl.out need-terminfo need-terminfo.c need-terminfo.out
 
 cleandir: cleandir-llvm
-
 cleandir-llvm: .PHONY
-	test ! -d config || rm -r config
-	rm -f need-dl need-dl.tmp
+	test ! -d config || rm -rf config
 
 .include <bsd.hostprog.mk>

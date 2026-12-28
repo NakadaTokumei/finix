@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 int
-memcmp(b1, b2, len)
-	const void *b1, *b2;
-	size_t len;
+memcmp(const void *b1, const void *b2, size_t len)
 {
 	return (0);
 }

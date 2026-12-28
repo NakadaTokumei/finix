@@ -36,7 +36,7 @@
 #define YSIZE LINES
 #define XSIZE COLS
 
-static int quit();
+static int quit(void);
 
 /*
  * This program fills the screen up with characters and the allows the user to
@@ -44,7 +44,7 @@ static int quit();
  * Nothing fancy, just a demonstration of the elementary features of the
  * curses(3) package.
  */
-main()
+main(void)
 {
 	int i, j, c, n, d = 0;
 	char id[100];
@@ -199,7 +199,7 @@ main()
 }
 
 int
-quit()
+quit(void)
 {
 	erase();
 	refresh();

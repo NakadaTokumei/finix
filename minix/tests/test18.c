@@ -152,7 +152,7 @@ int main(int argc, char **argv)
   return(-1);
 }
 
-void test()
+void test(void)
 {
   umask(0);			/* not honest, but i always forget */
 
@@ -173,7 +173,7 @@ void test()
 /*****************************************************************************
  *                              test UMASK                                   *
  ****************************************************************************/
-void test01()
+void test01(void)
 {
   int oldvalue, newvalue, tempvalue;
   int nr;
@@ -214,7 +214,7 @@ void test01()
 /*****************************************************************************
  *                              test CREAT                                   *
  ****************************************************************************/
-void test02()
+void test02(void)
 {
   int n, n1, mode;
   char a[ARSIZE], b[ARSIZE];
@@ -321,7 +321,7 @@ void test02()
 /*****************************************************************************
  *                              test WRITE                                   *
  ****************************************************************************/
-void test03()
+void test03(void)
 {
   int n, n1;
   int fd[2];
@@ -370,9 +370,7 @@ void test03()
   }
 }				/* test03 */
 
-void write_standards(filedes, a)
-int filedes;
-char a[];
+void write_standards(int filedes, char a[])
 {
 
   /* Write must return written account of numbers */
@@ -396,7 +394,7 @@ char a[];
 /*****************************************************************************
  *                              test READ                                    *
  ****************************************************************************/
-void test04()
+void test04(void)
 {
   int n, n1, fd[2];
   char a[ARSIZE];
@@ -464,9 +462,7 @@ void test04()
   }
 }				/* test04 */
 
-void read_standards(filedes, a)
-int filedes;
-char a[];
+void read_standards(int filedes, char a[])
 {
   char b[ARSIZE];
 
@@ -486,10 +482,7 @@ char a[];
 	if (errno != EINVAL) e(91);
 }				/* read_standards */
 
-void read_more(filedes, a)
-int filedes;
-char a[];
- /* Separated from read_standards() because the PIPE test * would fail.                                           */
+void read_more(int filedes, char a[])
 {
   int i;
   char b[ARSIZE];
@@ -506,7 +499,7 @@ char a[];
 /*****************************************************************************
  *                              test OPEN/CLOSE                              *
  ****************************************************************************/
-void test05()
+void test05(void)
 {
   int n, n1, mode, fd[2];
   char b[ARSIZE];
@@ -626,9 +619,7 @@ void test05()
 	if (errno != EBADF) e(30);
 }				/* test05 */
 
-void try_open(fname, mode, test)
-int mode, test;
-char *fname;
+void try_open(char *fname, int mode, int test)
 {
   int n;
 
@@ -639,7 +630,7 @@ char *fname;
 /*****************************************************************************
  *                              test LSEEK                                   *
  ****************************************************************************/
-void test06()
+void test06(void)
 {
   char a[ARSIZE], b[ARSIZE];
   int fd;
@@ -687,7 +678,7 @@ void test06()
 /*****************************************************************************
  *                              test ACCESS                                  *
  ****************************************************************************/
-void test07()
+void test07(void)
 {
   subtest = 7;
 
@@ -721,7 +712,7 @@ void test07()
 
 }				/* test07 */
 
-void access_standards()
+void access_standards(void)
 {
   int i, mode = 0;
 
@@ -777,9 +768,7 @@ void access_standards()
   for (i = 0; i < 8; i++) try_access(fnames[mode], i, OK);
 }				/* access_standards */
 
-void try_access(fname, mode, test)
-int mode, test;
-char *fname;
+void try_access(char *fname, int mode, int test)
 {
   if (access(fname, mode) != test) e(96);
 }				/* try_access */
@@ -797,7 +786,7 @@ char *fname;
 #define TEST8_BUFSZMAX 65536
 #define TEST8_IOVCOUNT 4
 
-void test08()
+void test08(void)
 {
   char buffer_read[TEST8_IOVCOUNT * TEST8_BUFSZMAX];
   char buffer_write[TEST8_IOVCOUNT * TEST8_BUFSZMAX];
@@ -914,7 +903,7 @@ static int power(int base, int exponent)
 *                                                                            *
 *****************************************************************************/
 
-void make_and_fill_dirs()
+void make_and_fill_dirs(void)
  /* Create 8 dir.'s: "d---", "d--x", "d-w-", "d-wx", "dr--", "dr-x",     *
   * "drw-", "drwx".                                     * Then create 8 files
   * in "drwx", and some needed files in other dirs.  */
@@ -938,10 +927,7 @@ void make_and_fill_dirs()
 
 }				/* make_and_fill_dirs */
 
-void put_file_in_dir(dirname, mode)
-char *dirname;
-int mode;
- /* Fill directory 'dirname' with file with mode 'mode'.   */
+void put_file_in_dir(char *dirname, int mode)
 {
   int nr;
 
@@ -964,8 +950,7 @@ int mode;
 *                                                                            *
 *****************************************************************************/
 
-void init_array(a)
-char *a;
+void init_array(char *a)
 {
   int i;
 
@@ -973,8 +958,7 @@ char *a;
   while (i++ < ARSIZE) *a++ = 'a' + (i % 26);
 }				/* init_array */
 
-void clear_array(b)
-char *b;
+void clear_array(char *b)
 {
   int i;
 
@@ -983,9 +967,7 @@ char *b;
 
 }				/* clear_array */
 
-int comp_array(a, b, range)
-char *a, *b;
-int range;
+int comp_array(char *a, char *b, int range)
 {
   assert(range >= 0 && range <= ARSIZE);
 
@@ -996,29 +978,23 @@ int range;
 	return(FAIL);
 }				/* comp_array */
 
-void try_close(filedes, name)
-int filedes;
-char *name;
+void try_close(int filedes, char *name)
 {
   if (close(filedes) != OK) e(100);
 }				/* try_close */
 
-void try_unlink(fname)
-char *fname;
+void try_unlink(char *fname)
 {
   if (unlink(fname) != 0) e(101);
 }				/* try_unlink */
 
-void Remove(fdes, fname)
-int fdes;
-char *fname;
+void Remove(int fdes, char *fname)
 {
   try_close(fdes, fname);
   try_unlink(fname);
 }				/* Remove */
 
-int get_mode(name)
-char *name;
+int get_mode(char *name)
 {
   struct stat stbf1;
 
@@ -1038,7 +1014,7 @@ char *name;
 *                                                                            *
 *****************************************************************************/
 
-int open_alot()
+int open_alot(void)
 {
   int i;
 
@@ -1050,8 +1026,7 @@ int open_alot()
   return(i);
 }				/* open_alot */
 
-int close_alot(number)
-int number;
+int close_alot(int number)
 {
   int i, count = 0;
 
@@ -1069,7 +1044,7 @@ int number;
 *                                                                            *
 *****************************************************************************/
 
-void clean_up_the_mess()
+void clean_up_the_mess(void)
 {
   int i;
   char dirname[6];
@@ -1103,9 +1078,7 @@ void clean_up_the_mess()
   /* FINISH */
 }				/* clean_up_the_mess */
 
-void chmod_8_dirs(sw)
-int sw;				/* if switch == 8, give all different
-			 * mode,else the same mode */
+void chmod_8_dirs(int sw)
 {
   int mode;
   int i;

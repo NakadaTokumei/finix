@@ -1,18 +1,24 @@
-#	$NetBSD: Makefile,v 1.4 2013/01/23 15:03:01 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangLex
 
 .include <bsd.init.mk>
 
 .PATH: ${CLANG_SRCDIR}/lib/Lex
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/Lex
 
-SRCS+=	HeaderMap.cpp \
+SRCS+= \
+	DependencyDirectivesScanner.cpp \
+	HeaderMap.cpp \
 	HeaderSearch.cpp \
+	InitHeaderSearch.cpp \
 	Lexer.cpp \
+	LexHLSLRootSignature.cpp \
 	LiteralSupport.cpp \
 	MacroArgs.cpp \
 	MacroInfo.cpp \
 	ModuleMap.cpp \
+	ModuleMapFile.cpp \
 	PPCaching.cpp \
 	PPCallbacks.cpp \
 	PPConditionalDirectiveRecord.cpp \
@@ -20,12 +26,12 @@ SRCS+=	HeaderMap.cpp \
 	PPExpressions.cpp \
 	PPLexerChange.cpp \
 	PPMacroExpansion.cpp \
-	PTHLexer.cpp \
 	Pragma.cpp \
 	PreprocessingRecord.cpp \
 	Preprocessor.cpp \
 	PreprocessorLexer.cpp \
 	ScratchBuffer.cpp \
+	TextEncoding.cpp \
 	TokenConcatenation.cpp \
 	TokenLexer.cpp
 

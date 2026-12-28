@@ -25,7 +25,7 @@ static unsigned long b[4] =
 static unsigned long c[4] =
     { 0x77777778, 0x8ACF1357, 0x88888888, 0x7530ECA9 };
 
-main()
+main(void)
 {
     unsigned long r[4];
     sub(r, a, b);
@@ -35,8 +35,7 @@ main()
     fprintf(stderr, "correct= %08X %08X %08X %08X\n", c[3], c[2], c[1], c[0]);
 }
 
-int sub(r, a, b)
-unsigned long *r, *a, *b;
+int sub(unsigned long *r, unsigned long *a, unsigned long *b)
 {
     register unsigned long t1, t2, *ap, *bp, *rp;
     int i, carry;

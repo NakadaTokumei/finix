@@ -42,7 +42,7 @@ __RCSID("$NetBSD: yylex.c,v 1.4 2014/10/30 18:44:05 christos Exp $");
 /* yylex - scan for a regular expression token */
 
 extern char *yytext;
-int     yylex ()
+int     yylex (void)
 {
 	int     toktype;
 	static int beglin = false;

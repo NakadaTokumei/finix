@@ -62,6 +62,8 @@
 
 /* Define to 1 if you have the declaration of `strcoll', and to 0 if you
    don't. */
+#define HAVE_DECL_STRCASECMP 1
+#define HAVE_DECL_STRNCASECMP 1
 #define HAVE_DECL_STRCOLL 1
 
 /* Define to 1 if you have the declaration of `strerror', and to 0 if you

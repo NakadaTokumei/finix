@@ -789,7 +789,7 @@ void adj_size(struct part_entry *pe)
   printf("Size of partition adjusted to %u\n", pe->size);
 }
 
-struct part_entry *ask_partition()
+struct part_entry *ask_partition(void)
 {
 /* Ask for a valid partition number and return its entry. */
 

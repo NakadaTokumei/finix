@@ -876,6 +876,14 @@ netif_set_link_callback(struct netif *netif, netif_status_callback_fn link_callb
  * @return ERR_OK if the packet has been sent
  *         ERR_MEM if the pbuf used to copy the packet couldn't be allocated
  */
+#if LWIP_NETIF_LOOPBACK_MULTITHREADING
+static void
+netif_poll_cb(void *arg)
+{
+  netif_poll((struct netif *)arg);
+}
+#endif /* LWIP_NETIF_LOOPBACK_MULTITHREADING */
+
 err_t
 netif_loop_output(struct netif *netif, struct pbuf *p)
 {
@@ -950,7 +958,7 @@ netif_loop_output(struct netif *netif, struct pbuf *p)
 
 #if LWIP_NETIF_LOOPBACK_MULTITHREADING
   /* For multithreading environment, schedule a call to netif_poll */
-  tcpip_callback_with_block((tcpip_callback_fn)netif_poll, netif, 0);
+  tcpip_callback_with_block(netif_poll_cb, netif, 0);
 #endif /* LWIP_NETIF_LOOPBACK_MULTITHREADING */
 
   return ERR_OK;

@@ -2,3 +2,4 @@
 
 LESS_DISTDIR=	${NETBSDSRCDIR}/external/bsd/less/dist
 .PATH:		${LESS_DISTDIR}
+CWARNFLAGS.clang+=	-Wno-deprecated-non-prototype

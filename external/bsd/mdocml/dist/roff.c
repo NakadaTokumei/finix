@@ -1119,13 +1119,16 @@ roff_cond_text(ROFF_ARGS)
 	roffnode_cleanscope(r);
 
 	ep = &(*bufp)[pos];
-	for ( ; NULL != (ep = strchr(ep, '\\')); ep++) {
+	while (NULL != (ep = strchr(ep, '\\'))) {
 		ep++;
-		if ('}' != *ep)
-			continue;
-		*ep = '&';
-		roff_ccond(r, ROFF_ccond, bufp, szp, 
-				ln, pos, pos + 2, offs);
+		if ('\0' == *ep)
+			break;
+		if ('}' == *ep) {
+			*ep = '&';
+			roff_ccond(r, ROFF_ccond, bufp, szp, 
+					ln, pos, pos + 2, offs);
+		}
+		ep++;
 	}
 	return(ROFFRULE_DENY == rr ? ROFF_IGN : ROFF_CONT);
 }

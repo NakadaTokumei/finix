@@ -1,14 +1,21 @@
-#	$NetBSD: Makefile,v 1.2 2013/02/04 15:00:34 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMBitReader
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/Bitcode/Reader
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/Bitcode/Reader
 
-SRCS+=	BitReader.cpp \
+SRCS+= \
+	BitcodeAnalyzer.cpp \
+	BitReader.cpp \
 	BitcodeReader.cpp \
-	BitstreamReader.cpp
+	MetadataLoader.cpp \
+	ValueList.cpp
+
+# TableGen/generated deps from CMake: intrinsics_gen
+# LLVM LINK_COMPONENTS: BitstreamReader Core Support TargetParser
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

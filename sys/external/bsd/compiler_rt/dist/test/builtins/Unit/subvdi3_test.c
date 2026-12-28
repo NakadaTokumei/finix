@@ -31,7 +31,7 @@ int test__subvdi3(di_int a, di_int b)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
 //     test__subvdi3(0x8000000000000000LL, 1);  // should abort
 //     test__subvdi3(0, 0x8000000000000000LL);  // should abort

@@ -46,7 +46,7 @@ static void eof_check __P((void));
  * Sound the bell to indicate user is trying to move past end of file.
  */
 	static void
-eof_bell()
+eof_bell(void)
 {
 	if (quiet == NOT_QUIET)
 		bell();
@@ -58,7 +58,7 @@ eof_bell()
  * Check to see if the end of file is currently displayed.
  */
 	public int
-eof_displayed()
+eof_displayed(void)
 {
 	POSITION pos;
 
@@ -85,7 +85,7 @@ eof_displayed()
  * Check to see if the entire file is currently displayed.
  */
 	public int
-entire_file_displayed()
+entire_file_displayed(void)
 {
 	POSITION pos;
 
@@ -105,7 +105,7 @@ entire_file_displayed()
  * for the first time.
  */
 	public void
-squish_check()
+squish_check(void)
 {
 	if (!squished)
 		return;
@@ -418,7 +418,7 @@ backward(n, force, only_last)
  * top_scroll, as well as back_scroll.
  */
 	public int
-get_back_scroll()
+get_back_scroll(void)
 {
 	if (no_back_scroll)
 		return (0);

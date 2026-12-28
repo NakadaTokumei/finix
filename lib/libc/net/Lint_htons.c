@@ -10,8 +10,7 @@
 
 /*ARGSUSED*//*NOSTRICT*/
 uint16_t
-htons(host16)
-	uint16_t host16;
+htons(uint16_t host16)
 {
 	return (0);
 }

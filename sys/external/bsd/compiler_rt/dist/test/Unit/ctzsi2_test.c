@@ -31,7 +31,7 @@ int test__ctzsi2(si_int a, si_int expected)
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 char assumption_2[sizeof(si_int)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
 //     if (test__ctzsi2(0x00000000, 32))  // undefined
 //         return 1;

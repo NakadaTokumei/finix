@@ -44,7 +44,7 @@ int test__negvti2(ti_int a)
 
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CRT_HAS_128BIT
     if (test__negvti2(0))

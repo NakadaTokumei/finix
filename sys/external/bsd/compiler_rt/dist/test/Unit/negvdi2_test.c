@@ -30,7 +30,7 @@ int test__negvdi2(di_int a)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
 //     if (test__negvdi2(0x8000000000000000LL))  // should abort
 //         return 1;

@@ -336,10 +336,7 @@ _local_lookupv(int *rv, void *cbdata, ...)
 }
 
 static int
-lookup(name, line, bywhat)
-	char	 *name;
-	char	**line;
-	int	  bywhat;
+lookup(char *name, char **line, int bywhat)
 {
 	return _local_lookupv(NULL, NULL, name, line, bywhat) == NS_SUCCESS;
 }

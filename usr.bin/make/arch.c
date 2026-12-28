@@ -1001,7 +1001,11 @@ Arch_Touch(GNode *gn)
 	free(p1);
     if (p2)
 	free(p2);
-    snprintf(arh.ar_date, sizeof(arh.ar_date), "%-12ld", (long) now);
+    {
+	char datebuf[sizeof(arh.ar_date) + 1];
+	snprintf(datebuf, sizeof(datebuf), "%-12ld", (long) now);
+	memcpy(arh.ar_date, datebuf, sizeof(arh.ar_date));
+    }
 
     if (arch != NULL) {
 	(void)fwrite((char *)&arh, sizeof(struct ar_hdr), 1, arch);
@@ -1040,7 +1044,11 @@ Arch_TouchLib(GNode *gn)
     struct utimbuf  times;	/* Times for utime() call */
 
     arch = ArchFindMember(gn->path, UNCONST(RANLIBMAG), &arh, "r+");
-    snprintf(arh.ar_date, sizeof(arh.ar_date), "%-12ld", (long) now);
+    {
+	char datebuf[sizeof(arh.ar_date) + 1];
+	snprintf(datebuf, sizeof(datebuf), "%-12ld", (long) now);
+	memcpy(arh.ar_date, datebuf, sizeof(arh.ar_date));
+    }
 
     if (arch != NULL) {
 	(void)fwrite((char *)&arh, sizeof(struct ar_hdr), 1, arch);

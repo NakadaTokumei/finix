@@ -39,8 +39,7 @@ static int vi_key_press_event __P((GtkWidget*, GdkEventKey*, GtkVi*));
 
 #if 0
 static int
-vi_fork(ipvi)
-	IPVI	*ipvi;
+vi_fork(IPVI *ipvi)
 {
 	GtkVi* vi = (GtkVi*)(ipvi->private_data);
 
@@ -90,10 +89,7 @@ alloc_err:
 
 #if 0
 static int
-vi_key_press_event(zvt, event, vi)
-	GtkVi *vi;
-	GtkWidget *zvt;
-	GdkEventKey *event;
+vi_key_press_event(GtkWidget *zvt, GdkEventKey *event, GtkVi *vi)
 {
 	gtk_vi_key_press_event(vi, event);
 

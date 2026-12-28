@@ -29,7 +29,7 @@ int test__ucmpdi2(du_int a, du_int b, si_int expected)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
     if (test__ucmpdi2(0, 0, 1))
         return 1;

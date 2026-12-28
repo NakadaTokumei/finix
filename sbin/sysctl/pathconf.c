@@ -78,9 +78,7 @@ struct list pclist = { pcnames, PC_MAXID };
 int	Aflag, aflag, nflag, wflag, stdinflag;
 
 int
-main(argc, argv)
-	int argc;
-	char *argv[];
+main(int argc, char *argv[])
 {
 	char *path;
 	int ch;
@@ -219,7 +217,7 @@ findname(string, level, bufp, namelist)
 	return (i);
 }
 
-usage()
+usage(void)
 {
 
 	(void)fprintf(stderr, "usage:\t%s\n\t%s\n\t%s\n",

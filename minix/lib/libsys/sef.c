@@ -65,7 +65,7 @@ EXTERN int do_sef_fi_request(message *m_ptr);
 /*===========================================================================*
  *				sef_startup				     *
  *===========================================================================*/
-void sef_startup()
+void sef_startup(void)
 {
 /* SEF startup interface for system services. */
   int r, status;

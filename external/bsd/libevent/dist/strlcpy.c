@@ -47,10 +47,7 @@ __RCSID("$NetBSD: strlcpy.c,v 1.1.1.1 2013/04/11 16:43:21 christos Exp $");
  * Returns strlen(src); if retval >= siz, truncation occurred.
  */
 size_t
-_event_strlcpy(dst, src, siz)
-	char *dst;
-	const char *src;
-	size_t siz;
+_event_strlcpy(char *dst, const char *src, size_t siz)
 {
 	register char *d = dst;
 	register const char *s = src;

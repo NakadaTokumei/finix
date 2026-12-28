@@ -70,7 +70,7 @@ static char *sbuf, *ebuf;
 static int  scount;
 #endif /* defined(__minix) */
 
-const char hexdigits[16] = "0123456789abcdef";
+const char hexdigits[] = "0123456789abcdef";
 
 #define LONG		0x01
 #ifdef LIBSA_PRINTF_LONGLONG_SUPPORT

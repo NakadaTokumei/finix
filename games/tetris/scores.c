@@ -88,7 +88,7 @@ static void printem(int, int, struct highscore *, int, const char *);
 static char *thisuser(void);
 
 /* contents chosen to be a highly illegal username */
-static const char hsh_magic_val[HSH_MAGIC_SIZE] = "//:\0\0://";
+static const char hsh_magic_val[HSH_MAGIC_SIZE] __attribute__((__nonstring__)) = "//:\0\0://";
 
 #define HSH_ENDIAN_NATIVE	0x12345678
 #define HSH_ENDIAN_OPP		0x78563412
@@ -830,8 +830,8 @@ checkscores(struct highscore *hs, int num)
 				continue;
 			}
 		}
-        if (sp->hs_level < NLEVELS && sp->hs_level >= 0)
-    		levelfound[sp->hs_level] = 1;
+		if (sp->hs_level < NLEVELS && sp->hs_level >= 0)
+			levelfound[sp->hs_level] = 1;
 		i++, sp++;
 	}
 	return (num > MAXHISCORES ? MAXHISCORES : num);

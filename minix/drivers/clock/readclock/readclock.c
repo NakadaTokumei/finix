@@ -151,7 +151,7 @@ sef_cb_init(int type, sef_init_info_t * UNUSED(info))
 }
 
 static void
-sef_local_startup()
+sef_local_startup(void)
 {
 	/*
 	 * Register init callbacks. Use the same function for all event types

@@ -31,7 +31,7 @@ int test__unordsf2vfp(float a, float b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__unordsf2vfp(0.0, NAN))

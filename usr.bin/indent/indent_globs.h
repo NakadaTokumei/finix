@@ -230,7 +230,7 @@ EXTERN int    use_tabs;			/* set true to use tabs for spacing,
 struct fstate {
 	char    font[4];
 	char    size;
-	int     allcaps:1;
+	unsigned int allcaps:1;
 };
 
 EXTERN struct fstate

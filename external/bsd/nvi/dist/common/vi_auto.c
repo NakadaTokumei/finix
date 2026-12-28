@@ -23,13 +23,8 @@
  * PUBLIC:      u_int32_t));
  */
 int
-__vi_marker_log(dbenv, txnid, ret_lsnp, flags,
-	opcode)
-	DB_ENV *dbenv;
-	DB_TXN *txnid;
-	DB_LSN *ret_lsnp;
-	u_int32_t flags;
-	u_int32_t opcode;
+__vi_marker_log(DB_ENV *dbenv, DB_TXN *txnid, DB_LSN *ret_lsnp,
+        u_int32_t flags, u_int32_t opcode)
 {
 	DBT logrec;
 	DB_LSN *lsnp, null_lsn;
@@ -87,12 +82,8 @@ __vi_marker_log(dbenv, txnid, ret_lsnp, flags,
  * PUBLIC:      void *));
  */
 int
-__vi_marker_getpgnos(dbenv, rec, lsnp, notused1, summary)
-	DB_ENV *dbenv;
-	DBT *rec;
-	DB_LSN *lsnp;
-	db_recops notused1;
-	void *summary;
+__vi_marker_getpgnos(DB_ENV *dbenv, DBT *rec, DB_LSN *lsnp,
+        db_recops notused1, void *summary)
 {
 	TXN_RECS *t;
 	int ret;
@@ -120,12 +111,8 @@ __vi_marker_getpgnos(dbenv, rec, lsnp, notused1, summary)
  * PUBLIC:      void *));
  */
 int
-__vi_marker_print(dbenv, dbtp, lsnp, notused2, notused3)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops notused2;
-	void *notused3;
+__vi_marker_print(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp,
+        db_recops notused2, void *notused3)
 {
 	__vi_marker_args *argp;
 	int ret;
@@ -153,10 +140,7 @@ __vi_marker_print(dbenv, dbtp, lsnp, notused2, notused3)
  * PUBLIC: int __vi_marker_read __P((DB_ENV *, void *, __vi_marker_args **));
  */
 int
-__vi_marker_read(dbenv, recbuf, argpp)
-	DB_ENV *dbenv;
-	void *recbuf;
-	__vi_marker_args **argpp;
+__vi_marker_read(DB_ENV *dbenv, void *recbuf, __vi_marker_args **argpp)
 {
 	__vi_marker_args *argp;
 	int ret;
@@ -192,15 +176,8 @@ __vi_marker_read(dbenv, recbuf, argpp)
  * PUBLIC:      u_int32_t, db_recno_t, size_t));
  */
 int
-__vi_cursor_log(dbenv, txnid, ret_lsnp, flags,
-	opcode, lno, cno)
-	DB_ENV *dbenv;
-	DB_TXN *txnid;
-	DB_LSN *ret_lsnp;
-	u_int32_t flags;
-	u_int32_t opcode;
-	db_recno_t lno;
-	size_t cno;
+__vi_cursor_log(DB_ENV *dbenv, DB_TXN *txnid, DB_LSN *ret_lsnp,
+        u_int32_t flags, u_int32_t opcode, db_recno_t lno, size_t cno)
 {
 	DBT logrec;
 	DB_LSN *lsnp, null_lsn;
@@ -268,12 +245,8 @@ __vi_cursor_log(dbenv, txnid, ret_lsnp, flags,
  * PUBLIC:      void *));
  */
 int
-__vi_cursor_getpgnos(dbenv, rec, lsnp, notused1, summary)
-	DB_ENV *dbenv;
-	DBT *rec;
-	DB_LSN *lsnp;
-	db_recops notused1;
-	void *summary;
+__vi_cursor_getpgnos(DB_ENV *dbenv, DBT *rec, DB_LSN *lsnp,
+        db_recops notused1, void *summary)
 {
 	TXN_RECS *t;
 	int ret;
@@ -301,12 +274,8 @@ __vi_cursor_getpgnos(dbenv, rec, lsnp, notused1, summary)
  * PUBLIC:      void *));
  */
 int
-__vi_cursor_print(dbenv, dbtp, lsnp, notused2, notused3)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops notused2;
-	void *notused3;
+__vi_cursor_print(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp,
+        db_recops notused2, void *notused3)
 {
 	__vi_cursor_args *argp;
 	int ret;
@@ -336,10 +305,7 @@ __vi_cursor_print(dbenv, dbtp, lsnp, notused2, notused3)
  * PUBLIC: int __vi_cursor_read __P((DB_ENV *, void *, __vi_cursor_args **));
  */
 int
-__vi_cursor_read(dbenv, recbuf, argpp)
-	DB_ENV *dbenv;
-	void *recbuf;
-	__vi_cursor_args **argpp;
+__vi_cursor_read(DB_ENV *dbenv, void *recbuf, __vi_cursor_args **argpp)
 {
 	__vi_cursor_args *argp;
 	int ret;
@@ -383,13 +349,8 @@ __vi_cursor_read(dbenv, recbuf, argpp)
  * PUBLIC:      LMARK *));
  */
 int
-__vi_mark_log(dbenv, txnid, ret_lsnp, flags,
-	lmp)
-	DB_ENV *dbenv;
-	DB_TXN *txnid;
-	DB_LSN *ret_lsnp;
-	u_int32_t flags;
-	LMARK * lmp;
+__vi_mark_log(DB_ENV *dbenv, DB_TXN *txnid, DB_LSN *ret_lsnp,
+        u_int32_t flags, LMARK *lmp)
 {
 	DBT logrec;
 	DB_LSN *lsnp, null_lsn;
@@ -448,12 +409,8 @@ __vi_mark_log(dbenv, txnid, ret_lsnp, flags,
  * PUBLIC:      void *));
  */
 int
-__vi_mark_getpgnos(dbenv, rec, lsnp, notused1, summary)
-	DB_ENV *dbenv;
-	DBT *rec;
-	DB_LSN *lsnp;
-	db_recops notused1;
-	void *summary;
+__vi_mark_getpgnos(DB_ENV *dbenv, DBT *rec, DB_LSN *lsnp,
+        db_recops notused1, void *summary)
 {
 	TXN_RECS *t;
 	int ret;
@@ -481,12 +438,8 @@ __vi_mark_getpgnos(dbenv, rec, lsnp, notused1, summary)
  * PUBLIC:      void *));
  */
 int
-__vi_mark_print(dbenv, dbtp, lsnp, notused2, notused3)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops notused2;
-	void *notused3;
+__vi_mark_print(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp, db_recops notused2,
+        void *notused3)
 {
 	__vi_mark_args *argp;
 	int ret;
@@ -514,10 +467,7 @@ __vi_mark_print(dbenv, dbtp, lsnp, notused2, notused3)
  * PUBLIC: int __vi_mark_read __P((DB_ENV *, void *, __vi_mark_args **));
  */
 int
-__vi_mark_read(dbenv, recbuf, argpp)
-	DB_ENV *dbenv;
-	void *recbuf;
-	__vi_mark_args **argpp;
+__vi_mark_read(DB_ENV *dbenv, void *recbuf, __vi_mark_args **argpp)
 {
 	__vi_mark_args *argp;
 	int ret;
@@ -551,14 +501,8 @@ __vi_mark_read(dbenv, recbuf, argpp)
  * PUBLIC:      u_int32_t, db_recno_t));
  */
 int
-__vi_change_log(dbenv, txnid, ret_lsnp, flags,
-	opcode, lno)
-	DB_ENV *dbenv;
-	DB_TXN *txnid;
-	DB_LSN *ret_lsnp;
-	u_int32_t flags;
-	u_int32_t opcode;
-	db_recno_t lno;
+__vi_change_log(DB_ENV *dbenv, DB_TXN *txnid, DB_LSN *ret_lsnp,
+        u_int32_t flags, u_int32_t opcode, db_recno_t lno)
 {
 	DBT logrec;
 	DB_LSN *lsnp, null_lsn;
@@ -621,12 +565,8 @@ __vi_change_log(dbenv, txnid, ret_lsnp, flags,
  * PUBLIC:      void *));
  */
 int
-__vi_change_getpgnos(dbenv, rec, lsnp, notused1, summary)
-	DB_ENV *dbenv;
-	DBT *rec;
-	DB_LSN *lsnp;
-	db_recops notused1;
-	void *summary;
+__vi_change_getpgnos(DB_ENV *dbenv, DBT *rec, DB_LSN *lsnp,
+        db_recops notused1, void *summary)
 {
 	TXN_RECS *t;
 	int ret;
@@ -654,12 +594,8 @@ __vi_change_getpgnos(dbenv, rec, lsnp, notused1, summary)
  * PUBLIC:      void *));
  */
 int
-__vi_change_print(dbenv, dbtp, lsnp, notused2, notused3)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops notused2;
-	void *notused3;
+__vi_change_print(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp,
+        db_recops notused2, void *notused3)
 {
 	__vi_change_args *argp;
 	int ret;
@@ -688,10 +624,7 @@ __vi_change_print(dbenv, dbtp, lsnp, notused2, notused3)
  * PUBLIC: int __vi_change_read __P((DB_ENV *, void *, __vi_change_args **));
  */
 int
-__vi_change_read(dbenv, recbuf, argpp)
-	DB_ENV *dbenv;
-	void *recbuf;
-	__vi_change_args **argpp;
+__vi_change_read(DB_ENV *dbenv, void *recbuf, __vi_change_args **argpp)
 {
 	__vi_change_args *argp;
 	int ret;
@@ -731,10 +664,9 @@ __vi_change_read(dbenv, recbuf, argpp)
  * PUBLIC:      DB_LSN *, db_recops, void *), size_t *));
  */
 int
-__vi_init_print(dbenv, dtabp, dtabsizep)
-	DB_ENV *dbenv;
-	int (***dtabp)__P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *));
-	size_t *dtabsizep;
+__vi_init_print(DB_ENV *dbenv,
+        int (***dtabp)__P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *)),
+        size_t *dtabsizep)
 {
 	int ret;
 
@@ -758,10 +690,9 @@ __vi_init_print(dbenv, dtabp, dtabsizep)
  * PUBLIC:      DB_LSN *, db_recops, void *), size_t *));
  */
 int
-__vi_init_getpgnos(dbenv, dtabp, dtabsizep)
-	DB_ENV *dbenv;
-	int (***dtabp)__P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *));
-	size_t *dtabsizep;
+__vi_init_getpgnos(DB_ENV *dbenv,
+        int (***dtabp)__P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *)),
+        size_t *dtabsizep)
 {
 	int ret;
 
@@ -784,8 +715,7 @@ __vi_init_getpgnos(dbenv, dtabp, dtabsizep)
  * PUBLIC: int __vi_init_recover __P((DB_ENV *));
  */
 int
-__vi_init_recover(dbenv)
-	DB_ENV *dbenv;
+__vi_init_recover(DB_ENV *dbenv)
 {
 	int ret;
 

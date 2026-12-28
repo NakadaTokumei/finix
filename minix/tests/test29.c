@@ -63,7 +63,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test29a()
+void test29a(void)
 {
   int fd1, fd2, fd3, fd4, fd5;
   struct flock flock;
@@ -135,7 +135,7 @@ void test29a()
   System("rm -rf ../DIR_29/*");
 }
 
-void test29b()
+void test29b(void)
 {
   int fd;
   char buf[32];
@@ -174,7 +174,7 @@ void test29b()
   System("rm -rf ../DIR_29/*");
 }
 
-void test29c()
+void test29c(void)
 {
   int i;
 

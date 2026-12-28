@@ -825,7 +825,7 @@ dump_symboltable(void) {
 
 #ifdef HAVE_LIBSECCOMP
 static void
-setup_seccomp() {
+setup_seccomp(void) {
 	scmp_filter_ctx ctx;
 	unsigned int i;
 	int ret;

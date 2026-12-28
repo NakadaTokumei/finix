@@ -372,7 +372,7 @@ evthread_setup_global_lock_(void *lock_, unsigned locktype, int enable_locks)
 
 #ifndef EVTHREAD_EXPOSE_STRUCTS
 unsigned long
-_evthreadimpl_get_id()
+_evthreadimpl_get_id(void)
 {
 	return _evthread_id_fn ? _evthread_id_fn() : 1;
 }

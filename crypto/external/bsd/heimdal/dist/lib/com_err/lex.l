@@ -77,7 +77,7 @@ end			{ return END; }
 
 #ifndef yywrap /* XXX */
 int
-yywrap ()
+yywrap (void)
 {
      return 1;
 }

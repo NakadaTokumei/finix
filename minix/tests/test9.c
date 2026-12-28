@@ -26,9 +26,7 @@ void dolev(void);
 void catch(int s);
 void hard(void);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   jmp_buf envm;
   int i, j, m = 0xFFFF;
@@ -63,7 +61,7 @@ to the value they had at the time of the Setjmp\n");
   return(-1);			/* impossible */
 }
 
-void test9a()
+void test9a(void)
 {
   register int p;
 
@@ -73,7 +71,7 @@ void test9a()
   if (p != 200) e(1);
 }
 
-void test9b()
+void test9b(void)
 {
   register int p, q;
 
@@ -85,7 +83,7 @@ void test9b()
   if (q != 300) e(2);
 }
 
-void test9c()
+void test9c(void)
 {
   register int p, q, r;
 
@@ -101,7 +99,7 @@ void test9c()
 
 char buf[512];
 
-void test9d()
+void test9d(void)
 {
   register char *p;
 
@@ -111,7 +109,7 @@ void test9d()
   if (p != &buf[100]) e(1);
 }
 
-void test9e()
+void test9e(void)
 {
   register char *p, *q;
 
@@ -123,7 +121,7 @@ void test9e()
   if (q != &buf[200]) e(2);
 }
 
-void test9f()
+void test9f(void)
 {
   register char *p, *q, *r;
 
@@ -143,7 +141,7 @@ jmp_buf env;
   This way we can check that the stack is not polluted.
 */
 char *
- addr()
+ addr(void)
 {
   char a, *ret;
 
@@ -151,7 +149,7 @@ char *
   return(ret);
 }
 
-void garbage()
+void garbage(void)
 {
   register int i, j, k;
   register char *p, *q, *r;
@@ -225,7 +223,7 @@ void garbage()
   e(200);
 }
 
-void level1()
+void level1(void)
 {
   register char *p;
   register int i;
@@ -249,7 +247,7 @@ void level1()
   longjmp(env, 2);
 }
 
-void level2()
+void level2(void)
 {
   register char *p;
   register int i;
@@ -260,7 +258,7 @@ void level2()
   dolev();
 }
 
-void dolev()
+void dolev(void)
 {
   register char *p;
   register int i;
@@ -271,13 +269,12 @@ void dolev()
   longjmp(env, 3);
 }
 
-void catch(s)
-int s;
+void catch(int s)
 {
   longjmp(env, 4);
 }
 
-void hard()
+void hard(void)
 {
   register char *p;
 

@@ -30,7 +30,7 @@ int test__negdf2vfp(double a)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__negdf2vfp(1.0))

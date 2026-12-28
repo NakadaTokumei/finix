@@ -327,8 +327,7 @@ static void ipcp_clear_addrs(ppp_pcb *pcb, u32_t ouraddr, u32_t hisaddr, u8_t re
  * Make a string representation of a network IP address.
  */
 char *
-ip_ntoa(ipaddr)
-u32_t ipaddr;
+ip_ntoa(u32_t ipaddr)
 {
     static char b[64];
 
@@ -345,8 +344,7 @@ u32_t ipaddr;
  * setvjslots - set maximum number of connection slots for VJ compression
  */
 static int
-setvjslots(argv)
-    char **argv;
+setvjslots(char **argv)
 {
     int value;
 
@@ -367,8 +365,7 @@ setvjslots(argv)
  * setdnsaddr - set the dns address(es)
  */
 static int
-setdnsaddr(argv)
-    char **argv;
+setdnsaddr(char **argv)
 {
     u32_t dns;
     struct hostent *hp;
@@ -403,8 +400,7 @@ setdnsaddr(argv)
  * the caller to the existing WINS server on a Windows NT platform.
  */
 static int
-setwinsaddr(argv)
-    char **argv;
+setwinsaddr(char **argv)
 {
     u32_t wins;
     struct hostent *hp;
@@ -440,10 +436,7 @@ setwinsaddr(argv)
  * Not static so that plugins can call it to set the addresses
  */
 int
-setipaddr(arg, argv, doit)
-    char *arg;
-    char **argv;
-    int doit;
+setipaddr(char *arg, char **argv, int doit)
 {
     struct hostent *hp;
     char *colon;
@@ -507,10 +500,8 @@ setipaddr(arg, argv, doit)
 }
 
 static void
-printipaddr(opt, printer, arg)
-    option_t *opt;
-    void (*printer) (void *, char *, ...);
-    void *arg;
+printipaddr(option_t *opt, void (*printer) (void *, char *, ...),
+        void *arg)
 {
 	ipcp_options *wo = &ipcp_wantoptions[0];
 
@@ -525,8 +516,7 @@ printipaddr(opt, printer, arg)
  * setnetmask - set the netmask to be used on the interface.
  */
 static int
-setnetmask(argv)
-    char **argv;
+setnetmask(char **argv)
 {
     u32_t mask;
     int n;
@@ -553,9 +543,7 @@ setnetmask(argv)
 }
 
 int
-parse_dotted_ip(p, vp)
-    char *p;
-    u32_t *vp;
+parse_dotted_ip(char *p, u32_t *vp)
 {
     int n;
     u32_t v, b;
@@ -1801,7 +1789,7 @@ endswitch:
  * and assign appropriate defaults.
  */
 static void
-ip_check_options()
+ip_check_options(void)
 {
     struct hostent *hp;
     u32_t local;
@@ -1834,8 +1822,7 @@ ip_check_options()
  * IPCP were up, for use with dial-on-demand.
  */
 static int
-ip_demand_conf(u)
-    int u;
+ip_demand_conf(int u)
 {
     ppp_pcb *pcb = &ppp_pcb_list[u];
     ipcp_options *wo = &ipcp_wantoptions[u];
@@ -2220,8 +2207,7 @@ static void ipcp_finished(fsm *f) {
  * create_resolv - create the replacement resolv.conf file
  */
 static void
-create_resolv(peerdns1, peerdns2)
-    u32_t peerdns1, peerdns2;
+create_resolv(u32_t peerdns1, u32_t peerdns2)
 {
 
 }
@@ -2390,9 +2376,7 @@ static int ipcp_printpkt(const u_char *p, int plen,
 #define get_tcpflags(x)	(((unsigned char *)(x))[13])
 
 static int
-ip_active_pkt(pkt, len)
-    u_char *pkt;
-    int len;
+ip_active_pkt(u_char *pkt, int len)
 {
     u_char *tcp;
     int hlen;

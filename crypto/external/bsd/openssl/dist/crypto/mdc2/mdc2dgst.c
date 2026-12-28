@@ -177,7 +177,7 @@ int MDC2_Final(unsigned char *md, MDC2_CTX *c)
 #undef TEST
 
 #ifdef TEST
-main()
+main(void)
 {
     unsigned char md[MDC2_DIGEST_LENGTH];
     int i;

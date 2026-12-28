@@ -242,9 +242,7 @@ gtk_vi_window_scrollbar(GtkViWindow *vi, guint top, guint size, guint max)
  * PUBLIC: void gtk_vi_quit __P((GtkViWindow*, gint));
  */
 void
-gtk_vi_quit(vi, write)
-    GtkViWindow *vi;
-    gint write;
+gtk_vi_quit(GtkViWindow *vi, gint write)
 {
     if (write)
 	vi->ipviwin->wq(vi->ipviwin);
@@ -256,9 +254,7 @@ gtk_vi_quit(vi, write)
  * PUBLIC: void gtk_vi_show_term __P((GtkViWindow*, gint));
  */
 void
-gtk_vi_show_term(window, show)
-    GtkViWindow *window;
-    gint show;
+gtk_vi_show_term(GtkViWindow *window, gint show)
 {
     gtk_notebook_set_page(GTK_NOTEBOOK(window), show ? 1 : 0);
 }
@@ -267,9 +263,7 @@ gtk_vi_show_term(window, show)
  * PUBLIC: void gtk_vi_key_press_event __P((GtkViWindow*, GdkEventKey*));
  */
 void
-gtk_vi_key_press_event(window, event)
-    GtkViWindow *window;
-    GdkEventKey *event;
+gtk_vi_key_press_event(GtkViWindow *window, GdkEventKey *event)
 {
 #if 0
     static struct {
@@ -330,10 +324,8 @@ gtk_vi_key_press_event(window, event)
 
 
 static int
-vi_key_press_event(vi_screen, event, vi)
-    GtkViWindow *vi;
-    GtkWidget *vi_screen;
-    GdkEventKey *event;
+vi_key_press_event(GtkWidget *vi_screen, GdkEventKey *event,
+        GtkViWindow *vi)
 {
     gint handled;
 
@@ -349,18 +341,14 @@ vi_key_press_event(vi_screen, event, vi)
 }
 
 static void
-vi_map(table, vi_screen)
-	GtkWidget *vi_screen;
-	GtkWidget *table;
+vi_map(GtkWidget *table, GtkWidget *vi_screen)
 {
 	gtk_widget_grab_focus(vi_screen);
 }
 
 static void
-vi_resized(vi_screen, rows, cols, ipviwin)
-    int rows,cols;
-    IPVIWIN *ipviwin;
-    GtkWidget *vi_screen;
+vi_resized(GtkWidget *vi_screen, int rows, int cols,
+        IPVIWIN *ipviwin)
 {
 	GtkViWindow *vi_window = GTK_VI_WINDOW((GtkVi*)(ipviwin->private_data));
 
@@ -369,9 +357,8 @@ vi_resized(vi_screen, rows, cols, ipviwin)
 }
 
 static void 
-vi_adjustment_value_changed (adjustment, ipviwin)
-    GtkAdjustment *adjustment;
-    IPVIWIN *ipviwin;
+vi_adjustment_value_changed(GtkAdjustment *adjustment,
+        IPVIWIN *ipviwin)
 {
 	GtkViWindow *vi_window = GTK_VI_WINDOW((GtkVi*)(ipviwin->private_data));
 
@@ -425,10 +412,7 @@ vi_init_window (GtkViWindow *window, int fd)
 }
 
 static int
-vi_addstr(ipviwin, str, len)
-	IPVIWIN	*ipviwin;
-	const char *str;
-	u_int32_t len;
+vi_addstr(IPVIWIN *ipviwin, const char *str, u_int32_t len)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -437,10 +421,7 @@ vi_addstr(ipviwin, str, len)
 }
 
 static int
-vi_waddstr(ipviwin, str, len)
-	IPVIWIN	*ipviwin;
-	const CHAR_T *str;
-	u_int32_t len;
+vi_waddstr(IPVIWIN *ipviwin, const CHAR_T *str, u_int32_t len)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -449,9 +430,7 @@ vi_waddstr(ipviwin, str, len)
 }
 
 static int
-vi_attribute(ipviwin,attribute,on)
-	IPVIWIN	*ipviwin;
-	u_int32_t   attribute, on;
+vi_attribute(IPVIWIN *ipviwin, u_int32_t attribute, u_int32_t on)
 {
 	GtkViWindow* window = (GtkViWindow*)(ipviwin->private_data);
 
@@ -464,8 +443,7 @@ vi_attribute(ipviwin,attribute,on)
 }
 
 static int
-vi_bell(ipbp)
-	IPVIWIN *ipbp;
+vi_bell(IPVIWIN *ipbp)
 {
     /*
     fprintf(stderr, "vi_bell\n");
@@ -493,8 +471,7 @@ vi_busyon (IPVIWIN* ipviwin, const char *a, u_int32_t s)
 }
 
 static int
-vi_busyoff(ipbp)
-	IPVIWIN *ipbp;
+vi_busyoff(IPVIWIN *ipbp)
 {
     /*
     fprintf(stderr, "vi_busyoff\n");
@@ -506,8 +483,7 @@ vi_busyoff(ipbp)
 }
 
 static int
-vi_clrtoeol(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_clrtoeol(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -516,8 +492,7 @@ vi_clrtoeol(ipviwin)
 }
 
 static int
-vi_deleteln(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_deleteln(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -540,8 +515,7 @@ vi_editopt (IPVIWIN* a, const char *b, u_int32_t c,
 
 
 static int
-vi_discard(ipbp)
-	IPVIWIN *ipbp;
+vi_discard(IPVIWIN *ipbp)
 {
     /*
     fprintf(stderr, "vi_discard\n");
@@ -553,8 +527,7 @@ vi_discard(ipbp)
 }
 
 static int
-vi_insertln(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_insertln(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -563,10 +536,7 @@ vi_insertln(ipviwin)
 }
 
 static int
-vi_move(ipviwin, row, col)
-	IPVIWIN	*ipviwin;
-	u_int32_t row;
-	u_int32_t col;
+vi_move(IPVIWIN *ipviwin, u_int32_t row, u_int32_t col)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -575,8 +545,7 @@ vi_move(ipviwin, row, col)
 }
 
 static int
-vi_redraw(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_redraw(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -585,8 +554,7 @@ vi_redraw(ipviwin)
 }
 
 static int
-vi_refresh(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_refresh(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -595,8 +563,7 @@ vi_refresh(ipviwin)
 }
 
 static int
-vi_quit(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_quit(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -606,10 +573,7 @@ vi_quit(ipviwin)
 }
 
 static int
-vi_rename(ipviwin, str, len)
-	IPVIWIN	*ipviwin;
-	const char *str;
-	u_int32_t len;
+vi_rename(IPVIWIN *ipviwin, const char *str, u_int32_t len)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -620,9 +584,7 @@ vi_rename(ipviwin, str, len)
 }
 
 static int
-vi_rewrite(ipviwin, row)
-	IPVIWIN	*ipviwin;
-	u_int32_t row;
+vi_rewrite(IPVIWIN *ipviwin, u_int32_t row)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -632,9 +594,8 @@ vi_rewrite(ipviwin, row)
 
 
 static int
-vi_scrollbar(ipviwin, top, size, max)
-	IPVIWIN	*ipviwin;
-	u_int32_t top, size, max;
+vi_scrollbar(IPVIWIN *ipviwin, u_int32_t top, u_int32_t size,
+        u_int32_t max)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -655,8 +616,7 @@ static int vi_select (IPVIWIN* a, const char * b, u_int32_t c)
 }
 
 static int
-vi_split(ipbp)
-	IPVIWIN *ipbp;
+vi_split(IPVIWIN *ipbp)
 {
     fprintf(stderr, "vi_split\n");
 #if 0
@@ -666,8 +626,7 @@ vi_split(ipbp)
 }
 
 static int
-vi_ex_init(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_ex_init(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 
@@ -678,8 +637,7 @@ vi_ex_init(ipviwin)
 }
 
 static int
-vi_vi_init(ipviwin)
-	IPVIWIN	*ipviwin;
+vi_vi_init(IPVIWIN *ipviwin)
 {
 	GtkViWindow* vi = (GtkViWindow*)(ipviwin->private_data);
 

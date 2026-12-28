@@ -84,7 +84,7 @@ static char **initshells (void);
  * Get a list of shells from _PATH_SHELLS, if it exists.
  */
 ROKEN_LIB_FUNCTION char * ROKEN_LIB_CALL
-getusershell()
+getusershell(void)
 {
     char *ret;
 
@@ -97,7 +97,7 @@ getusershell()
 }
 
 ROKEN_LIB_FUNCTION void ROKEN_LIB_CALL
-endusershell()
+endusershell(void)
 {
     if (shells != NULL)
 	free(shells);
@@ -109,13 +109,13 @@ endusershell()
 }
 
 ROKEN_LIB_FUNCTION void ROKEN_LIB_CALL
-setusershell()
+setusershell(void)
 {
     curshell = initshells();
 }
 
 static char **
-initshells()
+initshells(void)
 {
     char **sp, *cp;
 #ifdef HAVE_GETCONFATTR

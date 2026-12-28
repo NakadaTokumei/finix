@@ -866,11 +866,8 @@ static db_addr_t
  * Read address at location and return updated location.
  */
 static db_addr_t
-db_read_address(loc, short_addr, regmodrm, addrp)
-	db_addr_t	loc;
-	int		short_addr;
-	int		regmodrm;
-	struct i_addr *	addrp;		/* out */
+db_read_address(db_addr_t loc, int short_addr, int regmodrm,
+        struct i_addr *addrp)
 {
 	int		mod, rm, sib, index, disp;
 
@@ -1317,7 +1314,7 @@ my_disasm(db_addr_t	loc,
 		case O:
 		    len = (short_addr ? 2 : 4);
 		    get_value_inc(displ, loc, len, FALSE);
-		    if (seg) ;
+		    if (seg) {}
 		    else
 #if 0
 //			db_printsym((db_addr_t)displ, DB_STGY_ANY);

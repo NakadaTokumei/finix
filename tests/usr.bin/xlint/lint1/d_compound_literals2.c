@@ -12,7 +12,7 @@ struct p *bar(int i)
 	return &q[i];
 }
 
-foo()
+foo(void)
 {
 	*bar(1) = (struct p) { 1, 2, 3, 4 };
 }

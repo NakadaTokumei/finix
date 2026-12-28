@@ -292,7 +292,7 @@ nextc(void)
 /* *INDENT-OFF* */
 static struct keyword
 {
-    char name[14];
+    char name[15];
     int token;
 }
 keywords[] = {

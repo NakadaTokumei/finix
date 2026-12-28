@@ -56,7 +56,7 @@ _gk_wrap_iov(OM_uint32 * minor_status,
 				  conf_req_flag, conf_state,
 				  iov, iov_count);
 
-    return GSS_S_FAILURE;
+  return GSS_S_FAILURE;
 }
 
 OM_uint32 GSSAPI_CALLCONV

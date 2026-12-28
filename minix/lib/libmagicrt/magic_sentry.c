@@ -85,7 +85,7 @@ PUBLIC int magic_check_sentry(struct _magic_sentry *sentry)
 /*===========================================================================*
  *                          magic_check_sentries                             *
  *===========================================================================*/
-PUBLIC int magic_check_sentries()
+PUBLIC int magic_check_sentries(void)
 {
     int i, ret, check = TRUE;
 
@@ -448,7 +448,7 @@ PUBLIC void magic_print_sentry_abs_name(struct _magic_sentry *sentry)
 /*===========================================================================*
  *                         magic_print_sentries                              *
  *===========================================================================*/
-PUBLIC void magic_print_sentries()
+PUBLIC void magic_print_sentries(void)
 {
     int i;
     struct _magic_sentry* sentry;
@@ -464,7 +464,7 @@ PUBLIC void magic_print_sentries()
 /*===========================================================================*
  *                       magic_print_nonstr_sentries                         *
  *===========================================================================*/
-PUBLIC void magic_print_nonstr_sentries()
+PUBLIC void magic_print_nonstr_sentries(void)
 {
     int i;
     struct _magic_sentry *sentry;
@@ -484,7 +484,7 @@ PUBLIC void magic_print_nonstr_sentries()
 /*===========================================================================*
  *                         magic_print_str_sentries                          *
  *===========================================================================*/
-PUBLIC void magic_print_str_sentries()
+PUBLIC void magic_print_str_sentries(void)
 {
     int i;
     struct _magic_sentry *sentry;

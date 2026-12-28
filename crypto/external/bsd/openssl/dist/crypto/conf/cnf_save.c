@@ -62,7 +62,7 @@
 static void print_conf(CONF_VALUE *cv);
 static IMPLEMENT_LHASH_DOALL_FN(print_conf, CONF_VALUE *);
 
-main()
+main(void)
 {
     LHASH *conf;
     long l;

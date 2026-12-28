@@ -60,8 +60,7 @@
 #include <stdlib.h>
 #include <openssl/bn.h>
 
-void callback(type, num)
-int type, num;
+void callback(int type, int num)
 {
     if (type == 0)
         fprintf(stderr, ".");
@@ -72,9 +71,7 @@ int type, num;
     fflush(stderr);
 }
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     BIGNUM *rand;
     int num = 256;

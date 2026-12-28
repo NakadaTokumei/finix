@@ -30,7 +30,7 @@ int test__mulsf3vfp(float a, float b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__mulsf3vfp(0.5, 10.0))

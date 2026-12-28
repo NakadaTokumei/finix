@@ -191,7 +191,7 @@ void	key_press();
 void	insert_string();
 void	beep __P((Widget w));
 void	find();
-void	command();
+void	command(Widget widget, XKeyEvent *event, String *str, Cardinal *cardinal);
 
 static XtActionsRec	area_actions[] = {
     { "select_start",	select_start	},

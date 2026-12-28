@@ -39,7 +39,7 @@ int test__paritysi2(si_int a)
 
 char assumption_2[sizeof(si_int)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
     int i;
     for (i = 0; i < 10000; ++i)

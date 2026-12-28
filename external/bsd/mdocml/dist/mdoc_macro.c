@@ -1322,8 +1322,8 @@ blk_part_imp(MACRO_PROT_ARGS)
 		}
 
 		if (NULL == body) {
-		       if ( ! mdoc_body_alloc(mdoc, line, ppos, tok))
-			       return(0);
+			if ( ! mdoc_body_alloc(mdoc, line, ppos, tok))
+				return(0);
 			body = mdoc->last;
 		}
 

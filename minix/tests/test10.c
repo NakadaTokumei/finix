@@ -26,7 +26,7 @@ void cr_file(char *name, int size);
 void rmfiles(void);
 void quit(void);
 
-int main()
+int main(void)
 {
   int i, n, pid, r;
 
@@ -70,8 +70,7 @@ int main()
   return(-1);			/* impossible */
 }
 
-void spawn(n)
-int n;
+void spawn(int n)
 {
   int pid;
 
@@ -91,7 +90,7 @@ int n;
   }
 }
 
-void mkfiles()
+void mkfiles(void)
 {
   int fd;
   fd = open("t10a", 0);
@@ -112,10 +111,7 @@ void mkfiles()
   close(fd);
 }
 
-void cr_file(name, size)
-char *name;
-int size;
-
+void cr_file(char *name, int size)
 {
   int fd;
 
@@ -125,7 +121,7 @@ int size;
   close(fd);
 }
 
-void rmfiles()
+void rmfiles(void)
 {
   unlink("t10b");
   unlink("t10c");

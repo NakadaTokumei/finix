@@ -41,7 +41,7 @@ char assumption_3[sizeof(long double)*CHAR_BIT == 128] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #if _ARCH_PPC
     if (test__fixunstfdi(0.0, 0))

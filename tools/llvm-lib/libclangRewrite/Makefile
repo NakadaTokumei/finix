@@ -1,3 +1,3 @@
-#	$NetBSD: Makefile,v 1.3 2014/08/10 17:34:19 joerg Exp $
+# Auto-generated hostlib wrapper for LLVM 23.1.8
 
 .include <bsd.init.mk>

@@ -81,9 +81,7 @@ static pid_t ppid;
 static int pfd[4];
 static int sigs, caught;
 
-int main(argc, argv)
-int argc;
-char **argv;
+int main(int argc, char **argv)
 {
   int i, m = 0xFFFFFF, n = 0xF;
   char cp_cmd[NAME_MAX + 10];
@@ -113,9 +111,7 @@ char **argv;
   return(-1);			/* impossible */
 }
 
-void test(m, a)
-int m;
-int a;
+void test(int m, int a)
 {
   attach = a;
 
@@ -171,8 +167,7 @@ void timed_test_func(const char *s, void (* func)(void))
   }
 }
 
-pid_t traced_fork(c)
-void (*c)(void);
+pid_t traced_fork(void (*c)(void))
 {
   pid_t pid;
   int r, status;
@@ -341,8 +336,7 @@ void (*c)(void);
   return pid;
 }
 
-pid_t traced_pfork(c)
-void(*c) (void);
+pid_t traced_pfork(void (*c) (void))
 {
   pid_t pid;
 
@@ -364,13 +358,12 @@ void(*c) (void);
   return pid;
 }
 
-void WRITE(value)
-int value;
+void WRITE(int value)
 {
   if (write(pfd[child*2+1], &value, sizeof(value)) != sizeof(value)) my_e(400);
 }
 
-int READ()
+int READ(void)
 {
   int value;
 
@@ -379,7 +372,7 @@ int READ()
   return value;
 }
 
-void traced_wait()
+void traced_wait(void)
 {
   int r, status;
 
@@ -399,8 +392,7 @@ void traced_wait()
   close(pfd[3]);
 }
 
-void detach_running(pid)
-pid_t pid;
+void detach_running(pid_t pid)
 {
 /* Detach from a process that is not already stopped. This is the way to do it.
  * We have to stop the child in order to detach from it, but as the child may
@@ -437,25 +429,21 @@ pid_t pid;
   my_e(606);
 }
 
-void dummy_handler(sig)
-int sig;
+void dummy_handler(int sig)
 {
 }
 
-void exit_handler(sig)
-int sig;
+void exit_handler(int sig)
 {
   exit(42);
 }
 
-void count_handler(sig)
-int sig;
+void count_handler(int sig)
 {
   sigs++;
 }
 
-void catch_handler(sig)
-int sig;
+void catch_handler(int sig)
 {
   sigset_t set;
   int bit;
@@ -474,12 +462,12 @@ int sig;
   caught |= bit;
 }
 
-void test_wait_child()
+void test_wait_child(void)
 {
   exit(42);
 }
 
-void test_wait()
+void test_wait(void)
 {
   pid_t pid;
   int status;
@@ -495,7 +483,7 @@ void test_wait()
   traced_wait();
 }
 
-void test_exec_child()
+void test_exec_child(void)
 {
   if (READ() != 0) my_e(100);
 
@@ -504,7 +492,7 @@ void test_exec_child()
   my_e(101);
 }
 
-void test_exec()
+void test_exec(void)
 {
   pid_t pid;
   int r, status;
@@ -532,7 +520,7 @@ void test_exec()
   traced_wait();
 }
 
-void test_step_child()
+void test_step_child(void)
 {
   sigset_t set;
 
@@ -550,7 +538,7 @@ void test_step_child()
   exit(42);
 }
 
-void test_step()
+void test_step(void)
 {
   pid_t pid;
   int r, status, count;
@@ -592,7 +580,7 @@ void test_step()
   traced_wait();
 }
 
-void test_sig_child()
+void test_sig_child(void)
 {
   signal(SIGUSR1, exit_handler);
 
@@ -603,7 +591,7 @@ void test_sig_child()
   my_e(101);
 }
 
-void test_sig()
+void test_sig(void)
 {
   pid_t pid;
   int r, sig, status;
@@ -673,14 +661,14 @@ void test_sig()
   traced_wait();
 }
 
-void test_exit_child()
+void test_exit_child(void)
 {
   WRITE(0);
 
   for(;;);
 }
 
-void test_exit()
+void test_exit(void)
 {
   pid_t pid;
   int r, status;
@@ -712,7 +700,7 @@ void test_exit()
   traced_wait();
 }
 
-void test_term_child()
+void test_term_child(void)
 {
   signal(SIGUSR1, SIG_DFL);
   signal(SIGUSR2, dummy_handler);
@@ -724,7 +712,7 @@ void test_term_child()
   my_e(100);
 }
 
-void test_term()
+void test_term(void)
 {
   pid_t pid;
   int status;
@@ -761,7 +749,7 @@ void test_term()
   traced_wait();
 }
 
-void test_catch_child()
+void test_catch_child(void)
 {
   struct sigaction sa;
   sigset_t set, oset;
@@ -786,7 +774,7 @@ void test_catch_child()
   exit(42);
 }
 
-void test_catch()
+void test_catch(void)
 {
   pid_t pid;
   int r, sig, status;
@@ -839,7 +827,7 @@ void test_catch()
   traced_wait();
 }
 
-void test_kill_child()
+void test_kill_child(void)
 {
   sigset_t set;
 
@@ -854,7 +842,7 @@ void test_kill_child()
   my_e(100);
 }
 
-void test_kill()
+void test_kill(void)
 {
   pid_t pid;
   int status;
@@ -879,7 +867,7 @@ void test_kill()
   traced_wait();
 }
 
-void test_attach_child()
+void test_attach_child(void)
 {
   if (ptrace(T_OK, 0, 0, 0) != -1) my_e(100);
   if (errno != EBUSY) my_e(101);
@@ -891,7 +879,7 @@ void test_attach_child()
   exit(42);
 }
 
-void test_attach()
+void test_attach(void)
 {
   pid_t pid;
 
@@ -931,7 +919,7 @@ void test_attach()
   traced_wait();
 }
 
-void test_detach_child()
+void test_detach_child(void)
 {
   struct sigaction sa;
   sigset_t set, sset, oset;
@@ -966,7 +954,7 @@ void test_detach_child()
   exit(42);
 }
 
-void test_detach()
+void test_detach(void)
 {
   pid_t pid;
   int r, status;
@@ -1012,7 +1000,7 @@ void test_detach()
   traced_wait();
 }
 
-void test_death_child() 
+void test_death_child(void) 
 {
   pid_t pid;
 
@@ -1035,7 +1023,7 @@ void test_death_child()
   my_e(102);
 }
 
-void test_death()
+void test_death(void)
 {
   pid_t pid, cpid;
   int status;
@@ -1061,14 +1049,14 @@ void test_death()
   traced_wait();
 }
 
-void test_zdeath_child()
+void test_zdeath_child(void)
 {
   if (READ() != 0) my_e(100);
 
   exit(42);
 }
 
-void test_zdeath()
+void test_zdeath(void)
 {
   pid_t pid, tpid;
   int r, status;
@@ -1117,7 +1105,7 @@ void test_zdeath()
   traced_wait();
 }
 
-void test_syscall_child()
+void test_syscall_child(void)
 {
   signal(SIGUSR1, count_handler);
   signal(SIGUSR2, count_handler);
@@ -1138,7 +1126,7 @@ void test_syscall_child()
   exit(42);
 }
 
-void test_syscall()
+void test_syscall(void)
 {
   pid_t pid;
   int i, r, sig, status;
@@ -1187,7 +1175,7 @@ void test_syscall()
   traced_wait();
 }
 
-void test_tracefork_child()
+void test_tracefork_child(void)
 {
   pid_t pid;
 
@@ -1204,7 +1192,7 @@ void test_tracefork_child()
   exit(pid > 0 ? 42 : 84);
 }
 
-void test_tracefork()
+void test_tracefork(void)
 {
   pid_t pgrp, ppid, cpid, wpid;
   int r, status, gotstop, ptraps, ctraps;
@@ -1292,11 +1280,7 @@ void test_tracefork()
   traced_wait();
 }
 
-void sigexec(setflag, opt, traps, stop)
-int setflag;
-int opt;
-int *traps;
-int *stop;
+void sigexec(int setflag, int opt, int *traps, int *stop)
 {
   pid_t pid;
   int r, status;
@@ -1345,7 +1329,7 @@ int *stop;
   traced_wait();
 }
 
-void test_trapexec()
+void test_trapexec(void)
 {
   int traps, stop;
 
@@ -1363,7 +1347,7 @@ void test_trapexec()
   if (stop >= 0) my_e(14);
 }
 
-void test_altexec()
+void test_altexec(void)
 {
   int traps, stop;
 
@@ -1381,7 +1365,7 @@ void test_altexec()
   if (!(stop % 2)) my_e(15);
 }
 
-void test_noexec()
+void test_noexec(void)
 {
   int traps, stop;
 
@@ -1395,7 +1379,7 @@ void test_noexec()
   if (stop >= 0) my_e(14);
 }
 
-void test_defexec()
+void test_defexec(void)
 {
   int traps, stop;
 
@@ -1420,7 +1404,7 @@ void test_defexec()
   }
 }
 
-void test_reattach_child()
+void test_reattach_child(void)
 {
   struct timeval tv;
 
@@ -1433,7 +1417,7 @@ void test_reattach_child()
   exit(42);
 }
 
-void test_reattach()
+void test_reattach(void)
 {
   pid_t pid;
   int r, status, count;

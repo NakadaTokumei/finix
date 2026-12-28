@@ -434,7 +434,7 @@ add_to_config_stack (LDAPMessage * res, LDAPMessage * ent)
 
 
 static void
-ldap_stop()
+ldap_stop(void)
 {
   struct sigaction old, new;
 
@@ -1244,7 +1244,7 @@ ldap_generate_config_string (struct parse *cfile)
 
 
 static void
-ldap_close_debug_fd()
+ldap_close_debug_fd(void)
 {
   if (ldap_debug_fd != -1)
     {
@@ -1687,7 +1687,7 @@ ldap_parse_options (LDAPMessage * ent, struct group *group,
       token = peek_token (&val, NULL, cfile);
       if (token == END_OF_FILE)
         break;
-       declaration = parse_statement (cfile, group, type, host, declaration);
+      declaration = parse_statement (cfile, group, type, host, declaration);
     } while (1);
 
   end_parse (&cfile);

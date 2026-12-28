@@ -268,7 +268,7 @@ void ddekit_interrupt_enable(int irq)
 /******************************************************************************
  *       ddekit_init_irqs                                                     *
  *****************************************************************************/
-void ddekit_init_irqs()
+void ddekit_init_irqs(void)
 {  
 	ddekit_lock_init(&lock);
 } 

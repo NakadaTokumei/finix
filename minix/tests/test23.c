@@ -55,7 +55,7 @@ int main(int argc, char *argv[])
   return 1;
 }
 
-void test23a()
+void test23a(void)
 {				/* Test normal operation. */
   register int i;
 
@@ -126,7 +126,7 @@ void test23a()
   System("rm -rf foo");
 }
 
-void test23b()
+void test23b(void)
 {				/* Test critical values. */
   int does_truncate;
   subtest = 2;
@@ -171,7 +171,7 @@ void test23b()
   if (strcmp(buf, cwd) != 0) e(26);
 }
 
-void test23c()
+void test23c(void)
 {				/* Check reaction to errors */
   subtest = 3;
 
@@ -274,7 +274,7 @@ void test23c()
   if (chdir(cwd) != 0) e(58);
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

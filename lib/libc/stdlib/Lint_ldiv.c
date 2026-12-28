@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 ldiv_t
-ldiv(num, denom)
-	long num, denom;
+ldiv(long num, long denom)
 {
 	ldiv_t rv = { 0 };
 	return (rv);

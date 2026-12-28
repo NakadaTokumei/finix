@@ -54,9 +54,7 @@ static void usage (char *s) {
 	exit (1);
 }
 
-int main (argc, argv)
-	int argc;
-	char **argv;
+int main(int argc, char **argv)
 {
 	isc_result_t status, waitstatus;
 	dhcpctl_handle authenticator;

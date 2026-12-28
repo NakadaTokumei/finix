@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 int
-abs(j)
-	int j;
+abs(int j)
 {
 	return (0);
 }

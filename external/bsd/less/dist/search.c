@@ -165,7 +165,7 @@ init_pattern(info)
  * Initialize search variables.
  */
 	public void
-init_search()
+init_search(void)
 {
 	init_pattern(&search_info);
 	init_pattern(&filter_info);
@@ -175,7 +175,7 @@ init_search()
  * Determine which text conversions to perform before pattern matching.
  */
 	static int
-get_cvt_ops()
+get_cvt_ops(void)
 {
 	int ops = 0;
 	if (is_caseless || bs_mode == BS_SPECIAL)
@@ -260,7 +260,7 @@ repaint_hilite(on)
  * Clear the attn hilite.
  */
 	public void
-clear_attn()
+clear_attn(void)
 {
 	int slinenum;
 	POSITION old_start_attnpos;
@@ -307,7 +307,7 @@ clear_attn()
  * Hide search string highlighting.
  */
 	public void
-undo_search()
+undo_search(void)
 {
 	if (!prev_pattern(&search_info))
 	{
@@ -341,13 +341,13 @@ clr_hlist(anchor)
 }
 
 	public void
-clr_hilite()
+clr_hilite(void)
 {
 	clr_hlist(&hilite_anchor);
 }
 
 	public void
-clr_filter()
+clr_filter(void)
 {
 	clr_hlist(&filter_anchor);
 }
@@ -583,7 +583,7 @@ hilite_line(linepos, line, line_len, chpos, sp, ep, cvt_ops)
  * Updates the internal search state to reflect a change in the -i flag.
  */
 	public void
-chg_caseless()
+chg_caseless(void)
 {
 	if (!is_ucase_pattern)
 		/*
@@ -604,7 +604,7 @@ chg_caseless()
  * Find matching text which is currently on screen and highlight it.
  */
 	static void
-hilite_screen()
+hilite_screen(void)
 {
 	struct scrpos scrpos;
 
@@ -619,7 +619,7 @@ hilite_screen()
  * Change highlighting parameters.
  */
 	public void
-chg_hilite()
+chg_hilite(void)
 {
 	/*
 	 * Erase any highlights currently on screen.
@@ -1232,7 +1232,7 @@ set_filter_pattern(pattern, search_type)
  * Is there a line filter in effect?
  */
 	public int
-is_filtering()
+is_filtering(void)
 {
 	if (ch_getflags() & CH_HELPFILE)
 		return (0);

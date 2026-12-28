@@ -181,13 +181,13 @@ expcmd(int argc, char **argv)
 /*************************/
 #ifdef TEST_ARITH
 #include <stdio.h>
-main(argc, argv)
-	char *argv[];
+int
+main(int argc, char *argv[])
 {
 	printf("%"PRIdMAX"\n", exp(argv[1]));
 }
-error(s)
-	char *s;
+void
+error(char *s)
 {
 	fprintf(stderr, "exp: %s\n", s);
 	exit(1);

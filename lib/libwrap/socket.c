@@ -57,8 +57,7 @@ static void sock_sink __P((int));
   */
 
 static const char *
-append_dot(name)
-const char *name;
+append_dot(const char *name)
 {
     static char hbuf[MAXHOSTNAMELEN + 1];
 

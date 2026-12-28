@@ -30,7 +30,7 @@ int test__clzdi2(di_int a, si_int expected)
 
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 
-int main()
+int main(void)
 {
     const int N = (int)(sizeof(di_int) * CHAR_BIT);
 //    if (test__clzdi2(0x00000000, N))  // undefined

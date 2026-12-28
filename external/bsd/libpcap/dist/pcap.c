@@ -120,6 +120,57 @@ pcap_not_initialized(pcap_t *pcap _U_)
 	return (PCAP_ERROR_NOT_ACTIVATED);
 }
 
+static int
+pcap_read_not_initialized(pcap_t *pcap _U_, int cnt _U_,
+    pcap_handler callback _U_, u_char *user _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_inject_not_initialized(pcap_t *pcap _U_, const void *buf _U_,
+    size_t size _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_setfilter_not_initialized(pcap_t *pcap _U_, struct bpf_program *fp _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_setdirection_not_initialized(pcap_t *pcap _U_, pcap_direction_t d _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_set_datalink_not_initialized(pcap_t *pcap _U_, int dlt _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_getnonblock_not_initialized(pcap_t *pcap _U_, char *errbuf _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_setnonblock_not_initialized(pcap_t *pcap _U_, int nonblock _U_,
+    char *errbuf _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
+static int
+pcap_stats_not_initialized(pcap_t *pcap _U_, struct pcap_stat *ps _U_)
+{
+	return (PCAP_ERROR_NOT_ACTIVATED);
+}
+
 #ifdef WIN32
 Adapter *
 pcap_no_adapter(pcap_t *pcap _U_)
@@ -460,14 +511,14 @@ initialize_ops(pcap_t *p)
 	 * an activated pcap_t to point to a routine that returns
 	 * a "this isn't activated" error.
 	 */
-	p->read_op = (read_op_t)pcap_not_initialized;
-	p->inject_op = (inject_op_t)pcap_not_initialized;
-	p->setfilter_op = (setfilter_op_t)pcap_not_initialized;
-	p->setdirection_op = (setdirection_op_t)pcap_not_initialized;
-	p->set_datalink_op = (set_datalink_op_t)pcap_not_initialized;
-	p->getnonblock_op = (getnonblock_op_t)pcap_not_initialized;
-	p->setnonblock_op = (setnonblock_op_t)pcap_not_initialized;
-	p->stats_op = (stats_op_t)pcap_not_initialized;
+	p->read_op = pcap_read_not_initialized;
+	p->inject_op = pcap_inject_not_initialized;
+	p->setfilter_op = pcap_setfilter_not_initialized;
+	p->setdirection_op = pcap_setdirection_not_initialized;
+	p->set_datalink_op = pcap_set_datalink_not_initialized;
+	p->getnonblock_op = pcap_getnonblock_not_initialized;
+	p->setnonblock_op = pcap_setnonblock_not_initialized;
+	p->stats_op = pcap_stats_not_initialized;
 #ifdef WIN32
 	p->setbuff_op = (setbuff_op_t)pcap_not_initialized;
 	p->setmode_op = (setmode_op_t)pcap_not_initialized;

@@ -317,8 +317,8 @@ slurpdir(char *path, char **bufp, int enoentok)
 static int
 dircompare(const void *vp1, const void *vp2)
 {
-	struct diffdirent *dp1 = *((struct diffdirent **) vp1);
-	struct diffdirent *dp2 = *((struct diffdirent **) vp2);
+	const struct diffdirent *dp1 = *((struct diffdirent * const *) vp1);
+	const struct diffdirent *dp2 = *((struct diffdirent * const *) vp2);
 
 	return (strcmp(dp1->d_name, dp2->d_name));
 }

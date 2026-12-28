@@ -142,7 +142,7 @@ static void write_string(const char *s) {
   write_bytes("\0\0\0\0", 4 - (strlen(s) % 4));
 }
 
-static uint32_t read_32bit_value() {
+static uint32_t read_32bit_value(void) {
   uint32_t val;
 
   if (new_file)
@@ -153,7 +153,7 @@ static uint32_t read_32bit_value() {
   return val;
 }
 
-static uint64_t read_64bit_value() {
+static uint64_t read_64bit_value(void) {
   uint64_t val;
 
   if (new_file)
@@ -223,7 +223,7 @@ static void recursive_mkdir(char *path) {
   }
 }
 
-static int map_file() {
+static int map_file(void) {
   fseek(output_file, 0L, SEEK_END);
   file_size = ftell(output_file);
 
@@ -243,7 +243,7 @@ static int map_file() {
   return 0;
 }
 
-static void unmap_file() {
+static void unmap_file(void) {
 #if !defined(__minix)
   if (msync(write_buffer, file_size, MS_SYNC) == -1) {
     int errnum = errno;
@@ -425,7 +425,7 @@ void llvm_gcda_emit_arcs(uint32_t num_counters, uint64_t *counters) {
 #endif
 }
 
-void llvm_gcda_summary_info() {
+void llvm_gcda_summary_info(void) {
   const uint32_t obj_summary_len = 9; /* Length for gcov compatibility. */
   uint32_t i;
   uint32_t runs = 1;
@@ -474,7 +474,7 @@ void llvm_gcda_summary_info() {
 #endif
 }
 
-void llvm_gcda_end_file() {
+void llvm_gcda_end_file(void) {
   /* Write out EOF record. */
   if (output_file) {
     write_bytes("\0\0\0\0\0\0\0\0", 8);
@@ -510,7 +510,7 @@ void llvm_register_writeout_function(writeout_fn fn) {
   }
 }
 
-void llvm_writeout_files() {
+void llvm_writeout_files(void) {
   struct writeout_fn_node *curr = writeout_fn_head;
 
   while (curr) {
@@ -519,7 +519,7 @@ void llvm_writeout_files() {
   }
 }
 
-void llvm_delete_writeout_function_list() {
+void llvm_delete_writeout_function_list(void) {
   while (writeout_fn_head) {
     struct writeout_fn_node *node = writeout_fn_head;
     writeout_fn_head = writeout_fn_head->next;
@@ -542,7 +542,7 @@ void llvm_register_flush_function(flush_fn fn) {
   }
 }
 
-void __gcov_flush() {
+void __gcov_flush(void) {
   struct flush_fn_node *curr = flush_fn_head;
 
   while (curr) {
@@ -551,7 +551,7 @@ void __gcov_flush() {
   }
 }
 
-void llvm_delete_flush_function_list() {
+void llvm_delete_flush_function_list(void) {
   while (flush_fn_head) {
     struct flush_fn_node *node = flush_fn_head;
     flush_fn_head = flush_fn_head->next;

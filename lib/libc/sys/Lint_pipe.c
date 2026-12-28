@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 int
-pipe(filedes)
-	int filedes[2];
+pipe(int filedes[2])
 {
 	return (0);
 }

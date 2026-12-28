@@ -544,7 +544,7 @@ terminate(int dummy)
 }
 
 void
-rpcbind_abort()
+rpcbind_abort(void)
 {
 #ifdef WARMSTART
 	write_warmstart();	/* Dump yourself */

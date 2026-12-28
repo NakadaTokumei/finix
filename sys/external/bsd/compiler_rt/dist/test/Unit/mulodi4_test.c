@@ -32,7 +32,7 @@ int test__mulodi4(di_int a, di_int b, di_int expected, int expected_overflow)
     return 0;
 }
 
-int main()
+int main(void)
 {
     if (test__mulodi4(0, 0, 0, 0))
         return 1;

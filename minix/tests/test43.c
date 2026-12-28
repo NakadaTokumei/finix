@@ -15,7 +15,6 @@ int max_error = 3;
 
 
 int subtest;
-static const char *executable;
 
 
 #define ERR (e(__LINE__))
@@ -306,7 +305,6 @@ int main(int argc, char **argv)
 
 	/* initialize */
 	start(43);
-	executable = argv[0];
 	getcwd(basepath, sizeof(basepath));
 
 	/* prepare some symlinks to make it more difficult */

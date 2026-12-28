@@ -69,7 +69,7 @@ int main(int argc, char *argv[])
   return 1;
 }
 
-void test33a()
+void test33a(void)
 {				/* Test normal operation. */
   int stat_loc;			/* For the wait(&stat_loc) call. */
 
@@ -173,7 +173,7 @@ void test33a()
   }
 }
 
-void test33b()
+void test33b(void)
 {
   int stat_loc;			/* For the wait(&stat_loc) call. */
 
@@ -319,7 +319,7 @@ void test33b()
   }
 }
 
-void test33c()
+void test33c(void)
 {				/* Test errors returned. */
   int i, fd, does_truncate;
 
@@ -402,7 +402,7 @@ void test33c()
   }
 }
 
-void test33d()
+void test33d(void)
 {				/* Test access() flags. */
 #define EXCLUDE(a,b)	(((a)^(b)) == ((a)|(b)))
   subtest = 4;
@@ -423,7 +423,7 @@ void test33d()
   if (F_OK == (R_OK | W_OK | X_OK)) e(10);
 }
 
-void test_access()
+void test_access(void)
 {				/* Test all [_r][_w][_x] files. */
   if (!superuser) {
 	/* Test normal access. */
@@ -596,7 +596,7 @@ void test_access()
   }
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

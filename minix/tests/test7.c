@@ -55,9 +55,7 @@ int set(int how, int first, int last);
 int locked(int b);
 void sigfunc(int s);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
 
   int i, m = 0xFFFF;
@@ -111,7 +109,7 @@ void timed_test_func(const char *s, void (* func)(void))
   }
 }
 
-void test7a()
+void test7a(void)
 {
 /* Test pipe(). */
 
@@ -141,7 +139,7 @@ void test7a()
   for (i = 3; i < OPEN_MAX; i++) close(i);
 }
 
-void test7b()
+void test7b(void)
 {
 /* Test mkfifo(). */
 
@@ -209,7 +207,7 @@ void test7b()
   if (unlink("T7.b") != 0) e(28);
 }
 
-void test7c()
+void test7c(void)
 {
 /* Test fcntl(). */
 
@@ -316,7 +314,7 @@ void test7c()
   if (close(newfd2) != 0) e(48);
 }
 
-void test7d()
+void test7d(void)
 {
 /* Test file locking. */
 
@@ -384,7 +382,7 @@ void test7d()
   close(xfd);
 }
 
-void test7e()
+void test7e(void)
 {
 /* Test to see if SETLKW blocks as it should. */
 
@@ -417,7 +415,7 @@ void test7e()
   close(xfd);
 }
 
-void test7f()
+void test7f(void)
 {
 /* Test to see if SETLKW gives EINTR when interrupted. */
 
@@ -461,7 +459,7 @@ void test7f()
   close(xfd);
 }
 
-void test7g()
+void test7g(void)
 {
 /* Test to see if SETLKW unlocks when the needed lock becomes available. */
 
@@ -494,7 +492,7 @@ void test7g()
   close(xfd);
 }
 
-void test7h()
+void test7h(void)
 {
 /* Test to see what happens if two processed block on the same lock. */
 
@@ -543,7 +541,7 @@ void test7h()
   close(xfd);
 }
 
-void test7i()
+void test7i(void)
 {
 /* Check error conditions for fcntl(). */
 
@@ -613,7 +611,7 @@ void test7i()
   for (i = xfd; i < OPEN_MAX; i++) if (close(i) != 0) e(29);
 }
 
-void test7j()
+void test7j(void)
 {
 /* Test file locking with two processes. */
 
@@ -646,7 +644,7 @@ void test7j()
   close(xfd);
 }
 
-void cloexec_test()
+void cloexec_test(void)
 {
 /* To text whether the FD_CLOEXEC flag actually causes files to be
  * closed upon exec, we have to exec something.  The test is carried
@@ -664,8 +662,7 @@ void cloexec_test()
   exit(0);
 }
 
-int set(how, first, last)
-int how, first, last;
+int set(int how, int first, int last)
 {
   int r;
   struct flock flock;
@@ -683,9 +680,7 @@ int how, first, last;
 	return(-1);
 }
 
-int locked(b)
-int b;
-/* Test to see if byte b is locked.  Return L or U */
+int locked(int b)
 {
   struct flock flock;
   pid_t pid;
@@ -710,8 +705,7 @@ int b;
   return(WEXITSTATUS(status));
 }
 
-void sigfunc(s)
-int s;				/* for ANSI */
+void sigfunc(int s)
 {
 }
 

@@ -37,7 +37,7 @@ static struct mark marks[NMARKS];
  * Initialize the mark table to show no marks are set.
  */
 	public void
-init_mark()
+init_mark(void)
 {
 	int i;
 
@@ -162,7 +162,7 @@ setmark(c)
  * Set lmark (the mark named by the apostrophe).
  */
 	public void
-lastmark()
+lastmark(void)
 {
 	struct scrpos scrpos;
 

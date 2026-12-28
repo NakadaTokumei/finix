@@ -582,11 +582,8 @@ bpf_filter(const struct bpf_insn *pc, const u_char *p, u_int wirelen,
 }
 
 u_int
-bpf_filter(pc, p, wirelen, buflen)
-	register const struct bpf_insn *pc;
-	register const u_char *p;
-	u_int wirelen;
-	register u_int buflen;
+bpf_filter(register const struct bpf_insn *pc, register const u_char *p,
+        u_int wirelen, register u_int buflen)
 {
 	return bpf_filter_with_aux_data(pc, p, wirelen, buflen, NULL);
 }

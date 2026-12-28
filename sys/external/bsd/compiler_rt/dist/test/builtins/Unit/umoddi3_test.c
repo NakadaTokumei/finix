@@ -27,7 +27,7 @@ int test__umoddi3(du_int a, du_int b, du_int expected_r)
     return r != expected_r;
 }
 
-int main()
+int main(void)
 {
     if (test__umoddi3(0, 1, 0))
         return 1;

@@ -38,7 +38,7 @@ int test__udivmodsi4(su_int a, su_int b,
 }
 
 
-int main()
+int main(void)
 {
     if (test__udivmodsi4(0, 1, 0, 0))
         return 1;

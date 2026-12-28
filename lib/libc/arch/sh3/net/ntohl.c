@@ -43,8 +43,7 @@
 /* netorder = ntohl(hostorder) */
 #if BYTE_ORDER == LITTLE_ENDIAN
 u_int32_t
-ntohl(x)
-	u_int32_t x;
+ntohl(u_int32_t x)
 {
 	u_int32_t y = 0;
 

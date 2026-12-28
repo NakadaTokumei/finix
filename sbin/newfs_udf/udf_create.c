@@ -1716,24 +1716,24 @@ udf_append_parentfid(union dscrptr *dscr, struct long_ad *parent_icb)
 static void
 udf_extattr_append_internal(union dscrptr *dscr, struct extattr_entry *extattr)
 {
-	struct file_entry      *fe;
-	struct extfile_entry   *efe;
+	struct file_entry      *fe = NULL;
+	struct extfile_entry   *efe = NULL;
 	struct extattrhdr_desc *extattrhdr;
 	struct impl_extattr_entry *implext;
 	uint32_t impl_attr_loc, appl_attr_loc, l_ea, a_l, exthdr_len;
-	uint32_t *l_eap, l_ad;
+	uint32_t l_ad;
 	uint16_t *spos;
 	uint8_t *bpos, *data;
 
 	if (udf_rw16(dscr->tag.id) == TAGID_FENTRY) {
 		fe    = &dscr->fe;
 		data  = fe->data;
-		l_eap = &fe->l_ea;
+		l_ea  = udf_rw32(fe->l_ea);
 		l_ad  = udf_rw32(fe->l_ad);
 	} else if (udf_rw16(dscr->tag.id) == TAGID_EXTFENTRY) {
 		efe   = &dscr->efe;
 		data  = efe->data;
-		l_eap = &efe->l_ea;
+		l_ea  = udf_rw32(efe->l_ea);
 		l_ad  = udf_rw32(efe->l_ad);
 	} else {
 		errx(1, "Bad tag passed to udf_extattr_append_internal");
@@ -1741,7 +1741,6 @@ udf_extattr_append_internal(union dscrptr *dscr, struct extattr_entry *extattr)
 
 	/* should have a header! */
 	extattrhdr = (struct extattrhdr_desc *) data;
-	l_ea = udf_rw32(*l_eap);
 	if (l_ea == 0) {
 #if !defined(NDEBUG) && defined(__minix)
 		assert(l_ad == 0);
@@ -1761,7 +1760,10 @@ udf_extattr_append_internal(union dscrptr *dscr, struct extattr_entry *extattr)
 
 		/* record extended attribute header length */
 		l_ea = exthdr_len;
-		*l_eap = udf_rw32(l_ea);
+		if (fe)
+			fe->l_ea = udf_rw32(l_ea);
+		else
+			efe->l_ea = udf_rw32(l_ea);
 	}
 
 	/* extract locations */
@@ -1794,7 +1796,7 @@ udf_extattr_append_internal(union dscrptr *dscr, struct extattr_entry *extattr)
 	assert(appl_attr_loc == l_ea);
 
 	/* append the attribute at the end of the current space */
-	bpos = data + udf_rw32(*l_eap);
+	bpos = data + l_ea;
 	a_l  = udf_rw32(extattr->a_l);
 
 	/* update impl. attribute locations */
@@ -1809,7 +1811,10 @@ udf_extattr_append_internal(union dscrptr *dscr, struct extattr_entry *extattr)
 	/* copy and advance */
 	memcpy(bpos, extattr, a_l);
 	l_ea += a_l;
-	*l_eap = udf_rw32(l_ea);
+	if (fe)
+		fe->l_ea = udf_rw32(l_ea);
+	else
+		efe->l_ea = udf_rw32(l_ea);
 
 	/* do the `dance` again backwards */
 	if (context.dscrver != 2) {

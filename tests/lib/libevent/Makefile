@@ -12,6 +12,7 @@ TESTS_SH=	t_event
 BINDIR=		${TESTSDIR}
 
 PROG=		h_event
+CWARNFLAGS.clang+=	-Wno-cast-function-type-mismatch
 MAN=		# defined
 #__MINIX: Not Supported: regress_thread.c
 SRCS=		regress.c regress.gen.c regress_dns.c regress_http.c \

@@ -1,84 +1,159 @@
-#	$NetBSD: Makefile,v 1.24 2014/08/10 17:35:06 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangStaticAnalyzerCheckers
 
 .include <bsd.init.mk>
 
-.PATH: ${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers
+.PATH: \
+	${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers \
+	${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers/MPI-Checker \
+	${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers/RetainCountChecker \
+	${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers/UninitializedObject \
+	${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers/WebKit \
+	${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers/cert
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/StaticAnalyzer/Checkers
 
-SRCS+=	AllocationDiagnostics.cpp \
+SRCS+= \
+	AnalysisOrderChecker.cpp \
 	AnalyzerStatsChecker.cpp \
 	ArrayBoundChecker.cpp \
-	ArrayBoundCheckerV2.cpp \
+	AssumeModeling.cpp \
 	BasicObjCFoundationChecks.cpp \
+	BitwiseShiftChecker.cpp \
+	BlockInCriticalSectionChecker.cpp \
 	BoolAssignmentChecker.cpp \
 	BuiltinFunctionChecker.cpp \
-	ClangCheckers.cpp \
 	CStringChecker.cpp \
 	CStringSyntaxChecker.cpp \
 	CallAndMessageChecker.cpp \
-	CastSizeChecker.cpp \
 	CastToStructChecker.cpp \
+	CastValueChecker.cpp \
 	CheckObjCDealloc.cpp \
 	CheckObjCInstMethSignature.cpp \
+	CheckPlacementNew.cpp \
 	CheckSecuritySyntaxOnly.cpp \
-	CheckSizeofPointer.cpp \
 	CheckerDocumentation.cpp \
 	ChrootChecker.cpp \
+	CloneChecker.cpp \
+	ContainerModeling.cpp \
+	ConversionChecker.cpp \
+	CXXDeleteChecker.cpp \
+	CXXSelfAssignmentChecker.cpp \
 	DeadStoresChecker.cpp \
 	DebugCheckers.cpp \
+	DebugContainerModeling.cpp \
+	DebugIteratorModeling.cpp \
 	DereferenceChecker.cpp \
 	DirectIvarAssignment.cpp \
 	DivZeroChecker.cpp \
 	DynamicTypePropagation.cpp \
+	DynamicTypeChecker.cpp \
+	EnumCastOutOfRangeChecker.cpp \
+	ErrnoChecker.cpp \
+	ErrnoModeling.cpp \
+	ErrnoTesterChecker.cpp \
 	ExprInspectionChecker.cpp \
-	FixedAddressChecker.cpp \
+	FuchsiaHandleChecker.cpp \
+	GCDAntipatternChecker.cpp \
 	GenericTaintChecker.cpp \
-	IdenticalExprChecker.cpp \
+	GTestChecker.cpp \
+	InnerPointerChecker.cpp \
+	InvalidatedIteratorChecker.cpp \
+	InvalidPtrChecker.cpp \
+	Iterator.cpp \
+	IteratorModeling.cpp \
+	IteratorRangeChecker.cpp \
 	IvarInvalidationChecker.cpp \
+	LifetimeModeling.cpp \
 	LLVMConventionsChecker.cpp \
+	LocalizationChecker.cpp \
 	MacOSKeychainAPIChecker.cpp \
 	MacOSXAPIChecker.cpp \
 	MallocChecker.cpp \
-	MallocOverflowSecurityChecker.cpp \
 	MallocSizeofChecker.cpp \
+	MismatchedIteratorChecker.cpp \
+	MmapWriteExecChecker.cpp \
+	MIGChecker.cpp \
+	MoveChecker.cpp \
+	MPIBugReporter.cpp \
+	MPIChecker.cpp \
+	MPIFunctionClassifier.cpp \
 	NSAutoreleasePoolChecker.cpp \
 	NSErrorChecker.cpp \
 	NoReturnFunctionChecker.cpp \
 	NonNullParamChecker.cpp \
+	NonnullGlobalConstantsChecker.cpp \
+	NoOwnershipChangeVisitor.cpp \
+	NullabilityChecker.cpp \
+	NumberObjectConversionChecker.cpp \
 	ObjCAtSyncChecker.cpp \
+	ObjCAutoreleaseWriteChecker.cpp \
 	ObjCContainersASTChecker.cpp \
 	ObjCContainersChecker.cpp \
 	ObjCMissingSuperCallChecker.cpp \
+	ObjCPropertyChecker.cpp \
 	ObjCSelfInitChecker.cpp \
+	ObjCSuperDeallocChecker.cpp \
 	ObjCUnusedIVarsChecker.cpp \
+	OpaqueSTLFunctionsModeling.cpp \
+	OSObjectCStyleCast.cpp \
+	PaddingChecker.cpp \
 	PointerArithChecker.cpp \
 	PointerSubChecker.cpp \
 	PthreadLockChecker.cpp \
+	PutenvStackArrayChecker.cpp \
 	RetainCountChecker.cpp \
+	RetainCountDiagnostics.cpp \
 	ReturnPointerRangeChecker.cpp \
 	ReturnUndefChecker.cpp \
+	ReturnValueChecker.cpp \
+	RunLoopAutoreleaseLeakChecker.cpp \
+	SetgidSetuidOrderChecker.cpp \
 	SimpleStreamChecker.cpp \
+	SmartPtrChecker.cpp \
+	SmartPtrModeling.cpp \
 	StackAddrEscapeChecker.cpp \
+	StoreToImmutableChecker.cpp \
+	StdLibraryFunctionsChecker.cpp \
+	StdVariantChecker.cpp \
+	STLAlgorithmModeling.cpp \
 	StreamChecker.cpp \
+	StringChecker.cpp \
+	Taint.cpp \
 	TaintTesterChecker.cpp \
 	TestAfterDivZeroChecker.cpp \
 	TraversalChecker.cpp \
+	TrustNonnullChecker.cpp \
+	TrustReturnsNonnullChecker.cpp \
+	UnconditionalVAArgChecker.cpp \
 	UndefBranchChecker.cpp \
 	UndefCapturedBlockVarChecker.cpp \
 	UndefResultChecker.cpp \
 	UndefinedArraySubscriptChecker.cpp \
 	UndefinedAssignmentChecker.cpp \
+	UndefinedNewArraySizeChecker.cpp \
+	UninitializedObjectChecker.cpp \
+	UninitializedPointee.cpp \
 	UnixAPIChecker.cpp \
 	UnreachableCodeChecker.cpp \
+	UseAfterLifetimeEnd.cpp \
+	VforkChecker.cpp \
 	VLASizeChecker.cpp \
-	VirtualCallChecker.cpp
+	VAListChecker.cpp \
+	VirtualCallChecker.cpp \
+	ASTUtils.cpp \
+	ForwardDeclChecker.cpp \
+	MemoryUnsafeCastChecker.cpp \
+	NoDeleteChecker.cpp \
+	PtrTypesSemantics.cpp \
+	RefCntblBaseVirtualDtorChecker.cpp \
+	RetainPtrCtorAdoptChecker.cpp \
+	RawPtrRefCallArgsChecker.cpp \
+	RawPtrRefLambdaCapturesChecker.cpp \
+	RawPtrRefLocalVarsChecker.cpp \
+	RawPtrRefMemberChecker.cpp
 
-CLANG_TABLEGEN_SRC=		Checkers.td
-CLANG_TABLEGEN_INCLUDES=	-I${CLANG_SRCDIR}/include
-CLANG_TABLEGEN_OUTPUT=	Checkers.inc|-gen-clang-sa-checkers
-
-.include "${.PARSEDIR}/../../tablegen.mk"
+# TableGen/generated deps from CMake: omp_gen ClangDriverOptions
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

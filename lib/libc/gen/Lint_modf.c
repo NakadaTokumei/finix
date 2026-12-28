@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 double
-modf(value, iptr)
-	double value, *iptr;
+modf(double value, double *iptr)
 {
 	return (0.0);
 }

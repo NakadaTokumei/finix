@@ -40,7 +40,7 @@ static unsigned char dsa512_g[] = {
     0xA2, 0x03, 0x9D, 0x20,
 };
 
-DSA *get_dsa512()
+DSA *get_dsa512(void)
 {
     DSA *dsa;
 
@@ -109,7 +109,7 @@ static unsigned char dsa1024_g[] = {
     0x6A, 0x7E, 0xD8, 0x32, 0xED, 0x0E, 0x02, 0xB8,
 };
 
-DSA *get_dsa1024()
+DSA *get_dsa1024(void)
 {
     DSA *dsa;
 
@@ -211,7 +211,7 @@ static unsigned char dsa2048_g[] = {
     0xF8, 0xB2, 0xE5, 0x38,
 };
 
-DSA *get_dsa2048()
+DSA *get_dsa2048(void)
 {
     DSA *dsa;
 

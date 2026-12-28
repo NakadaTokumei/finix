@@ -18,7 +18,7 @@
 int hash_file(gost_hash_ctx * ctx, char *filename, char *sum, int mode);
 int hash_stream(gost_hash_ctx * ctx, int fd, char *sum);
 int get_line(FILE *f, char *hash, char *filename);
-void help()
+void help(void)
 {
     fprintf(stderr, "gostsum [-bvt] [-c [file]]| [files]\n"
             "\t-c check message digests (default is generate)\n"

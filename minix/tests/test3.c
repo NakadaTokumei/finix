@@ -27,9 +27,7 @@ void test3c(void);
 void test3d(void);
 void test3e(void);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0xFFFF;
 
@@ -47,7 +45,7 @@ char *argv[];
 
 }
 
-void test3a()
+void test3a(void)
 {
 /* Signal set manipulation. */
 
@@ -129,7 +127,7 @@ void test3a()
 
 }
 
-void test3c()
+void test3c(void)
 {
 /* Test getenv.  Asume HOME, PATH, and LOGNAME exist (not strictly required).*/
 
@@ -151,7 +149,7 @@ void test3c()
   if (getenv(el_weirdo) != NULL) e(7);
 }
 
-void test3d()
+void test3d(void)
 {
 /* Test ctermid, ttyname, and isatty. */
 
@@ -181,7 +179,7 @@ void test3d()
   if (ttyname(fd) != NULL) e(14);
 }
 
-void test3e()
+void test3e(void)
 {
 /* Test ctermid, ttyname, and isatty. */
 

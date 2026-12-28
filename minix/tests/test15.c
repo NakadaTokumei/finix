@@ -35,9 +35,7 @@ void second(void);
 /*
  - check - complain if condition is not true
  */
-void check(thing, number)
-int thing;
-int number;			/* Test number for error message. */
+void check(int thing, int number)
 {
   if (!thing) {
 	printf("%s flunked test %d\n", it, number);
@@ -49,10 +47,7 @@ int number;			/* Test number for error message. */
 /*
  - equal - complain if first two args don't strcmp as equal
  */
-void equal(a, b, number)
-char *a;
-char *b;
-int number;			/* Test number for error message. */
+void equal(char *a, char *b, int number)
 {
   check(a != NULL && b != NULL && STREQ(a, b), number);
 }
@@ -73,9 +68,7 @@ extern int sys_nerr;
 #endif
 
 /* ARGSUSED */
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
 
   start(15);
@@ -96,7 +89,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void first()
+void first(void)
 {
   /* Test strcmp first because we use it to test other things. */
   it = "strcmp";
@@ -118,12 +111,12 @@ void first()
   check(strcmp("a\203", "a\003") > 0, 9);
 #endif
 
-  check(strcmp("abcd" + 1, "abcd" + 1) == 0, 10);	/* Unaligned tests. */
-  check(strcmp("abcd" + 1, "abce" + 1) < 0, 11);
-  check(strcmp("abcd" + 1, "bcd") == 0, 12);
-  check(strcmp("abce" + 1, "bcd") > 0, 13);
-  check(strcmp("abcd" + 2, "bcd" + 1) == 0, 14);
-  check(strcmp("abcd" + 2, "bce" + 1) < 0, 15);
+  check(strcmp(&"abcd"[1], &"abcd"[1]) == 0, 10);	/* Unaligned tests. */
+  check(strcmp(&"abcd"[1], &"abce"[1]) < 0, 11);
+  check(strcmp(&"abcd"[1], "bcd") == 0, 12);
+  check(strcmp(&"abce"[1], "bcd") > 0, 13);
+  check(strcmp(&"abcd"[2], &"bcd"[1]) == 0, 14);
+  check(strcmp(&"abcd"[2], &"bce"[1]) < 0, 15);
 
   /* Test strcpy next because we need it to set up other tests. */
   it = "strcpy";
@@ -142,9 +135,9 @@ void first()
   (void) strcpy(one, "");
   equal(one, "", 7);		/* Boundary condition. */
 
-  (void) strcpy(one, "abcdef" + 1);	/* Unaligned tests. */
+  (void) strcpy(one, &"abcdef"[1]);	/* Unaligned tests. */
   equal(one, "bcdef", 8);
-  (void) strcpy(one + 1, "*xy" + 1);
+  (void) strcpy(one + 1, &"*xy"[1]);
   equal(one, "bxy", 9);
   equal(one + 4, "f", 10);
 
@@ -216,7 +209,7 @@ void first()
   (void) strcpy(one, "abcdefghij");	/* Unaligned tests. */
   (void) strcpy(one, "abcd");
   (void) strcpy(one, "abc");
-  (void) strncat(one, "de" + 1, 1);
+  (void) strncat(one, &"de"[1], 1);
   equal(one, "abce", 13);
   equal(one + 4, "", 14);
   equal(one + 5, "fghij", 15);
@@ -289,7 +282,7 @@ void first()
   check(strlen("") == 0, 1);	/* Empty. */
   check(strlen("a") == 1, 2);	/* Single char. */
   check(strlen("abcd") == 4, 3);/* Multiple chars. */
-  check(strlen("abcd" + 1) == 3, 4);	/* Unaligned test. */
+  check(strlen(&"abcd"[1]) == 3, 4);	/* Unaligned test. */
 
   /* Strchr */
   it = "strchr";
@@ -348,7 +341,7 @@ void first()
   check(rindex(one, '\0') == one, 8);	/* NUL in empty string. */
 }
 
-void second()
+void second(void)
 {
   /* Strpbrk - somewhat like strchr */
   it = "strpbrk";
@@ -478,15 +471,15 @@ void second()
   check(memcmp("abce", "abcd", 3) == 0, 7);	/* Count limited. */
   check(memcmp("abc", "def", 0) == 0, 8);	/* Zero count. */
 
-  check(memcmp("a" + 1, "a" + 1, 1) == 0, 9);	/* Unaligned tests. */
-  check(memcmp("abc" + 1, "bc", 2) == 0, 10);
-  check(memcmp("bc", "abc" + 1, 2) == 0, 11);
-  check(memcmp("abcd" + 1, "abce" + 1, 3) < 0, 12);
-  check(memcmp("abce" + 1, "abcd" + 1, 3) > 0, 13);
+  check(memcmp(&"a"[1], &"a"[1], 1) == 0, 9);	/* Unaligned tests. */
+  check(memcmp(&"abc"[1], "bc", 2) == 0, 10);
+  check(memcmp("bc", &"abc"[1], 2) == 0, 11);
+  check(memcmp(&"abcd"[1], &"abce"[1], 3) < 0, 12);
+  check(memcmp(&"abce"[1], &"abcd"[1], 3) > 0, 13);
 /*
-  check(memcmp("a\203" + 1, "a\003" + 1, 1) > 0, 14);
+  check(memcmp(&"a\203"[1], &"a\003"[1], 1) > 0, 14);
 */
-  check(memcmp("abcde" + 1, "abcdf" + 1, 3) == 0, 15);
+  check(memcmp(&"abcde"[1], &"abcdf"[1], 3) == 0, 15);
 
   /* Memchr */
   it = "memchr";
@@ -527,9 +520,9 @@ void second()
   (void) memcpy(one + 1, "\0\0\0\0\0", 1);
   equal(one, "a", 7);
   equal(one + 2, "cde", 8);
-  (void) memcpy(one + 1, "xyz" + 1, 2);
+  (void) memcpy(one + 1, &"xyz"[1], 2);
   equal(one, "ayzde", 9);
-  (void) memcpy(one + 1, "xyz" + 1, 3);
+  (void) memcpy(one + 1, &"xyz"[1], 3);
   equal(one, "ayz", 10);
 
   /* Memmove 
@@ -568,9 +561,9 @@ void second()
   (void) memmove(one + 1, "\0\0\0\0\0", 1);
   equal(one, "a", 10);
   equal(one + 2, "cde", 11);
-  (void) memmove(one + 1, "xyz" + 1, 2);
+  (void) memmove(one + 1, &"xyz"[1], 2);
   equal(one, "ayzde", 12);
-  (void) memmove(one + 1, "xyz" + 1, 3);
+  (void) memmove(one + 1, &"xyz"[1], 3);
   equal(one, "ayz", 13);
   (void) strcpy(one, "abcdefgh");
   (void) memmove(one + 2, one + 1, 8);
@@ -620,7 +613,10 @@ void second()
   check( (char *) memset(one + 1, 'x', 3) == one + 1, 1);   /* Return value. */
   equal(one, "axxxefgh", 2);	/* Basic test. */
 
-  (void) memset(one + 2, 'y', 0);
+  {
+	volatile size_t zero = 0;
+	(void) memset(one + 2, 'y', zero);
+  }
   equal(one, "axxxefgh", 3);	/* Zero-length set. */
 
   (void) memset(one + 5, 0, 1);
@@ -659,7 +655,10 @@ void second()
   equal(one + 4, "ef", 3);
 
   (void) strcpy(one, "abcdef");
-  bzero(one + 2, 0);
+  {
+	volatile size_t zero = 0;
+	bzero(one + 2, zero);
+  }
   equal(one, "abcdef", 4);	/* Zero-length copy. */
 
   /* Bcmp - somewhat like memcmp */

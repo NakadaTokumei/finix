@@ -1937,7 +1937,14 @@ struct encryptlist {
 
 static int
 	EncryptHelp(char *, char *);
-typedef int (*encrypthandler)(char *, char *);
+
+static int EncryptStart_cmd(char *s1, char *s2) { (void)s2; return EncryptStart(s1); }
+static int EncryptStop_cmd(char *s1, char *s2) { (void)s2; return EncryptStop(s1); }
+static int EncryptStartInput_cmd(char *s1, char *s2) { (void)s1; (void)s2; return EncryptStartInput(); }
+static int EncryptStopInput_cmd(char *s1, char *s2) { (void)s1; (void)s2; return EncryptStopInput(); }
+static int EncryptStartOutput_cmd(char *s1, char *s2) { (void)s1; (void)s2; return EncryptStartOutput(); }
+static int EncryptStopOutput_cmd(char *s1, char *s2) { (void)s1; (void)s2; return EncryptStopOutput(); }
+static int EncryptStatus_cmd(char *s1, char *s2) { (void)s1; (void)s2; return EncryptStatus(); }
 
 struct encryptlist EncryptList[] = {
     { "enable", "Enable encryption. ('encrypt enable ?' for more)",
@@ -1947,20 +1954,20 @@ struct encryptlist EncryptList[] = {
     { "type", "Set encryption type. ('encrypt type ?' for more)",
 						EncryptType, 0, 1, 1 },
     { "start", "Start encryption. ('encrypt start ?' for more)",
-				(encrypthandler) EncryptStart, 1, 0, 1 },
+				EncryptStart_cmd, 1, 0, 1 },
     { "stop", "Stop encryption. ('encrypt stop ?' for more)",
-				(encrypthandler) EncryptStop, 1, 0, 1 },
+				EncryptStop_cmd, 1, 0, 1 },
     { "input", "Start encrypting the input stream",
-				(encrypthandler) EncryptStartInput, 1, 0, 0 },
+				EncryptStartInput_cmd, 1, 0, 0 },
     { "-input", "Stop encrypting the input stream",
-				(encrypthandler) EncryptStopInput, 1, 0, 0 },
+				EncryptStopInput_cmd, 1, 0, 0 },
     { "output", "Start encrypting the output stream",
-				(encrypthandler) EncryptStartOutput, 1, 0, 0 },
+				EncryptStartOutput_cmd, 1, 0, 0 },
     { "-output", "Stop encrypting the output stream",
-				(encrypthandler) EncryptStopOutput, 1, 0, 0 },
+				EncryptStopOutput_cmd, 1, 0, 0 },
 
     { "status",       "Display current status of authentication information",
-				(encrypthandler) EncryptStatus,	0, 0, 0 },
+				EncryptStatus_cmd,	0, 0, 0 },
     { "help", 0,				 EncryptHelp,	0, 0, 0 },
     { "?",    "Print help information",		 EncryptHelp,	0, 0, 0 },
     { .name = 0 },
@@ -2782,9 +2789,9 @@ sourceroute(struct addrinfo *ai, char *arg, char **cpp, int *protop, int *optp)
 		 */
 		if (*cp == '!') {
 			cp++;
-			*lsrp++ = IPOPT_SSRR;
+			*lsrp++ = (char)IPOPT_SSRR;
 		} else
-			*lsrp++ = IPOPT_LSRR;
+			*lsrp++ = (char)IPOPT_LSRR;
 		if (*cp != '@')
 			return -1;
 		lsrp++;		/* skip over length, we'll fill it in later */

@@ -1,12 +1,20 @@
-#	$NetBSD: Makefile,v 1.7 2013/01/23 15:02:59 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMMCJIT
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/ExecutionEngine/MCJIT
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/ExecutionEngine/MCJIT
 
-SRCS+=	MCJIT.cpp \
-	SectionMemoryManager.cpp
+SRCS+= \
+	MCJIT.cpp
 
+# TableGen/generated deps from CMake: intrinsics_gen
+# LLVM LINK_COMPONENTS: Core ExecutionEngine Object RuntimeDyld Support Target
+
+.if defined(HOSTLIB)
+.include <bsd.hostlib.mk>
+.else
 .include <bsd.lib.mk>
+.endif

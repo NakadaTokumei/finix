@@ -27,6 +27,7 @@ __RCSID("$NetBSD: log.c,v 1.3 2014/01/26 21:43:45 christos Exp $");
 #include <errno.h>
 #include <fcntl.h>
 #include <limits.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -90,7 +91,7 @@ typedef struct {
     char    data[sizeof(u_char) /* type */ + sizeof(db_recno_t)];
     CHAR_T  str[1];
 } log_t;
-#define CHAR_T_OFFSET ((char *)(((log_t*)0)->str) - (char *)0)
+#define CHAR_T_OFFSET offsetof(log_t, str)
 
 /*
  * log_init --

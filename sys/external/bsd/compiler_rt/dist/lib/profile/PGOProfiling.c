@@ -55,7 +55,7 @@ void llvm_pgo_register_writeout_function(writeout_fn fn) {
   }
 }
 
-void llvm_pgo_writeout_files() {
+void llvm_pgo_writeout_files(void) {
   const char *OutputName = getenv("LLVM_PROFILE_FILE");
   if (OutputName == NULL || OutputName[0] == '\0')
     OutputName = "default.profdata";

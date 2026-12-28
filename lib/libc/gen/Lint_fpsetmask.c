@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 fp_except
-fpsetmask(m)
-	fp_except m;
+fpsetmask(fp_except m)
 {
 	fp_except rv = { 0 };
 

@@ -37,7 +37,7 @@ int test__fixunssfsi(float a, su_int expected)
 char assumption_2[sizeof(su_int)*CHAR_BIT == 32] = {0};
 char assumption_3[sizeof(float)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
     if (test__fixunssfsi(0.0F, 0))
         return 1;

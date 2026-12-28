@@ -27,12 +27,8 @@
  * PUBLIC:   __P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *));
  */
 int
-__vi_marker_recover(dbenv, dbtp, lsnp, op, info)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops op;
-	void *info;
+__vi_marker_recover(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp, db_recops op,
+        void *info)
 {
 	__vi_marker_args *argp;
 	int ret;
@@ -54,12 +50,8 @@ __vi_marker_recover(dbenv, dbtp, lsnp, op, info)
  * PUBLIC:   __P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *));
  */
 int
-__vi_cursor_recover(dbenv, dbtp, lsnp, op, info)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops op;
-	void *info;
+__vi_cursor_recover(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp, db_recops op,
+        void *info)
 {
 	__vi_cursor_args *argp;
 	int ret;
@@ -99,12 +91,8 @@ __vi_cursor_recover(dbenv, dbtp, lsnp, op, info)
  * PUBLIC:   __P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *));
  */
 int
-__vi_mark_recover(dbenv, dbtp, lsnp, op, info)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops op;
-	void *info;
+__vi_mark_recover(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp, db_recops op,
+        void *info)
 {
 	__vi_mark_args *argp;
 	int ret;
@@ -131,12 +119,8 @@ __vi_mark_recover(dbenv, dbtp, lsnp, op, info)
  * PUBLIC:   __P((DB_ENV *, DBT *, DB_LSN *, db_recops, void *));
  */
 int
-__vi_change_recover(dbenv, dbtp, lsnp, op, info)
-	DB_ENV *dbenv;
-	DBT *dbtp;
-	DB_LSN *lsnp;
-	db_recops op;
-	void *info;
+__vi_change_recover(DB_ENV *dbenv, DBT *dbtp, DB_LSN *lsnp, db_recops op,
+        void *info)
 {
 	__vi_change_args *argp;
 	int ret;

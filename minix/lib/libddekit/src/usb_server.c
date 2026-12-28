@@ -80,7 +80,7 @@ static void device_disconnect_callback(struct ddekit_usb_dev * dev);
 static int add_acl(int dev_id, unsigned interfaces, endpoint_t ep);
 static int del_acl(int dev_id, unsigned interaces, endpoint_t ep);
 static int handle_msg(message *msg);
-static void _ddekit_usb_thread();
+static void _ddekit_usb_thread(void * unused);
 static void device_connect_callback(struct ddekit_usb_dev * dev,
 	unsigned int interfaces);
 
@@ -122,7 +122,7 @@ static struct minix_usb_driver *find_driver(endpoint_t ep)
 /*****************************************************************************
  *         find_unused_driver                                                *
  ****************************************************************************/
-static struct minix_usb_driver *find_unused_driver() 
+static struct minix_usb_driver *find_unused_driver(void) 
 {
 	int i;
 	for (i = 0; i < MAX_DRIVERS; i++ ){
@@ -823,7 +823,7 @@ static int unbind_cb (struct devman_usb_bind_cb_data *data, endpoint_t ep)
 /*****************************************************************************
  *         ddekit_usb_server_init                                            *
  ****************************************************************************/
-void ddekit_usb_server_init()
+void ddekit_usb_server_init(void)
 {
 	int i;
 	/*

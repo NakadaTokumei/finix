@@ -189,7 +189,7 @@ yyerror(const char *msg)
 int yyparse(void);
 
 int
-pcap_parse()
+pcap_parse(void)
 {
 	return (yyparse());
 }

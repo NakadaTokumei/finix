@@ -1936,7 +1936,7 @@ extern const char *escaped_qstart, *escaped_qend;
 #define MARK_END_OF_PROLOG mark_prolog();
 
 #define YY_DECL \
-	int flexscan()
+	int flexscan(void)
 
 #define RETURNCHAR \
 	yylval = (unsigned char) yytext[0]; \
@@ -2205,10 +2205,11 @@ YY_DECL
 #endif
 
         /* Create the reject buffer large enough to save one state per allowed character. */
-        if ( ! (yy_state_buf) )
-            (yy_state_buf) = (yy_state_type *)yyalloc(YY_STATE_BUF_SIZE  );
-            if ( ! (yy_state_buf) )
-                YY_FATAL_ERROR( "out of dynamic memory in yylex()" );
+		if ( ! (yy_state_buf) ) {
+			(yy_state_buf) = (yy_state_type *)yyalloc(YY_STATE_BUF_SIZE  );
+			if ( ! (yy_state_buf) )
+				YY_FATAL_ERROR( "out of dynamic memory in yylex()" );
+		}
 
 		if ( ! (yy_start) )
 			(yy_start) = 1;	/* first start state */
@@ -3274,8 +3275,8 @@ nmstr[yyleng - 2 - end_is_ws] = '\0';  /* chop trailing brace */
 			else
 				{ /* push back name surrounded by ()'s */
 				int len = strlen( (char *) nmdefptr );
-                if (end_is_ws)
-                    unput(end_ch);
+				if (end_is_ws)
+					unput(end_ch);
 
 				if ( lex_compat || nmdefptr[0] == '^' ||
 				     (len > 0 && nmdefptr[len - 1] == '$')
@@ -4860,7 +4861,7 @@ void yyfree (void * ptr )
 
 #define YYTABLES_NAME "yytables"
 
-int yywrap()
+int yywrap(void)
 	{
 	if ( --num_input_files > 0 )
 		{
@@ -4874,8 +4875,7 @@ int yywrap()
 
 /* set_input_file - open the given file (if NULL, stdin) for scanning */
 
-void set_input_file( file )
-char *file;
+void set_input_file(char *file)
 	{
 	if ( file && strcmp( file, "-" ) )
 		{
@@ -4897,21 +4897,17 @@ char *file;
 
 /* Wrapper routines for accessing the scanner's malloc routines. */
 
-void *flex_alloc( size )
-size_t size;
+void *flex_alloc(size_t size)
 	{
 	return (void *) malloc( size );
 	}
 
-void *flex_realloc( ptr, size )
-void *ptr;
-size_t size;
+void *flex_realloc(void *ptr, size_t size)
 	{
 	return (void *) realloc( ptr, size );
 	}
 
-void flex_free( ptr )
-void *ptr;
+void flex_free(void *ptr)
 	{
 	if ( ptr )
 		free( ptr );

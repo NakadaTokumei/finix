@@ -691,7 +691,7 @@ test87b(void)
 
 	oldlen = sizeof(scn[0]);
 	if (sysctl(mib, 1, scn, &oldlen, NULL, 0) != -1) e(0);
-	if (errno != ENOMEM);
+	if (errno != ENOMEM) e(0);
 	if (oldlen <= sizeof(scn[0])) e(0);
 	if (oldlen % sizeof(scn[0])) e(0);
 

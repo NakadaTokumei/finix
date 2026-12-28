@@ -65337,7 +65337,7 @@ tu_int tests[][4] =
 
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CRT_HAS_128BIT
     const unsigned N = sizeof(tests) / sizeof(tests[0]);

@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 char *
-rindex(src, c)
-	const char *src;
-	int c;
+rindex(const char *src, int c)
 {
 	return (0);
 }

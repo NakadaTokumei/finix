@@ -591,7 +591,7 @@ lookup_init(struct lookup *resolve, char *path, int flags, struct vmnt **vmp, st
  *				get_name				     *
  *===========================================================================*/
 int
-get_name(struct vnode *dirp, struct vnode *entry, char ename[NAME_MAX + 1])
+get_name(struct vnode *dirp, struct vnode *entry, char *ename)
 {
 #define DIR_ENTRIES 8
 #define DIR_ENTRY_SIZE (sizeof(struct dirent) + NAME_MAX)
@@ -645,7 +645,7 @@ get_name(struct vnode *dirp, struct vnode *entry, char ename[NAME_MAX + 1])
  *				canonical_path				     *
  *===========================================================================*/
 int
-canonical_path(char orig_path[PATH_MAX], struct fproc *rfp)
+canonical_path(char *orig_path, struct fproc *rfp)
 {
 /* Find canonical path of a given path */
   int len = 0;

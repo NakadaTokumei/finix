@@ -3295,6 +3295,12 @@ static char *cmdline_option_value(int argc, char **argv, int i){
   return argv[i];
 }
 
+#ifdef SQLITE_ENABLE_VFSTRACE
+static int vfstrace_fputs(const char *z, void *p){
+  return fputs(z, (FILE *)p);
+}
+#endif
+
 int main(int argc, char **argv){
   char *zErrMsg = 0;
   struct callback_data data;
@@ -3373,7 +3379,7 @@ int main(int argc, char **argv){
          void *pOutArg,
          int makeDefault
       );
-      vfstrace_register("trace",0,(int(*)(const char*,void*))fputs,stderr,1);
+      vfstrace_register("trace",0,vfstrace_fputs,stderr,1);
 #endif
 #ifdef SQLITE_ENABLE_MULTIPLEX
     }else if( strcmp(z,"-multiplex")==0 ){

@@ -470,7 +470,7 @@ dst_hmac_md5_generate_key(DST_KEY *key, const int nothing)
  *	   related functions 
  */
 int
-dst_hmac_md5_init()
+dst_hmac_md5_init(void)
 {
 	if (dst_t_func[KEY_HMAC_MD5] != NULL)
 		return (1);
@@ -492,7 +492,7 @@ dst_hmac_md5_init()
 
 #else 
 int
-dst_hmac_md5_init(){
+dst_hmac_md5_init(void){
 	return (0);
 }
 #endif

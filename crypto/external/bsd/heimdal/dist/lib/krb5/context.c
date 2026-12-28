@@ -772,7 +772,7 @@ krb5_prepend_config_files_default(const char *filelist, char ***pfilenames)
  * SOFTWARE\MIT\Kerberos registry key under the value "config".
  */
 char *
-_krb5_get_default_config_config_files_from_registry()
+_krb5_get_default_config_config_files_from_registry(void)
 {
     static const char * KeyName = "Software\\MIT\\Kerberos";
     char *config_file = NULL;

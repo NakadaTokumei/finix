@@ -286,7 +286,7 @@ static int proc_state(struct prpsinfo *pp)
  * multiplied by some reasonable factor.
  * Assume current dir is _PATH_PROCFSPI
  */
-static int active_proc_count()
+static int active_proc_count(void)
 {
 	DIR	*dirp;
 	int	pcnt;
@@ -310,7 +310,7 @@ static int active_proc_count()
  *	array for storing per-process old CPU usage
  */
 void
-allocate_proc_tables()
+allocate_proc_tables(void)
 {
 	int	n_active = active_proc_count();
 

@@ -263,12 +263,12 @@ void both32(unsigned char *both, unsigned long i32)
 
 static int cmpf(const void *v1, const void *v2)
 {
-	struct node *n1, *n2;
+	const struct node *n1, *n2;
 	int i;
 	char f1[NAMELEN], f2[NAMELEN];
 
-	n1 = (struct node *) v1;
-	n2 = (struct node *) v2;
+	n1 = (const struct node *) v1;
+	n2 = (const struct node *) v2;
 	strcpy(f1, n1->name);
 	strcpy(f2, n2->name);
 	for(i = 0; i < strlen(f1); i++) f1[i] = toupper(f1[i]);
@@ -1079,7 +1079,7 @@ main(int argc, char *argv[])
 
 	/* volume descriptor set terminator */
 	memset(block, 0, sizeof(block));
-	block[0] = 255;
+	block[0] = (char)255;
 	block[1] =  67;
 	block[2] =  68;
 	block[3] =  48;

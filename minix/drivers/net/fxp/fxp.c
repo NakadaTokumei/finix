@@ -338,6 +338,8 @@ static int fxp_probe(fxp_t *fp, int skip)
 	else
 		printf("%s: unknown revision: 0x%x\n", netdriver_name(),
 		    rev);
+#else
+	(void)str;
 #endif
 
 	if (fp->fxp_type == FT_UNKNOWN)
@@ -494,8 +496,7 @@ static void fxp_init_hw(fxp_t *fp, netdriver_addr_t *addr,
 /*===========================================================================*
  *				fxp_init_buf				     *
  *===========================================================================*/
-static void fxp_init_buf(fp)
-fxp_t *fp;
+static void fxp_init_buf(fxp_t *fp)
 {
 	size_t rx_totbufsize, tx_totbufsize, tot_bufsize, alloc_bufsize;
 	char *alloc_buf;
@@ -597,8 +598,7 @@ fxp_t *fp;
 /*===========================================================================*
  *				fxp_reset_hw				     *
  *===========================================================================*/
-static void fxp_reset_hw(fp)
-fxp_t *fp;
+static void fxp_reset_hw(fxp_t *fp)
 {
 /* Inline the function in init? */
 	port_t port;
@@ -820,7 +820,6 @@ static void fxp_check_restart(fxp_t *fp)
 static ssize_t fxp_recv(struct netdriver_data *data, size_t max)
 {
 	int fxp_rx_head, fxp_rx_nbuf;
-	port_t port;
 	unsigned packlen;
 	u16_t rfd_status;
 	u16_t rfd_res;
@@ -828,8 +827,6 @@ static ssize_t fxp_recv(struct netdriver_data *data, size_t max)
 	struct rfd *rfdp, *prev_rfdp;
 
 	fp= fxp_state;
-
-	port= fp->fxp_base_port;
 
 	fxp_rx_head= fp->fxp_rx_head;
 	rfdp= &fp->fxp_rx_buf[fxp_rx_head];
@@ -895,8 +892,7 @@ static ssize_t fxp_recv(struct netdriver_data *data, size_t max)
 /*===========================================================================*
  *				fxp_do_conf				     *
  *===========================================================================*/
-static void fxp_do_conf(fp)
-fxp_t *fp;
+static void fxp_do_conf(fxp_t *fp)
 {
 	int r;
 	phys_bytes bus_addr;
@@ -928,11 +924,8 @@ fxp_t *fp;
 /*===========================================================================*
  *				fxp_cu_ptr_cmd				     *
  *===========================================================================*/
-static void fxp_cu_ptr_cmd(fp, cmd, bus_addr, check_idle)
-fxp_t *fp;
-int cmd;
-phys_bytes bus_addr;
-int check_idle;
+static void fxp_cu_ptr_cmd(fxp_t *fp, int cmd, phys_bytes bus_addr,
+        int check_idle)
 {
 	spin_t spin;
 	port_t port;
@@ -968,11 +961,8 @@ int check_idle;
 /*===========================================================================*
  *				fxp_ru_ptr_cmd				     *
  *===========================================================================*/
-static void fxp_ru_ptr_cmd(fp, cmd, bus_addr, check_idle)
-fxp_t *fp;
-int cmd;
-phys_bytes bus_addr;
-int check_idle;
+static void fxp_ru_ptr_cmd(fxp_t *fp, int cmd, phys_bytes bus_addr,
+        int check_idle)
 {
 	spin_t spin;
 	port_t port;
@@ -1005,8 +995,7 @@ int check_idle;
 /*===========================================================================*
  *				fxp_restart_ru				     *
  *===========================================================================*/
-static void fxp_restart_ru(fp)
-fxp_t *fp;
+static void fxp_restart_ru(fxp_t *fp)
 {
 	int i, fxp_rx_nbuf;
 	port_t port;
@@ -1378,6 +1367,10 @@ static void fxp_report_link(fxp_t *fp)
 
 #if VERBOSE
 	printf("OUI 0x%06x, Model 0x%02x, Revision 0x%x\n", oui, model, rev);
+#else
+	(void)oui;
+	(void)model;
+	(void)rev;
 #endif
 
 	if (mii_ctrl & (MII_CTRL_LB|MII_CTRL_PD|MII_CTRL_ISO))
@@ -1403,6 +1396,8 @@ static void fxp_report_link(fxp_t *fp)
 			printf("isolated");
 		}
 		printf("\n");
+#else
+		(void)f;
 #endif
 		return;
 	}
@@ -1549,6 +1544,13 @@ static void fxp_report_link(fxp_t *fp)
 		printf("\n");
 	}
 resspeed:
+#else
+	(void)mii_ana;
+	(void)mii_anlpa;
+	(void)mii_ane;
+	(void)mii_extstat;
+	(void)mii_ms_ctrl;
+	(void)mii_ms_status;
 #endif
 
 #if VERBOSE

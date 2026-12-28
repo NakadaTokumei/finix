@@ -2074,9 +2074,9 @@ abort_remote(FILE *din)
 	 * send IAC in urgent mode instead of DM because 4.3BSD places oob mark
 	 * after urgent byte rather than before as is protocol now
 	 */
-	buf[0] = IAC;
-	buf[1] = IP;
-	buf[2] = IAC;
+	buf[0] = (char)IAC;
+	buf[1] = (char)IP;
+	buf[2] = (char)IAC;
 	if (send(fileno(cout), buf, 3, MSG_OOB) != 3)
 		warn("Can't send abort message");
 	fprintf(cout, "%cABOR\r\n", DM);

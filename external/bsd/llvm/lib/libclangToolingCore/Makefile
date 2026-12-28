@@ -1,12 +1,15 @@
-#	$NetBSD: Makefile,v 1.1 2015/01/29 20:41:37 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangToolingCore
 
 .include <bsd.init.mk>
 
 .PATH: ${CLANG_SRCDIR}/lib/Tooling/Core
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/Tooling/Core
 
-SRCS+=	Replacement.cpp
+SRCS+= \
+	Diagnostic.cpp \
+	Replacement.cpp
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

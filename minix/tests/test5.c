@@ -41,9 +41,7 @@ void ex(void);
 
 volatile int childsigs, parsigs, alarms;
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0x7777;
 
@@ -64,7 +62,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test5a()
+void test5a(void)
 {
   int parpid, childpid, flag, *zp;
 
@@ -86,8 +84,7 @@ void test5a()
   if (signal(SIGUSR1, SIG_DFL) == SIG_ERR) e(5);
 }
 
-void parent(childpid)
-int childpid;
+void parent(int childpid)
 {
   int i, pid;
 
@@ -100,8 +97,7 @@ int childpid;
   if (i != 256 * 6) e(8);
 }
 
-void child(parpid)
-int parpid;
+void child(int parpid)
 {
 
   int i;
@@ -114,32 +110,28 @@ int parpid;
   exit(6);
 }
 
-void func1(s)
-int s;				/* for ANSI */
+void func1(int s)
 {
   if (signal(SIGHUP, func1) == SIG_ERR) e(10);
   childsigs++;
 }
 
-void func8(s)
-int s;
+void func8(int s)
 {
 }
 
-void func10(s)
-int s;				/* for ANSI */
+void func10(int s)
 {
   if (signal(SIGUSR1, func10) == SIG_ERR) e(11);
   parsigs++;
 }
 
-void func11(s)
-int s;				/* for ANSI */
+void func11(int s)
 {
   e(38);
 }
 
-void test5b()
+void test5b(void)
 {
   int cpid, n, pid;
 
@@ -166,7 +158,7 @@ void test5b()
   }
 }
 
-void test5c()
+void test5c(void)
 {
   int n, i, pid, wpid;
 
@@ -190,7 +182,7 @@ void test5c()
   }
 }
 
-void test5d()
+void test5d(void)
 {
 /* Test alarm */
 
@@ -206,7 +198,7 @@ void test5d()
   }
 }
 
-void test5e()
+void test5e(void)
 {
 /* When a signal knocks a processes out of WAITPID or PAUSE, it is supposed to
  * get EINTR as error status.  Check that.
@@ -229,7 +221,7 @@ void test5e()
   }
 }
 
-void test5f()
+void test5f(void)
 {
   int i, j, k, n;
 
@@ -260,7 +252,7 @@ void test5f()
   }
 }
 
-void test5g()
+void test5g(void)
 {
   int n;
 
@@ -272,13 +264,12 @@ void test5g()
   signal(SIGSEGV, SIG_DFL);
 }
 
-void funcalrm(s)
-int s;				/* for ANSI */
+void funcalrm(int s)
 {
   alarms++;
 }
 
-void test5h()
+void test5h(void)
 {
 /* When a signal knocks a processes out of PIPE, it is supposed to
  * get EINTR as error status.  Check that.
@@ -308,7 +299,7 @@ void test5h()
   }
 }
 
-void test5i()
+void test5i(void)
 {
   int fd[2], pid, buf[10], n;
 
@@ -333,7 +324,7 @@ void test5i()
   unlink("XXXxxxXXX");
 }
 
-void ex()
+void ex(void)
 {
   int e = errno;
   printf("Fork failed: %s (%d)\n", strerror(e), e);

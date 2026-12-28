@@ -423,7 +423,7 @@ color_content(short color, short *redp, short *greenp, short *bluep)
  *	Use terminal default colours instead of curses default colour.
   */
 int
-use_default_colors()
+use_default_colors(void)
 {
 #ifdef DEBUG
 	__CTRACE(__CTRACE_COLOR, "use_default_colors\n");

@@ -30,8 +30,7 @@ static void cause_sigalrm(int arg);
 /*===========================================================================*
  *				ticks_from_timeval			     *
  *===========================================================================*/
-static clock_t ticks_from_timeval(tv)
-struct timeval *tv;
+static clock_t ticks_from_timeval(struct timeval *tv)
 {
   clock_t ticks;
 
@@ -67,9 +66,7 @@ struct timeval *tv;
 /*===========================================================================*
  *				timeval_from_ticks			     *
  *===========================================================================*/
-static void timeval_from_ticks(tv, ticks)
-struct timeval *tv;
-clock_t ticks;
+static void timeval_from_ticks(struct timeval *tv, clock_t ticks)
 {
   tv->tv_sec = (long) (ticks / system_hz);
   tv->tv_usec = (long) ((ticks % system_hz) * US / system_hz);
@@ -296,9 +293,7 @@ set_realtimer(struct mproc *rmp, struct itimerval *value)
 /*===========================================================================*
  *				set_alarm				     *
  *===========================================================================*/
-void set_alarm(rmp, ticks)
-struct mproc *rmp;		/* process that wants the alarm */
-clock_t ticks;			/* how many ticks delay before the signal */
+void set_alarm(struct mproc *rmp, clock_t ticks)
 {
   if (ticks > 0) {
 	assert(ticks <= TMRDIFF_MAX);

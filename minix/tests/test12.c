@@ -17,7 +17,7 @@ int max_error = 2;
 
 int main(void);
 
-int main()
+int main(void)
 {
   register int i;
   int k;

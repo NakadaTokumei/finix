@@ -1,17 +1,19 @@
-#	$NetBSD: Makefile,v 1.1 2013/01/23 15:02:59 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMOption
-
-NOGCCERROR=	yes
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/Option
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/Option
 
-SRCS+=	ArgList.cpp  \
+SRCS+= \
 	Arg.cpp \
-	OptTable.cpp \
-	Option.cpp
+	ArgList.cpp \
+	Option.cpp \
+	OptTable.cpp
+
+# LLVM LINK_COMPONENTS: Support
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

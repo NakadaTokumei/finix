@@ -14,7 +14,7 @@ int errs;
 int main(int argc, char **argv);
 void crc(char *fname);
 #else
-void crc();
+void crc(char *fname);
 #endif
 
 int main(int argc, char **argv)

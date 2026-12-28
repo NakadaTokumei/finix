@@ -821,7 +821,7 @@ pgp_output_delete(pgp_output_t *output)
  \return 1 if OK; else 0
 */
 unsigned 
-pgp_calc_sesskey_checksum(pgp_pk_sesskey_t *sesskey, uint8_t cs[2])
+pgp_calc_sesskey_checksum(pgp_pk_sesskey_t *sesskey, uint8_t *cs)
 {
 	uint32_t   checksum = 0;
 	unsigned    i;

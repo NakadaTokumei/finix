@@ -1,20 +1,29 @@
-#	$NetBSD: Makefile,v 1.2 2011/08/02 17:12:39 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMMCParser
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/MC/MCParser
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/MC/MCParser
 
-SRCS+=	AsmLexer.cpp \
+SRCS+= \
+	AsmLexer.cpp \
 	AsmParser.cpp \
 	COFFAsmParser.cpp \
+	COFFMasmParser.cpp \
+	GOFFAsmParser.cpp \
 	DarwinAsmParser.cpp \
 	ELFAsmParser.cpp \
-	MCAsmLexer.cpp \
+	LFIAsmParser.cpp \
 	MCAsmParser.cpp \
 	MCAsmParserExtension.cpp \
-	MCTargetAsmParser.cpp
+	MCTargetAsmParser.cpp \
+	MasmParser.cpp \
+	WasmAsmParser.cpp \
+	XCOFFAsmParser.cpp
+
+# LLVM LINK_COMPONENTS: MC Support TargetParser
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

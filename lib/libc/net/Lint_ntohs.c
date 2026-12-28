@@ -10,8 +10,7 @@
 
 /*ARGSUSED*//*NOSTRICT*/
 uint16_t
-ntohs(net16)
-	uint16_t net16;
+ntohs(uint16_t net16)
 {
 	return (0);
 }

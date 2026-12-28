@@ -4416,7 +4416,7 @@ PUBLIC void st_cleanup(st_init_info_t *info)
 /*===========================================================================*
  *                         do_st_before_receive                              *
  *===========================================================================*/
-PUBLIC void do_st_before_receive()
+PUBLIC void do_st_before_receive(void)
 {
 /* Handle State transfer before receive events. */
   int num_violations;
@@ -4443,7 +4443,7 @@ PUBLIC void do_st_before_receive()
 /*===========================================================================*
  *                st_state_checking_before_receive_is_enabled                *
  *===========================================================================*/
-PUBLIC int st_state_checking_before_receive_is_enabled()
+PUBLIC int st_state_checking_before_receive_is_enabled(void)
 {
     return __st_before_receive_enabled;
 }
@@ -4505,7 +4505,7 @@ PRIVATE int st_cb_state_checking_wrapper(_magic_selement_t* selement,
 /*===========================================================================*
  *                         st_do_state_checking                              *
  *===========================================================================*/
-PUBLIC int st_do_state_checking()
+PUBLIC int st_do_state_checking(void)
 {
     int num_violations = 0;
     magic_sentries_analyze(ST_SEL_ANALYZE_FLAGS,
@@ -4550,7 +4550,7 @@ PUBLIC int st_cb_state_checking_panic(_magic_selement_t* selement,
 /*===========================================================================*
  *                         st_do_state_cleanup                               *
  *===========================================================================*/
-PUBLIC int st_do_state_cleanup()
+PUBLIC int st_do_state_cleanup(void)
 {
     return st_cbs.st_cb_state_cleanup();
 }
@@ -4558,7 +4558,7 @@ PUBLIC int st_do_state_cleanup()
 /*===========================================================================*
  *                         st_cb_state_cleanup_null                          *
  *===========================================================================*/
-PUBLIC int st_cb_state_cleanup_null() {
+PUBLIC int st_cb_state_cleanup_null(void) {
     return OK;
 }
 

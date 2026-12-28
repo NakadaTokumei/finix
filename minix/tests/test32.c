@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
 
 #define BUF_SIZE 1024
 
-void test32a()
+void test32a(void)
 {				/* Test normal operation. */
   struct stat st1, st2;
   int fd1, fd2;
@@ -156,7 +156,7 @@ void test32a()
   if (close(fd2) != 0) e(53);
 }
 
-void test32b()
+void test32b(void)
 {
   char MaxPath2[PATH_MAX];	/* Same for path */
   char MaxName2[NAME_MAX + 1];	/* Name of maximum length */
@@ -223,7 +223,7 @@ void test32b()
 
 }
 
-void test32c()
+void test32c(void)
 {				/* Test behavior under error contitions. */
   struct stat st1;
   int stat_loc;
@@ -309,7 +309,7 @@ void test32c()
   }
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 void *
-sbrk(incr)
-	intptr_t incr;
+sbrk(intptr_t incr)
 {
 	return (0);
 }

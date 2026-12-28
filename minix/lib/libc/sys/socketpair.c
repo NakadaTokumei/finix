@@ -40,7 +40,7 @@ __socketpair(int domain, int type, int protocol, int sv[2])
 }
 
 int
-socketpair(int domain, int type, int protocol, int sv[2])
+socketpair(int domain, int type, int protocol, int *sv)
 {
 	int r;
 

@@ -71,7 +71,7 @@ static POSITION mbc_pos;
  * Initialize from environment variables.
  */
 	public void
-init_line()
+init_line(void)
 {
 	end_ansi_chars = lgetenv("LESSANSIENDCHARS");
 	if (end_ansi_chars == NULL || *end_ansi_chars == '\0')
@@ -90,7 +90,7 @@ init_line()
  * Expand the line buffer.
  */
 	static int
-expand_linebuf()
+expand_linebuf(void)
 {
 	/* Double the size of the line buffer. */
 	int new_size = size_linebuf * 2;
@@ -148,7 +148,7 @@ is_ascii_char(ch)
  * Rewind the line buffer.
  */
 	public void
-prewind()
+prewind(void)
 {
 	curr = 0;
 	column = 0;
@@ -356,7 +356,7 @@ pshift(shift)
  *
  */
 	public void
-pshift_all()
+pshift_all(void)
 {
 	pshift(column);
 }
@@ -480,7 +480,7 @@ pwidth(ch, a, prev_ch)
  * Return 1 if one is found.
  */
 	static int
-backc()
+backc(void)
 {
 	LWCHAR prev_ch;
 	char *p = linebuf + curr;
@@ -508,7 +508,7 @@ backc()
  * Are we currently within a recognized ANSI escape sequence?
  */
 	static int
-in_ansi_esc_seq()
+in_ansi_esc_seq(void)
 {
 	char *p;
 
@@ -978,7 +978,7 @@ do_append(ch, rep, pos)
  *
  */
 	public int
-pflushmbc()
+pflushmbc(void)
 {
 	int r = 0;
 
@@ -1119,7 +1119,7 @@ gline(i, ap)
  * Indicate that there is no current line.
  */
 	public void
-null_line()
+null_line(void)
 {
 	is_null_line = 1;
 	cshift = 0;

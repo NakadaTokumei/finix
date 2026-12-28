@@ -1483,7 +1483,7 @@ int load_config(BIO *err, CONF *cnf)
     return 1;
 }
 
-char *make_config_name()
+char *make_config_name(void)
 {
     const char *t = X509_get_default_cert_area();
     size_t len;

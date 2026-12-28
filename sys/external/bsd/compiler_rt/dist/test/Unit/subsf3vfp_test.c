@@ -30,7 +30,7 @@ int test__subsf3vfp(float a, float b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__subsf3vfp(1.0, 1.0))

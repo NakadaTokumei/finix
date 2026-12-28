@@ -1215,7 +1215,7 @@ nextline:
  * Allocate an export list element
  */
 static struct exportlist *
-get_exp()
+get_exp(void)
 {
 	struct exportlist *ep;
 
@@ -1228,7 +1228,7 @@ get_exp()
  * Allocate a group list element
  */
 static struct grouplist *
-get_grp()
+get_grp(void)
 {
 	struct grouplist *gp;
 
@@ -1902,7 +1902,7 @@ free_host(hp)
 }
 
 static struct hostlist *
-get_ht()
+get_ht(void)
 {
 	struct hostlist *hp;
 
@@ -2248,7 +2248,7 @@ parsecred(namelist, cr)
  * Routines that maintain the remote mounttab
  */
 static void
-get_mountlist()
+get_mountlist(void)
 {
 	struct mountlist *mlp, **mlpp;
 	char *host, *dirp, *cp;

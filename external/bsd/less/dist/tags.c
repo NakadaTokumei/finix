@@ -46,10 +46,10 @@ enum {
 
 static enum tag_result findctag();
 static enum tag_result findgtag();
-static char *nextgtag();
-static char *prevgtag();
-static POSITION ctagsearch();
-static POSITION gtagsearch();
+static char *nextgtag(void);
+static char *prevgtag(void);
+static POSITION ctagsearch(void);
+static POSITION gtagsearch(void);
 static int getentry();
 
 /*
@@ -89,7 +89,7 @@ static struct tag *curtag;
  * Delete tag structures.
  */
 	public void
-cleantags()
+cleantags(void)
 {
 	register struct tag *tp;
 
@@ -139,7 +139,7 @@ maketagent(name, file, linenum, pattern, endline)
  * Get tag mode.
  */
 	public int
-gettagtype()
+gettagtype(void)
 {
 	int f;
 
@@ -201,7 +201,7 @@ findtag(tag)
  * Search for a tag.
  */
 	public POSITION
-tagsearch()
+tagsearch(void)
 {
 	if (curtag == NULL)
 		return (NULL_POSITION);  /* No gtags loaded! */
@@ -243,7 +243,7 @@ prevtag(n)
  * Return the total number of tags.
  */
 	public int
-ntags()
+ntags(void)
 {
 	return total;
 }
@@ -252,7 +252,7 @@ ntags()
  * Return the sequence number of current tag.
  */
 	public int
-curr_tag()
+curr_tag(void)
 {
 	return curseq;
 }
@@ -378,7 +378,7 @@ findctag(tag)
  * Edit current tagged file.
  */
 	public int
-edit_tagfile()
+edit_tagfile(void)
 {
 	if (curtag == NULL)
 		return (1);
@@ -395,7 +395,7 @@ edit_tagfile()
  *	parentheses (which are almost always found in a tag).
  */
 	static POSITION
-ctagsearch()
+ctagsearch(void)
 {
 	POSITION pos, linepos;
 	LINENUM linenum;
@@ -606,7 +606,7 @@ static int circular = 0;	/* 1: circular tag structure */
  * appropriate tag.
  */
 	static char *
-nextgtag()
+nextgtag(void)
 {
 	struct tag *tp;
 
@@ -636,7 +636,7 @@ nextgtag()
  * at the appropriate tag.
  */
 	static char *
-prevgtag()
+prevgtag(void)
 {
 	struct tag *tp;
 
@@ -666,7 +666,7 @@ prevgtag()
  * if it was unable to position at the tag, 0 if successful.
  */
 	static POSITION
-gtagsearch()
+gtagsearch(void)
 {
 	if (curtag == NULL)
 		return (NULL_POSITION);  /* No gtags loaded! */

@@ -5,8 +5,7 @@
 
 /*ARGSUSED*/
 u_int64_t
-bswap64(b64)
-	u_int64_t b64;
+bswap64(u_int64_t b64)
 {
 	return 0;
 }

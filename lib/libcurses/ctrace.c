@@ -56,7 +56,7 @@ static int tracemask;	/* Areas of trace output we want. */
 static int init_done = 0;
 
 void
-__CTRACE_init()
+__CTRACE_init(void)
 {
 	char *tf, *tm;
 

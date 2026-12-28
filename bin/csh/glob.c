@@ -897,7 +897,7 @@ Gcat(Char *s1, Char *s2)
 
 #ifdef FILEC
 int
-sortscmp(const ptr_t a, const ptr_t b)
+sortscmp(const void *a, const void *b)
 {
 #if defined(NLS) && !defined(NOSTRCOLL)
     char buf[2048];
@@ -908,16 +908,16 @@ sortscmp(const ptr_t a, const ptr_t b)
     if (!b)
 	return (-1);
 
-    if (!*(Char **)a)			/* check for NULL */
-	return (*(Char **)b ? 1 : 0);
-    if (!*(Char **)b)
+    if (!*(Char * const *)a)			/* check for NULL */
+	return (*(Char * const *)b ? 1 : 0);
+    if (!*(Char * const *)b)
 	return (-1);
 
 #if defined(NLS) && !defined(NOSTRCOLL)
-    (void)strcpy(buf, short2str(*(Char **)a));
-    return ((int)strcoll(buf, short2str(*(Char **)b)));
+    (void)strcpy(buf, short2str(*(Char * const *)a));
+    return ((int)strcoll(buf, short2str(*(Char * const *)b)));
 #else
-    return ((int)Strcmp(*(Char **)a, *(Char **)b));
+    return ((int)Strcmp(*(Char * const *)a, *(Char * const *)b));
 #endif
 }
 #endif /* FILEC */

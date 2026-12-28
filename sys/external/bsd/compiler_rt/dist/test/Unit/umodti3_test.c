@@ -43,7 +43,7 @@ int test__umodti3(tu_int a, tu_int b, tu_int expected_r)
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__umodti3(0, 1, 0))

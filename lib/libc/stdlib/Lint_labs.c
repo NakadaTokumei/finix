@@ -9,8 +9,7 @@
 
 /*ARGSUSED*/
 long
-labs(j)
-	long j;
+labs(long j)
 {
 	return (0);
 }

@@ -191,7 +191,7 @@ struct handle  {
 };
 
 static struct handle handle;
-void getptable();
+void getptable(struct prpsinfo *baseptr);
 
 /*
  * Structure for keeping track of CPU times from last time around
@@ -209,8 +209,7 @@ static struct oldproc *oldbase;
 #define HASH(x) ((x << 1) % oldprocs)
 #define PRPSINFOSIZE (sizeof(struct prpsinfo))
 
-int machine_init(statics)
-     struct statics *statics;
+int machine_init(struct statics *statics)
 {
   struct oldproc *op, *endbase;
 
@@ -283,9 +282,7 @@ int machine_init(statics)
   return(0);
 }
 
-char *format_header(uname_field)
-     register char *uname_field;
-
+char *format_header(register char *uname_field)
 {
   register char *ptr;
 
@@ -297,9 +294,7 @@ char *format_header(uname_field)
   return(header);
 }
 
-void get_system_info(si)
-     struct system_info *si;
-
+void get_system_info(struct system_info *si)
 {
   register int i;
   int avenrun[3];
@@ -362,10 +357,8 @@ void get_system_info(si)
   return;
 }
 
-caddr_t get_process_info(si, sel, x)
-     struct system_info *si;
-     struct process_select *sel;
-     int x;
+caddr_t get_process_info(struct system_info *si, struct process_select *sel,
+        int x)
 {
   register int i;
   register int total_procs;
@@ -429,10 +422,7 @@ caddr_t get_process_info(si, sel, x)
   return((caddr_t)&handle);
 }
 
-char *format_next_process(handle, get_userid)
-     caddr_t handle;
-     char *(*get_userid)();
-
+char *format_next_process(caddr_t handle, char *(*get_userid)())
 {
   register struct prpsinfo *pp;
   struct handle *hp;
@@ -486,12 +476,7 @@ char *format_next_process(handle, get_userid)
  *
  */
 
-int getkval(offset, ptr, size, refstr)
-     off_t offset;
-     int *ptr;
-     int size;
-     char *refstr;
-
+int getkval(off_t offset, int *ptr, int size, char *refstr)
 {
   if (lseek(kmem, offset, SEEK_SET) == -1) {
     if (*refstr == '!')
@@ -536,9 +521,7 @@ unsigned char sorted_state[] =
   1				/* being swapped (WAIT)	*/
 };
 
-int proc_compare (pp1, pp2)
-     void *pp1;
-     void *pp2;
+int proc_compare(void *pp1, void *pp2)
 {
   register struct prpsinfo *p1;
   register struct prpsinfo *p2;
@@ -570,8 +553,7 @@ int proc_compare (pp1, pp2)
 }
 
 /* return the owner of the specified process. */
-int proc_owner (pid)
-     int pid;
+int proc_owner(int pid)
 {
   register struct prpsinfo *p;
   int i;
@@ -590,9 +572,7 @@ int proc_owner (pid)
  *		number of symbols NOT found.
  */
 
-int check_nlist(nlst)
-     register struct nlist *nlst;
-
+int check_nlist(register struct nlist *nlst)
 {
   register int i;
 
@@ -613,8 +593,7 @@ int check_nlist(nlst)
 }
 
 /* get process table */
-void getptable (baseptr)
-     struct prpsinfo *baseptr;
+void getptable(struct prpsinfo *baseptr)
 {
   struct prpsinfo *currproc;	/* pointer to current proc structure	*/
   int numprocs = 0;

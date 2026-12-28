@@ -944,9 +944,9 @@ get_fort(void)
 					    "    skip \"%s\", %d%% (choice = %d)\n",
 					    fp->name, fp->percent, choice));
 			}
-			DPRINTF(1, (stderr,
-				    "using \"%s\", %d%% (choice = %d)\n",
-				    fp->name, fp->percent, choice));
+		DPRINTF(1, (stderr,
+			    "using \"%s\", %d%% (choice = %d)\n",
+			    fp->name, fp->percent, choice));
 	}
 	if (fp->percent != NO_PROB)
 		get_tbl(fp);

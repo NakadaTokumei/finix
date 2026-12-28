@@ -82,7 +82,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test34a()
+void test34a(void)
 {				/* Test normal operation. */
   time_t time1, time2;
   mode_t mod;
@@ -269,7 +269,7 @@ void test34a()
   System("rm -rf ../DIR_34/*");
 }
 
-void test34b()
+void test34b(void)
 {
   time_t time1, time2;
   mode_t mod;
@@ -383,7 +383,7 @@ void test34b()
   System("rm -rf ../DIR_34/*");
 }
 
-void test34c()
+void test34c(void)
 {
   struct stat st;
   uid_t uid, uid2;
@@ -540,7 +540,7 @@ void test34c()
   System("rm -rf ../DIR_34/*");
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;
@@ -572,9 +572,7 @@ void makelongnames()
  * <user_name>:<passwd>:<uid>:<gid>:<other_stuff>
  * If no uids and gids can be found, it will only return 0 ids.
  */
-void getids(r_uid, r_gid)
-uid_t * r_uid;
-gid_t * r_gid;
+void getids(uid_t *r_uid, gid_t *r_gid)
 {
   char line[N];
   unsigned char *p;

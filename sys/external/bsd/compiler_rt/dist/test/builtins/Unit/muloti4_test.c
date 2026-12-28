@@ -65,7 +65,7 @@ int test__muloti4(ti_int a, ti_int b, ti_int expected, int expected_overflow)
 
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CRT_HAS_128BIT
     if (test__muloti4(0, 0, 0, 0))

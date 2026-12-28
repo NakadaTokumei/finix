@@ -50,6 +50,7 @@ __RCSID("$NetBSD: mkdep.c,v 1.44 2015/06/16 22:54:10 christos Exp $");
 #include <locale.h>
 #include <paths.h>
 #include <stdio.h>
+#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
@@ -85,7 +86,7 @@ static size_t write_optional(int, opt_t *, size_t);
 static inline void *
 deconst(const void *p)
 {
-	return (const char *)p - (const char *)0 + (char *)0;
+	return (void *)(uintptr_t)p;
 }
 
 __dead static void

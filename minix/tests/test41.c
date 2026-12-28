@@ -67,9 +67,7 @@ static long system_hz;
 static int sigs[] = { SIGALRM, SIGVTALRM, SIGPROF };
 static const char *names[] = { "REAL", "VIRTUAL", "PROF" };
 
-int main(argc, argv)
-int argc;
-char **argv;
+int main(int argc, char **argv)
 {
   int i, m = 0xFFFF, n = 0xF;
   char cp_cmd[NAME_MAX+10];
@@ -102,9 +100,7 @@ char **argv;
   return(-1);			/* impossible */
 }
 
-void test(m, t)
-int m;
-int t;
+void test(int m, int t)
 {
   timer = t;
 
@@ -119,7 +115,7 @@ int t;
 }
 
 /* test invalid and unsupported 'which' values */
-void test_which()
+void test_which(void)
 {
   struct itimerval it;
 
@@ -131,7 +127,7 @@ void test_which()
 }
 
 /* test if we get back what we set */
-void test_getset()
+void test_getset(void)
 {
   struct itimerval it, oit;
 
@@ -164,7 +160,7 @@ void test_getset()
 }
 
 /* test negative/large values */
-void test_neglarge()
+void test_neglarge(void)
 {
   struct itimerval it;
 
@@ -199,7 +195,7 @@ void test_neglarge()
 }
 
 /* setitimer with a zero timer has to set the interval to zero as well */
-void test_zero()
+void test_zero(void)
 {
   struct itimerval it;
 
@@ -216,7 +212,7 @@ void test_zero()
 }
 
 /* test actual timer functioning */
-void test_timer()
+void test_timer(void)
 {
   struct itimerval it;
 
@@ -352,7 +348,7 @@ void test_exec(void) {
 }
 
 /* procedure of the exec()'ed process */
-int do_check()
+int do_check(void)
 {
   struct itimerval it;
 
@@ -364,8 +360,7 @@ int do_check()
   return(83);
 }
 
-void busy_wait(secs)
-int secs;
+void busy_wait(int secs)
 {
   time_t now, exp;
   int i;
@@ -379,8 +374,7 @@ int secs;
   }
 }
 
-void got_alarm(sig)
-int sig;
+void got_alarm(int sig)
 {
   if (sig != sigs[timer]) my_e(1001);
 

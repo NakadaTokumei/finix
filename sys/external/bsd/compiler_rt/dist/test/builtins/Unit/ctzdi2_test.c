@@ -30,7 +30,7 @@ int test__ctzdi2(di_int a, si_int expected)
 
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 
-int main()
+int main(void)
 {
 //    if (test__ctzdi2(0x00000000, N))  // undefined
 //        return 1;

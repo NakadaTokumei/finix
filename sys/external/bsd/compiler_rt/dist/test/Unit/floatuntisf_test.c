@@ -45,7 +45,7 @@ char assumption_3[sizeof(float)*CHAR_BIT == 32] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__floatuntisf(0, 0.0F))

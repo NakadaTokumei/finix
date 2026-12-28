@@ -49,7 +49,7 @@ static int get_different_scheduler(void);
 static int get_different_priority(void);
 
 static int
-get_different_scheduler()
+get_different_scheduler(void)
 {
 	int scheduler, max, min, new;
 
@@ -68,7 +68,7 @@ get_different_scheduler()
 }
 
 static int
-get_different_priority()
+get_different_priority(void)
 {
 	int scheduler, max, min, new, priority;
 	struct sched_param param;

@@ -28,7 +28,7 @@ RELOC(db_strerror,char *,(a),(int),int a;)
 	    goto error;
 
 static void 
-relocate()
+relocate(void)
 {
 	void *handle = dlopen(_PATH_DB3, RTLD_LAZY);
 

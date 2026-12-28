@@ -1748,7 +1748,6 @@ int _putch(int c)
 void get_term(void)
 {
   static char termbuf[50];
-  extern char *tgetstr(), *getenv();
   char *loc = termbuf;
   char entry[2048];
 

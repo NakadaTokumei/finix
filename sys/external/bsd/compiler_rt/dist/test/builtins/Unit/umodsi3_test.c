@@ -163,7 +163,7 @@ su_int tests[][4] =
 {0xFFFFFFFF, 0xFFFFFFFF, 0x00000000}
 };
 
-int main()
+int main(void)
 {
     const unsigned N = sizeof(tests) / sizeof(tests[0]);
     unsigned i;

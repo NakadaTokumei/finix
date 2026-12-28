@@ -2003,7 +2003,7 @@ rl_callback_read_char(void)
 			wbuf[count] = '\0';
 		} else
 			wbuf = NULL;
-		(*(void (*)(const char *))rl_linefunc)(wbuf);
+		(*rl_linefunc)(wbuf);
 		el_set(e, EL_UNBUFFERED, 1);
 	}
 }
@@ -2170,6 +2170,12 @@ rl_set_screen_size(int rows, int cols)
 	el_set(e, EL_SETTC, "co", buf, NULL);
 }
 
+static int
+_el_rl_qsort_string_compare(const void *a, const void *b)
+{
+	return strcmp(*(const char * const *)a, *(const char * const *)b);
+}
+
 char **
 rl_completion_matches(const char *str, rl_compentry_func_t *fun)
 {
@@ -2200,7 +2206,7 @@ rl_completion_matches(const char *str, rl_compentry_func_t *fun)
 		return list;
 	}
 	qsort(&list[1], len - 1, sizeof(*list),
-	    (int (*)(const void *, const void *)) strcmp);
+	    _el_rl_qsort_string_compare);
 	min = SIZE_T_MAX;
 	for (i = 1, a = list[i]; i < len - 1; i++, a = b) {
 		b = list[i + 1];

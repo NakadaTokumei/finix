@@ -97,7 +97,7 @@ void cache_sanitycheck_internal(void)
 		for(cp = cache_hash_bydev[h]; cp; cp = cp->hash_next_dev) {
 			assert(cp->dev != NO_DEV);
 			assert(h == makehash(cp->dev, cp->dev_offset));
-			assert(cp == find_cached_page_bydev(cp->dev, cp->dev_offset, cp->ino, cp->ino_offset));
+			assert(cp == find_cached_page_bydev(cp->dev, cp->dev_offset, cp->ino, cp->ino_offset, 0));
 			if(cp->ino != VMC_NO_INODE) withino++;
 			bydev_total++;
 			n++;

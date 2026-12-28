@@ -1,133 +1,259 @@
-#	$NetBSD: Makefile,v 1.30 2015/01/29 20:41:35 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMCodeGen
 
 .include <bsd.init.mk>
 
-.PATH: ${LLVM_SRCDIR}/lib/CodeGen
+.PATH: \
+	${LLVM_SRCDIR}/lib/CodeGen \
+	${LLVM_SRCDIR}/lib/CodeGen/LiveDebugValues
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/CodeGen
 
-SRCS+=	AggressiveAntiDepBreaker.cpp \
+SRCS+= \
+	AggressiveAntiDepBreaker.cpp \
 	AllocationOrder.cpp \
 	Analysis.cpp \
+	AssignmentTrackingAnalysis.cpp \
 	AtomicExpandPass.cpp \
 	BasicTargetTransformInfo.cpp \
 	BranchFolding.cpp \
+	BranchRelaxation.cpp \
+	BreakFalseDeps.cpp \
+	BasicBlockSections.cpp \
+	BasicBlockPathCloning.cpp \
+	BasicBlockSectionsProfileReader.cpp \
+	BasicBlockMatchingAndInference.cpp \
 	CalcSpillWeights.cpp \
 	CallingConvLower.cpp \
+	CFGuardLongjmp.cpp \
+	CFIFixup.cpp \
+	CFIInstrInserter.cpp \
 	CodeGen.cpp \
+	CodeGenCommonISel.cpp \
 	CodeGenPrepare.cpp \
+	CommandFlags.cpp \
+	ComplexDeinterleavingPass.cpp \
 	CriticalAntiDepBreaker.cpp \
-	DFAPacketizer.cpp \
 	DeadMachineInstructionElim.cpp \
+	DetectDeadLanes.cpp \
+	DFAPacketizer.cpp \
+	DroppedVariableStatsMIR.cpp \
 	DwarfEHPrepare.cpp \
 	EarlyIfConversion.cpp \
 	EdgeBundles.cpp \
-	ErlangGC.cpp \
-	ExecutionDepsFix.cpp \
-	ExpandISelPseudos.cpp \
+	EHContGuardTargets.cpp \
+	ExecutionDomainFix.cpp \
+	ExpandIRInsts.cpp \
 	ExpandPostRAPseudos.cpp \
-	ForwardControlFlowIntegrity.cpp \
+	ExpandReductions.cpp \
+	ExpandVectorPredication.cpp \
+	FaultMaps.cpp \
+	FEntryInserter.cpp \
+	FinalizeISel.cpp \
+	FixupStatepointCallerSaved.cpp \
+	FuncletLayout.cpp \
+	MachineFunctionAnalysis.cpp \
 	GCMetadata.cpp \
 	GCMetadataPrinter.cpp \
-	GCStrategy.cpp \
+	GCRootLowering.cpp \
 	GlobalMerge.cpp \
+	GlobalMergeFunctions.cpp \
+	HardwareLoops.cpp \
 	IfConversion.cpp \
+	ImplicitNullChecks.cpp \
+	IndirectBrExpandPass.cpp \
+	InitUndef.cpp \
+	InlineAsmPrepare.cpp \
 	InlineSpiller.cpp \
+	InsertCodePrefetch.cpp \
 	InterferenceCache.cpp \
+	InterleavedAccessPass.cpp \
+	InterleavedLoadCombinePass.cpp \
 	IntrinsicLowering.cpp \
-	JumpInstrTables.cpp \
-	LLVMTargetMachine.cpp \
+	JMCInstrumenter.cpp \
+	KCFI.cpp \
 	LatencyPriorityQueue.cpp \
+	LazyMachineBlockFrequencyInfo.cpp \
 	LexicalScopes.cpp \
+	LibcallLoweringInfo.cpp \
 	LiveDebugVariables.cpp \
+	LiveIntervals.cpp \
 	LiveInterval.cpp \
-	LiveIntervalAnalysis.cpp \
 	LiveIntervalUnion.cpp \
 	LivePhysRegs.cpp \
 	LiveRangeCalc.cpp \
+	LiveIntervalCalc.cpp \
 	LiveRangeEdit.cpp \
+	LiveRangeShrink.cpp \
 	LiveRegMatrix.cpp \
-	LiveStackAnalysis.cpp \
+	LiveRegUnits.cpp \
+	LiveStacks.cpp \
 	LiveVariables.cpp \
+	CodeGenTargetMachineImpl.cpp \
 	LocalStackSlotAllocation.cpp \
+	LoopTraversal.cpp \
+	LowLevelTypeUtils.cpp \
+	LowerEmuTLS.cpp \
 	MachineBasicBlock.cpp \
-	MachineBranchProbabilityInfo.cpp \
 	MachineBlockFrequencyInfo.cpp \
+	MachineBlockHashInfo.cpp \
 	MachineBlockPlacement.cpp \
+	MachineBranchProbabilityInfo.cpp \
+	MachineCFGPrinter.cpp \
+	MachineCombiner.cpp \
+	MachineConvergenceVerifier.cpp \
 	MachineCopyPropagation.cpp \
 	MachineCSE.cpp \
-	MachineCombiner.cpp \
+	MachineCheckDebugify.cpp \
+	MachineCycleAnalysis.cpp \
+	MachineDebugify.cpp \
+	MachineDomTreeUpdater.cpp \
 	MachineDominanceFrontier.cpp \
 	MachineDominators.cpp \
+	MachineFrameInfo.cpp \
 	MachineFunction.cpp \
-	MachineFunctionAnalysis.cpp \
 	MachineFunctionPass.cpp \
 	MachineFunctionPrinterPass.cpp \
-	MachineInstr.cpp \
+	MachineFunctionSplitter.cpp \
+	MachineIDFSSAUpdater.cpp \
 	MachineInstrBundle.cpp \
+	MachineInstr.cpp \
+	MachineLateInstrsCleanup.cpp \
 	MachineLICM.cpp \
 	MachineLoopInfo.cpp \
+	MachineLoopUtils.cpp \
 	MachineModuleInfo.cpp \
 	MachineModuleInfoImpls.cpp \
-	MachinePassRegistry.cpp \
+	MachineModuleSlotTracker.cpp \
+	MachineOperand.cpp \
+	MachineOptimizationRemarkEmitter.cpp \
+	MachineOutliner.cpp \
+	MachinePassManager.cpp \
+	MachinePipeliner.cpp \
 	MachinePostDominators.cpp \
 	MachineRegionInfo.cpp \
 	MachineRegisterInfo.cpp \
-	MachineSSAUpdater.cpp \
 	MachineScheduler.cpp \
 	MachineSink.cpp \
+	MachineSizeOpts.cpp \
+	MachineSSAContext.cpp \
+	MachineSSAUpdater.cpp \
+	MachineStripDebug.cpp \
 	MachineTraceMetrics.cpp \
+	MachineUniformityAnalysis.cpp \
 	MachineVerifier.cpp \
-	OcamlGC.cpp \
+	MIRFSDiscriminator.cpp \
+	MIRSampleProfile.cpp \
+	MIRYamlMapping.cpp \
+	MIR2Vec.cpp \
+	MLRegAllocEvictAdvisor.cpp \
+	MLRegAllocPriorityAdvisor.cpp \
+	ModuloSchedule.cpp \
+	MultiHazardRecognizer.cpp \
+	PatchableFunction.cpp \
+	MBFIWrapper.cpp \
+	MIRPrinter.cpp \
+	MIRPrintingPass.cpp \
+	MacroFusion.cpp \
+	NonRelocatableStringpool.cpp \
 	OptimizePHIs.cpp \
+	PeepholeOptimizer.cpp \
 	PHIElimination.cpp \
 	PHIEliminationUtils.cpp \
-	Passes.cpp \
-	PeepholeOptimizer.cpp \
-	ScoreboardHazardRecognizer.cpp \
+	PostRAHazardRecognizer.cpp \
 	PostRASchedulerList.cpp \
+	PreISelIntrinsicLowering.cpp \
 	ProcessImplicitDefs.cpp \
 	PrologEpilogInserter.cpp \
+	PseudoProbeInserter.cpp \
 	PseudoSourceValue.cpp \
+	RDFGraph.cpp \
+	RDFLiveness.cpp \
+	RDFRegisters.cpp \
+	ReachingDefAnalysis.cpp \
 	RegAllocBase.cpp \
 	RegAllocBasic.cpp \
+	RegAllocEvictionAdvisor.cpp \
 	RegAllocFast.cpp \
 	RegAllocGreedy.cpp \
 	RegAllocPBQP.cpp \
+	RegAllocPriorityAdvisor.cpp \
+	RegAllocScore.cpp \
 	RegisterClassInfo.cpp \
 	RegisterCoalescer.cpp \
 	RegisterPressure.cpp \
 	RegisterScavenging.cpp \
+	GCEmptyBasicBlocks.cpp \
+	Rematerializer.cpp \
+	RemoveRedundantDebugValues.cpp \
+	RenameIndependentSubregs.cpp \
+	MachineStableHash.cpp \
+	MIRVRegNamerUtils.cpp \
+	MIRNamerPass.cpp \
+	MIRCanonicalizerPass.cpp \
+	RegisterUsageInfo.cpp \
+	RegUsageInfoCollector.cpp \
+	RegUsageInfoPropagate.cpp \
+	RemoveLoadsIntoFakeUses.cpp \
+	ReplaceWithVeclib.cpp \
+	ResetMachineFunctionPass.cpp \
+	RegisterBank.cpp \
+	RegisterBankInfo.cpp \
+	SafeStack.cpp \
+	SafeStackLayout.cpp \
+	SanitizerBinaryMetadata.cpp \
 	ScheduleDAG.cpp \
 	ScheduleDAGInstrs.cpp \
 	ScheduleDAGPrinter.cpp \
-	ShadowStackGC.cpp \
+	ScoreboardHazardRecognizer.cpp \
+	SelectOptimize.cpp \
+	ShadowStackGCLowering.cpp \
+	ShrinkWrap.cpp \
 	SjLjEHPrepare.cpp \
 	SlotIndexes.cpp \
 	SpillPlacement.cpp \
 	SplitKit.cpp \
 	StackColoring.cpp \
+	StackFrameLayoutAnalysisPass.cpp \
 	StackMapLivenessAnalysis.cpp \
 	StackMaps.cpp \
 	StackProtector.cpp \
 	StackSlotColoring.cpp \
-	StatepointExampleGC.cpp \
+	StaticDataSplitter.cpp \
+	StaticDataAnnotator.cpp \
+	SwiftErrorValueTracking.cpp \
+	SwitchLoweringUtils.cpp \
 	TailDuplication.cpp \
+	TailDuplicator.cpp \
 	TargetFrameLoweringImpl.cpp \
 	TargetInstrInfo.cpp \
 	TargetLoweringBase.cpp \
 	TargetLoweringObjectFileImpl.cpp \
 	TargetOptionsImpl.cpp \
+	TargetPassConfig.cpp \
 	TargetRegisterInfo.cpp \
 	TargetSchedule.cpp \
+	TargetSubtargetInfo.cpp \
 	TwoAddressInstructionPass.cpp \
+	TypePromotion.cpp \
 	UnreachableBlockElim.cpp \
-	VirtRegMap.cpp
+	ValueTypes.cpp \
+	VLIWMachineScheduler.cpp \
+	VirtRegMap.cpp \
+	WasmEHPrepare.cpp \
+	WindowScheduler.cpp \
+	WindowsSecureHotPatching.cpp \
+	WinEHPrepare.cpp \
+	XRayInstrumentation.cpp \
+	LiveDebugValues.cpp \
+	VarLocBasedImpl.cpp \
+	InstrRefBasedImpl.cpp
+
+# TableGen/generated deps from CMake: intrinsics_gen vt_gen
+# LLVM LINK_COMPONENTS: Analysis BitReader BitWriter CGData CodeGenTypes Core MC ObjCARC ProfileData Scalar Support Target TargetParser TransformUtils
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>
-# Crashes some versions of GCC
-CPPFLAGS.RenderMachineFunction.cpp+= -O0
 .else
 .include <bsd.lib.mk>
 .endif

@@ -1,14 +1,20 @@
-#	$NetBSD: Makefile,v 1.1 2011/02/06 01:13:53 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMAsmParser
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/AsmParser
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/AsmParser
 
-SRCS+=	LLLexer.cpp \
+SRCS+= \
+	AsmParserContext.cpp \
+	LLLexer.cpp \
 	LLParser.cpp \
 	Parser.cpp
+
+# TableGen/generated deps from CMake: intrinsics_gen
+# LLVM LINK_COMPONENTS: BinaryFormat Core Support TargetParser
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

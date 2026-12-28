@@ -2210,7 +2210,7 @@ static const u8 T20[] = {
                 ret++, printf ("decrypt test#%d failed.\n",n);  \
         } while(0)
 
-int main()
+int main(void)
 {
     GCM128_CONTEXT ctx;
     AES_KEY key;

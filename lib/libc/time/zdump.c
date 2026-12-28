@@ -756,7 +756,7 @@ yeartot(intmax_t y)
 	myy = EPOCH_YEAR;
 	t = 0;
 	while (myy < y) {
-		if (SECSPER400YEARS_FITS && 400 <= y - myy) {
+		if (SECSPER400YEARS_FITS != 0 && 400 <= y - myy) {
 			intmax_t diff400 = (y - myy) / 400;
 			if (INTMAX_MAX / SECSPER400YEARS < diff400)
 				return absolute_max_time;
@@ -772,7 +772,7 @@ yeartot(intmax_t y)
 		t += seconds;
 	}
 	while (y < myy) {
-		if (SECSPER400YEARS_FITS && y + 400 <= myy && myy < 0) {
+		if (SECSPER400YEARS_FITS != 0 && y + 400 <= myy && myy < 0) {
 			intmax_t diff400 = (myy - y) / 400;
 			if (INTMAX_MAX / SECSPER400YEARS < diff400)
 				return absolute_min_time;
@@ -971,10 +971,10 @@ tformat(void)
 static void
 dumptime(const struct tm *timeptr)
 {
-	static const char	wday_name[][3] = {
+	static const char	wday_name[][4] = {
 		"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"
 	};
-	static const char	mon_name[][3] = {
+	static const char	mon_name[][4] = {
 		"Jan", "Feb", "Mar", "Apr", "May", "Jun",
 		"Jul", "Aug", "Sep", "Oct", "Nov", "Dec"
 	};

@@ -44,7 +44,7 @@ typedef struct lst_st {			/* linked list element */
 
 LIST	*Head;			/* head of linked list */
 
-int	die();
+int	die(void);
 
 main(ac, av)
 int	ac;
@@ -70,7 +70,7 @@ char	*av[];
  * It resets the tty stats to their original values.  This
  * is the normal way of leaving the program.
  */
-die()
+die(void)
 {
 	signal(SIGINT, SIG_IGN);		/* ignore rubouts */
 	mvcur(0, COLS - 1, LINES - 1, 0);	/* go to bottom of screen */
@@ -86,7 +86,7 @@ die()
  * The input can also be from a file.  The list is built after the
  * board setup is ready.
  */
-getstart()
+getstart(void)
 {
 	reg char	c;
 	reg int		x, y;

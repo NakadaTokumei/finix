@@ -2273,8 +2273,8 @@ evhttp_make_request(struct evhttp_connection *evcon,
 		* evhttp_connection_connect(), assumes that req lies in
 		* evcon->requests.  Thus, enqueue the request in advance and r
 		* it in the error case. */
-	       if (res != 0)
-		       TAILQ_REMOVE(&evcon->requests, req, next);
+		if (res != 0)
+			TAILQ_REMOVE(&evcon->requests, req, next);
 
 		return res;
 	}

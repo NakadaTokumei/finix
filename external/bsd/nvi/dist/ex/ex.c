@@ -2334,9 +2334,7 @@ ex_badaddr(SCR *sp, const EXCMDLIST *cp, enum badaddr ba, enum nresult nret)
  *	Log ex commands.
  */
 static void
-ex_comlog(sp, ecp)
-	SCR *sp;
-	EXCMD *ecp;
+ex_comlog(SCR *sp, EXCMD *ecp)
 {
 	vtrace(sp, "ecmd: %s", ecp->cmd->name);
 	if (ecp->addrcnt > 0) {

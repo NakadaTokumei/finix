@@ -355,7 +355,7 @@ size_t CRYPTO_nistcts128_decrypt(const unsigned char *in, unsigned char *out,
 # include <openssl/aes.h>
 
 /* test vectors from RFC 3962 */
-static const unsigned char test_key[16] = "chicken teriyaki";
+static const unsigned char test_key[16] __attribute__((__nonstring__)) = "chicken teriyaki";
 static const unsigned char test_input[64] =
     "I would like the" " General Gau's C"
     "hicken, please, " "and wonton soup.";
@@ -520,7 +520,7 @@ void test_nistvector(const unsigned char *vector, size_t len)
         fprintf(stderr, "iv_%d mismatch\n", len), exit(4);
 }
 
-int main()
+int main(void)
 {
     AES_set_encrypt_key(test_key, 128, &encks);
     AES_set_decrypt_key(test_key, 128, &decks);

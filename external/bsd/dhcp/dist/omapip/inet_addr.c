@@ -54,9 +54,7 @@ static char rcsid[] = "NetBSD: inet_addr.c,v 1.6 1996/02/02 15:22:23 mrg Exp ";
  * cannot distinguish between failure and a local broadcast address.
  */
 int
-inet_aton(cp, addr)
-	const char *cp;
-	struct in_addr *addr;
+inet_aton(const char *cp, struct in_addr *addr)
 {
 	register u_long val;
 	register int base, n;

@@ -1,12 +1,16 @@
-#	$NetBSD: Makefile,v 1.1 2014/02/14 20:32:58 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMLineEditor
 
 .include <bsd.init.mk>
 
 .PATH: ${LLVM_SRCDIR}/lib/LineEditor
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/LineEditor
 
-SRCS+=	LineEditor.cpp
+SRCS+= \
+	LineEditor.cpp
+
+# LLVM LINK_COMPONENTS: Support
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

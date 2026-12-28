@@ -51,7 +51,7 @@ omapi_object_type_t *omapi_object_types;
 int omapi_object_type_count;
 
 #if defined (DEBUG_MEMORY_LEAKAGE_ON_EXIT)
-void omapi_type_relinquish ()
+void omapi_type_relinquish (void)
 {
 	omapi_object_type_t *t, *n;
 

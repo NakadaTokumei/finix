@@ -35,11 +35,8 @@ krb5_error_code rd_and_store_for_creds(krb5_context, krb5_auth_context, krb5_dat
 
 /* Decode, decrypt and store the forwarded creds in the local ccache. */
 krb5_error_code
-rd_and_store_for_creds(context, auth_context, inbuf, ticket)
-    krb5_context context;
-    krb5_auth_context auth_context;
-    krb5_data *inbuf;
-    krb5_ticket *ticket;
+rd_and_store_for_creds(krb5_context context,
+        krb5_auth_context auth_context, krb5_data *inbuf, krb5_ticket *ticket)
 {
     krb5_creds **creds;
     krb5_error_code retval;

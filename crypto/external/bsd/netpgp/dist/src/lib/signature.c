@@ -855,7 +855,7 @@ pgp_add_time(pgp_create_sig_t *sig, int64_t when, const char *type)
 
 unsigned 
 pgp_add_issuer_keyid(pgp_create_sig_t *sig,
-				const uint8_t keyid[PGP_KEY_ID_SIZE])
+				const uint8_t *keyid)
 {
 	return pgp_write_ss_header(sig->output, PGP_KEY_ID_SIZE + 1,
 				PGP_PTAG_SS_ISSUER_KEY_ID) &&

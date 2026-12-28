@@ -239,7 +239,7 @@ checkinode(ino_t inumber, struct inodesc *idesc)
 		 * will detect any garbage after symlink string.
 		 */
 		if (inosize(dp) < EXT2_MAXSYMLINKLEN ||
-		    (EXT2_MAXSYMLINKLEN == 0 && dp->e2di_blocks == 0)) {
+		    (EXT2_MAXSYMLINKLEN == 0 && dp->e2di_nblock == 0)) {
 			ndb = howmany(inosize(dp), sizeof(u_int32_t));
 			if (ndb > EXT2FS_NDADDR) {
 				j = ndb - EXT2FS_NDADDR;

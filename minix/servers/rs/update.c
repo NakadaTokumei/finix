@@ -4,7 +4,7 @@
 /*===========================================================================*
  *			      rupdate_clear_upds			     *
  *===========================================================================*/
-void rupdate_clear_upds()
+void rupdate_clear_upds(void)
 {
   /* Clear the update chain and the global update descriptor. */
   struct rprocupd *prev_rpupd, *rpupd;
@@ -259,11 +259,8 @@ int srv_update(endpoint_t src_e, endpoint_t dst_e, int sys_upd_flags)
 /*===========================================================================*
  *				update_service				     *
  *===========================================================================*/
-int update_service(src_rpp, dst_rpp, swap_flag, sys_upd_flags)
-struct rproc **src_rpp;
-struct rproc **dst_rpp;
-int swap_flag;
-int sys_upd_flags;
+int update_service(struct rproc **src_rpp, struct rproc **dst_rpp,
+        int swap_flag, int sys_upd_flags)
 {
 /* Update an existing service. */
   int r;
@@ -464,7 +461,7 @@ int start_update_prepare(int allow_retries)
 /*===========================================================================*
  *			  start_update_prepare_next			     *
  *===========================================================================*/
-struct rprocupd* start_update_prepare_next()
+struct rprocupd* start_update_prepare_next(void)
 {
   /* Request the next service in the update chain to prepare for the update. */
   struct rprocupd *rpupd, *prev_rpupd, *walk_rpupd;
@@ -529,7 +526,7 @@ struct rprocupd* start_update_prepare_next()
 /*===========================================================================*
  *				start_update				     *
  *===========================================================================*/
-int start_update()
+int start_update(void)
 {
   /* Start the update phase of the update process. */
   struct rprocupd *prev_rpupd, *rpupd;

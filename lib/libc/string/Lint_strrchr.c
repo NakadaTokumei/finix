@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 char *
-strrchr(src, c)
-	const char *src;
-	int c;
+strrchr(const char *src, int c)
 {
 	return (0);
 }

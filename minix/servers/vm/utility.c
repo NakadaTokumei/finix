@@ -474,7 +474,7 @@ int do_getrusage(message *m)
 /*===========================================================================*
  *                            adjust_proc_refs                              *
  *===========================================================================*/
-void adjust_proc_refs()
+void adjust_proc_refs(void)
 {
        struct vmproc *vmp;
        region_iter iter;

@@ -19,7 +19,7 @@ int subtest = 1;
 int main(void);
 void quit(void);
 
-int main()
+int main(void)
 {
   int fd0, i, pid;
 

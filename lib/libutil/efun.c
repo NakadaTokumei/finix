@@ -47,13 +47,19 @@ __RCSID("$NetBSD: efun.c,v 1.10 2015/07/26 02:20:30 kamil Exp $");
 #include <stdarg.h>
 #include <util.h>
 
+static void __dead
+eexit(int eval, const char *fmt __unused, ...)
+{
+	exit(eval);
+}
+
 static void (*efunc)(int, const char *, ...) = err;
 
 void (*
 esetfunc(void (*ef)(int, const char *, ...)))(int, const char *, ...)
 {
 	void (*of)(int, const char *, ...) = efunc;
-	efunc = ef == NULL ? (void (*)(int, const char *, ...))exit : ef;
+	efunc = ef == NULL ? eexit : ef;
 	return of;
 }
 

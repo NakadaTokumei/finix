@@ -2416,7 +2416,7 @@ test94j(void)
 
 	for (slot = 0; slot < oldlen / sizeof(*bde); slot++)
 		if (bde[slot].bde_pid == getpid()) e(0);
-			found++;
+	found++;
 
 	free(bde);
 }

@@ -43,8 +43,7 @@ static char cd9660_compute_gm_offset(time_t);
 
 #if 0
 static inline int
-cd9660_pad_even(length)
-int length;
+cd9660_pad_even(int length)
 {
 	return length + (length & 0x01);
 }

@@ -733,7 +733,7 @@ put_sigset(struct trace_proc * proc, const char * name, sigset_t set)
 
 	for (sig = 1; sig < NSIG; sig++) {
 		/* Note that sigismember() may not strictly return 0 or 1.. */
-		if (!sigismember(&set, sig) != invert)
+		if ((!sigismember(&set, sig)) != invert)
 			continue;
 
 		if ((signame = get_signal_name(sig)) != NULL) {

@@ -46,7 +46,7 @@ int test__addvti3(ti_int a, ti_int b)
 
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CRT_HAS_128BIT
 // should abort

@@ -58,7 +58,7 @@ ipsecsetup(int af, int fd, const char *policy)
 	char *p0, *p;
 	int error;
 
-	if (!policy || policy == '\0')
+	if (!policy || *policy == '\0')
 		p0 = p = strdup("in entrust; out entrust");
 	else
 		p0 = p = strdup(policy);

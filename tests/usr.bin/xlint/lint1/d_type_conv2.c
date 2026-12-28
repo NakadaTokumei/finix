@@ -3,7 +3,7 @@
 int f(float);
 
 void
-should_fail()
+should_fail(void)
 {
 	double x = 2.0;
 

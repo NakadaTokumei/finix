@@ -35,7 +35,7 @@ const ENGINE_CMD_DEFN gost_cmds[] = {
     {0, NULL, NULL, 0}
 };
 
-void gost_param_free()
+void gost_param_free(void)
 {
     int i;
     for (i = 0; i <= GOST_PARAM_MAX; i++)

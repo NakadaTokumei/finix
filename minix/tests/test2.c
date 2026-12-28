@@ -30,9 +30,7 @@ void test2f(void);
 void test2g(void);
 void sigpip(int s);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0xFFFF;
 
@@ -54,7 +52,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test2a()
+void test2a(void)
 {
 /* Test pipes */
 
@@ -113,7 +111,7 @@ void test2a()
   }
 }
 
-void test2b()
+void test2b(void)
 {
   int fd[2], n;
   char buf[4];
@@ -137,7 +135,7 @@ void test2b()
   }
 }
 
-void test2c()
+void test2c(void)
 {
   int n;
 
@@ -171,7 +169,7 @@ void test2c()
   }
 }
 
-void test2d()
+void test2d(void)
 {
 
   int pid, stat_loc, s;
@@ -251,7 +249,7 @@ void test2d()
   if (errno != ECHILD) e(26);
 }
 
-void test2e()
+void test2e(void)
 {
 
   int pid1, pid2, stat_loc, s;
@@ -287,7 +285,7 @@ void test2e()
 
 }
 
-void test2f()
+void test2f(void)
 {
 /* test getpid, getppid, getuid, etc. */
 
@@ -312,7 +310,7 @@ void test2f()
   if (err != 0) e(err);
 }
 
-void test2g()
+void test2g(void)
 {
 /* test time(), times() */
 
@@ -347,8 +345,7 @@ void test2g()
   if (t4 - t3 < clocks_per_sec) e(7);
 }
 
-void sigpip(s)
-int s;				/* for ANSI */
+void sigpip(int s)
 {
   sigct++;
   cumsig++;

@@ -52,7 +52,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test27a()
+void test27a(void)
 {				/* Test Normal operation. */
   struct stat st1, st2;
   time_t time1, time2;
@@ -212,7 +212,7 @@ void test27a()
   System("rm -rf ../DIR_27/*");
 }
 
-void test27b()
+void test27b(void)
 {				/* Test maxima. */
   struct stat st;
   int fd;
@@ -233,7 +233,7 @@ void test27b()
   System("rm -rf ../DIR_27/*");
 }
 
-void test27c()
+void test27c(void)
 {				/* Test error response. */
   struct stat st;
   int fd, i;
@@ -281,7 +281,7 @@ void test27c()
   System("rm -rf ../DIR_27/*");
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

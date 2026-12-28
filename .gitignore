@@ -19,6 +19,7 @@ lib*.so*
 .depend
 *.gcno
 *.gcda
+*.iso
 TAGS
 tags
 GPATH

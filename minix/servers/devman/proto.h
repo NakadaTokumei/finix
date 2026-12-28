@@ -14,7 +14,7 @@ int do_bind_device(message *m);
 int do_unbind_device(message *m);
 
 /* local helper functions */
-void devman_init_devices();
+void devman_init_devices(void);
 struct devman_device* devman_find_device(int devid);
 void devman_get_device(struct devman_device *dev);
 void devman_put_device(struct devman_device *dev);

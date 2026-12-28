@@ -48,7 +48,7 @@ static isc_result_t omapi_connection_reader_trace (omapi_object_t *,
 						   unsigned *);
 extern omapi_array_t *omapi_connections;
 
-void omapi_buffer_trace_setup ()
+void omapi_buffer_trace_setup (void)
 {
 	trace_connection_input =
 		trace_type_register ("connection-input",

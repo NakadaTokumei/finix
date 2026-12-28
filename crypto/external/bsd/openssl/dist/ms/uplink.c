@@ -119,7 +119,7 @@ void *OPENSSL_UplinkTable[] = {
 #endif
 
 #ifdef SELFTEST
-main()
+main(void)
 {
     UP_fprintf(UP_stdout, "hello, world!\n");
 }

@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test8a()
+void test8a(void)
 {				/* Test fcntl flags. */
   int tube[2], t1[2], t2[2], t3[2];
   time_t time1, time2;
@@ -131,7 +131,7 @@ void test8a()
   if (close(tube[1]) != 0) e(59);
 }
 
-void test8b()
+void test8b(void)
 {
   int tube[2], child2parent[2], parent2child[2];
   int i, nchild = 0, nopen = 3, stat_loc;

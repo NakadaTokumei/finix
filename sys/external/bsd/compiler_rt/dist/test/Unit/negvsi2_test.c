@@ -29,7 +29,7 @@ int test__negvsi2(si_int a)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
 //     if (test__negvsi2(0x80000000))  // should abort
 //         return 1;

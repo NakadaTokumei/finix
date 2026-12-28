@@ -238,7 +238,7 @@ MAGIC_HOOK void magic_mempool_destroy_begin(void* addr, int memory_reuse)
 /*===========================================================================*
  *                       magic_mempool_destroy_end                           *
  *===========================================================================*/
-MAGIC_HOOK void magic_mempool_destroy_end()
+MAGIC_HOOK void magic_mempool_destroy_end(void)
 {
     MAGIC_MPDESC_LOCK();
 
@@ -271,7 +271,7 @@ MAGIC_HOOK void  magic_mempool_mgmt_begin(void* addr)
 /*===========================================================================*
  *                       magic_mempool_mgmt_end                              *
  *===========================================================================*/
-MAGIC_HOOK void magic_mempool_mgmt_end()
+MAGIC_HOOK void magic_mempool_mgmt_end(void)
 {
     MAGIC_MEMPOOL_SET_ID(MAGIC_MEMPOOL_ID_UNKNOWN);
     assert(MAGIC_MEMPOOL_MGMT_IS_ACTIVE());
@@ -729,7 +729,7 @@ PRIVATE int magic_free_dsentry(struct _magic_dsentry *dsentry)
 /*===========================================================================*
  *                    magic_free_dead_dsentries                              *
  *===========================================================================*/
-PUBLIC void magic_free_dead_dsentries()
+PUBLIC void magic_free_dead_dsentries(void)
 {
     struct _magic_dsentry *prev_dsentry, *dsentry, *next_first_dsentry, *skipped_dsentry;
     struct _magic_sentry *sentry;
@@ -937,7 +937,7 @@ PUBLIC int magic_update_dsentry(void* addr, struct _magic_type *type)
 /*===========================================================================*
  *                              magic_stack_init                             *
  *===========================================================================*/
-PUBLIC void magic_stack_init()
+PUBLIC void magic_stack_init(void)
 {
     struct _magic_obdsentry *obdsentry;
     char **ptr;

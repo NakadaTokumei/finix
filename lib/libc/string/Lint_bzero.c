@@ -9,8 +9,6 @@
 
 /*ARGSUSED*/
 void
-bzero(src, len)
-	void *src;
-	size_t len;
+bzero(void *src, size_t len)
 {
 }

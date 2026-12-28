@@ -216,7 +216,7 @@ __bcrypt(const char *key, const char *salt)
 	u_int32_t rounds, i, k;
 	u_int16_t j;
 	u_int8_t key_len, salt_len, logr, minor;
-	u_int8_t ciphertext[4 * BCRYPT_BLOCKS] = "OrpheanBeholderScryDoubt";
+	u_int8_t ciphertext[4 * BCRYPT_BLOCKS] __attribute__((__nonstring__)) = "OrpheanBeholderScryDoubt";
 	u_int8_t csalt[BCRYPT_MAXSALT];
 	u_int32_t cdata[BCRYPT_BLOCKS];
 	int n;
@@ -349,7 +349,7 @@ encode_base64(u_int8_t *buffer, u_int8_t *data, u_int16_t len)
 }
 #if 0
 void
-main()
+main(void)
 {
 	char    blubber[73];
 	char    salt[100];

@@ -33,7 +33,7 @@ static u32_t base = 0;
 static u32_t use_count = 0;
 
 int
-clkconf_init()
+clkconf_init(void)
 {
 	use_count++;
 	struct machine machine;
@@ -80,7 +80,7 @@ clkconf_set(u32_t clk, u32_t mask, u32_t value)
 }
 
 int
-clkconf_release()
+clkconf_release(void)
 {
 	assert(use_count > 0);
 	use_count--;

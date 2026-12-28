@@ -37,7 +37,7 @@ int test__fixunsdfsi(double a, su_int expected)
 char assumption_2[sizeof(su_int)*CHAR_BIT == 32] = {0};
 char assumption_3[sizeof(double)*CHAR_BIT == 64] = {0};
 
-int main()
+int main(void)
 {
     if (test__fixunsdfsi(0.0, 0))
         return 1;

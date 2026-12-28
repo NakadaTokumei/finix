@@ -54,7 +54,7 @@ static int block_ioctl(devminor_t minor, unsigned long request,
 static struct device *block_part(devminor_t minor);
 
 /* System even handling */
-static void sef_local_startup();
+static void sef_local_startup(void);
 static int block_system_event_cb(int type, sef_init_info_t * info);
 static void block_signal_handler_cb(int signo);
 
@@ -64,7 +64,7 @@ bdr_alarm(clock_t stamp)
 	log_debug(&log, "alarm %d\n", stamp);
 }
 
-static int apply_env();
+static int apply_env(void);
 static void hw_intr(unsigned int irqs);
 
 /* set the global logging level */
@@ -90,7 +90,7 @@ hw_intr(unsigned int irqs)
 }
 
 static int
-apply_env()
+apply_env(void)
 {
 	long v;
 	/* apply the env setting passed to this driver parameters accepted
@@ -528,7 +528,7 @@ block_part(devminor_t minor)
  *                         sef_local_startup                                 *
  *===========================================================================*/
 static void
-sef_local_startup()
+sef_local_startup(void)
 {
 	log_info(&log, "Initializing the MMC block device\n");
 	if (apply_env()) {

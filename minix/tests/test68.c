@@ -39,7 +39,7 @@ pipe_handler(int sig)
 }
 
 void
-copy_subtests()
+copy_subtests(void)
 {
 	char *subtests[] = { "t68a", "t68b" };
 	char copy_cmd[8 + PATH_MAX + 1];
@@ -54,7 +54,7 @@ copy_subtests()
 }
 
 void
-test_pipe_normal()
+test_pipe_normal(void)
 {
 /* Verify pipe2 creates pipes that behave like a normal pipe */
 
@@ -124,7 +124,7 @@ test_pipe_normal()
 }
 
 void
-test_pipe_cloexec()
+test_pipe_cloexec(void)
 {
 /* Open a pipe with O_CLOEXEC */
 	int flags;
@@ -185,7 +185,7 @@ test_pipe_cloexec()
 }
 
 void
-test_pipe_nonblock()
+test_pipe_nonblock(void)
 {
 /* Open a pipe with O_NONBLOCK */
 	char *buf_in, *buf_out;
@@ -255,7 +255,7 @@ test_pipe_nosigpipe(void)
 }
 
 void
-test_pipe_flag_setting()
+test_pipe_flag_setting(void)
 {
 	int pipes[2];
 

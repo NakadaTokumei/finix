@@ -47,7 +47,7 @@ int test__absvti2(ti_int a)
 
 #endif
 
-int main()
+int main(void)
 {
 #ifdef CRT_HAS_128BIT
 

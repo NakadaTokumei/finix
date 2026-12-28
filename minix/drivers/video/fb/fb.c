@@ -243,7 +243,7 @@ sef_cb_lu_state_save(int UNUSED(result), int UNUSED(flags))
 }
 
 static int
-lu_state_restore() {
+lu_state_restore(void) {
 /* Restore the state. */
 	u32_t value;
 
@@ -290,7 +290,7 @@ sef_cb_init(int type, sef_init_info_t *UNUSED(info))
 }
 
 static void
-sef_local_startup()
+sef_local_startup(void)
 {
 	/* Register init callbacks. Use the same function for all event types */
 	sef_setcb_init_fresh(sef_cb_init);
@@ -316,7 +316,7 @@ main(int argc, char *argv[])
 }
 
 static int
-keep_displaying_restarted()
+keep_displaying_restarted(void)
 {
 	u64_t delta;
 	u32_t micro_delta;

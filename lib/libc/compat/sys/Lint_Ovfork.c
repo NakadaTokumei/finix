@@ -15,7 +15,7 @@ pid_t vfork __P((void));
 
 /*ARGSUSED*/
 pid_t
-vfork()
+vfork(void)
 {
 	return (0);
 }

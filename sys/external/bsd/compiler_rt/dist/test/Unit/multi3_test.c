@@ -43,7 +43,7 @@ char assumption_1[sizeof(ti_int) == 2*sizeof(di_int)] = {0};
 
 #endif
 
-int main()
+int main(void)
 {
 #if __x86_64
     if (test__multi3(0, 0, 0))

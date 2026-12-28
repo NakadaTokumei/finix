@@ -93,7 +93,7 @@ add_back_pos(pos)
  * Initialize the position table, done whenever we clear the screen.
  */
 	public void
-pos_clear()
+pos_clear(void)
 {
 	register int i;
 
@@ -105,7 +105,7 @@ pos_clear()
  * Allocate or reallocate the position table.
  */
 	public void
-pos_init()
+pos_init(void)
 {
 	struct scrpos scrpos;
 	scrpos.pos = scrpos.ln = 0;	/* XXX: GCC */
@@ -152,7 +152,7 @@ onscreen(pos)
  * See if the entire screen is empty.
  */
 	public int
-empty_screen()
+empty_screen(void)
 {
 	return (empty_lines(0, sc_height-1));
 }

@@ -1,20 +1,19 @@
-#	$NetBSD: Makefile,v 1.4 2014/05/30 18:28:15 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	LLVMX86Disassembler
 
 .include <bsd.init.mk>
 
-X86_OBJDIR!=	cd ${.CURDIR}/../libLLVMX86CodeGen && ${PRINTOBJDIR}
-CPPFLAGS+=	-I${X86_OBJDIR}
-
 .PATH: ${LLVM_SRCDIR}/lib/Target/X86/Disassembler
+CPPFLAGS+=	-I${LLVM_SRCDIR}/lib/Target/X86/Disassembler
 
-SRCS+=	X86Disassembler.cpp \
-	X86DisassemblerDecoder.cpp
+X86_OBJDIR!=	cd ${.CURDIR}/../libLLVMX86CodeGen && ${PRINTOBJDIR}
+CPPFLAGS+=	-I${X86_OBJDIR} -I${LLVM_SRCDIR}/lib/Target/X86
 
-.for src in ${SRCS:M*.c}
-CPPFLAGS.${src}+=	-std=gnu99
-.endfor
+SRCS+= \
+	X86Disassembler.cpp
+
+# LLVM LINK_COMPONENTS: MCDisassembler Support X86Info
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

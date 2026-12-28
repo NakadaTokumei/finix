@@ -29,7 +29,7 @@ int test__divdi3(di_int a, di_int b, di_int expected)
 
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 
-int main()
+int main(void)
 {
     if (test__divdi3(0, 1, 0))
         return 1;

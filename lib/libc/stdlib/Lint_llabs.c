@@ -9,8 +9,7 @@
 
 /* ARGSUSED */ /* LONGLONG */
 long long int
-llabs(j)
-	long long int j;
+llabs(long long int j)
 {
 	return (0);
 }

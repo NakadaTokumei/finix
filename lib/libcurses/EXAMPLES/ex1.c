@@ -53,7 +53,7 @@ static char sccsid[] = "@(#)ex1.c	8.1 (Berkeley) 6/4/93";
 
 void quit( int );
 
-main()
+main(void)
 {
 	int i, j, c, n = 0, ac = 0;
 	size_t len;

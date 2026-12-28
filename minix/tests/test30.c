@@ -62,7 +62,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test30a()
+void test30a(void)
 {				/* Test normal operation. */
 
 #define BUF_SIZE 1024
@@ -209,7 +209,7 @@ void test30a()
 
 }
 
-void test30b()
+void test30b(void)
 {
   int fd;
 
@@ -227,7 +227,7 @@ void test30b()
   MaxPath[strlen(MaxPath) - 1] = '/';	/* make ././.../a */
 }
 
-void test30c()
+void test30c(void)
 {
   int fd, does_truncate;
 
@@ -283,7 +283,7 @@ void test30c()
   ToLongPath[PATH_MAX - 1] = '/';
 }
 
-void makelongnames()
+void makelongnames(void)
 {
   register int i;
   int max_name_length;

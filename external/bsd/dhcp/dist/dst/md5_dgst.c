@@ -105,11 +105,10 @@ const char *MD5_version="MD5 part of SSLeay 0.8.1 19-Jul-1997";
 #ifndef NOPROTO
 static void md5_block(MD5_CTX *c, unsigned long *p);
 #else
-static void md5_block();
+static void md5_block(MD5_CTX *c, register ULONG *X);
 #endif
 
-void MD5_Init(c)
-MD5_CTX *c;
+void MD5_Init(MD5_CTX *c)
 	{
 	c->A=INIT_DATA_A;
 	c->B=INIT_DATA_B;
@@ -120,10 +119,8 @@ MD5_CTX *c;
 	c->num=0;
 	}
 
-void MD5_Update(c, data, len)
-MD5_CTX *c;
-const register unsigned char *data;
-unsigned long len;
+void MD5_Update(MD5_CTX *c, const register unsigned char *data,
+        unsigned long len)
 	{
 	register ULONG *p;
 	int sw,sc;
@@ -239,9 +236,7 @@ unsigned long len;
 		}
 	}
 
-static void md5_block(c, X)
-MD5_CTX *c;
-register ULONG *X;
+static void md5_block(MD5_CTX *c, register ULONG *X)
 	{
 	register ULONG A,B,C,D;
 
@@ -325,9 +320,7 @@ register ULONG *X;
 	c->D+=D&0xffffffffL;
 	}
 
-void MD5_Final(md, c)
-unsigned char *md;
-MD5_CTX *c;
+void MD5_Final(unsigned char *md, MD5_CTX *c)
 	{
 	register int i,j;
 	register ULONG l;
@@ -382,8 +375,7 @@ MD5_CTX *c;
 	}
 
 #ifdef undef
-int printit(l)
-unsigned long *l;
+int printit(unsigned long *l)
 	{
 	int i,ii;
 

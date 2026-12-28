@@ -18,14 +18,14 @@
 #define INVAL_MAJOR -1
 #define MAX_CONFIG_DIRS 4
 
-static void main_loop();
-static void handle_event();
+static void main_loop(void);
+static void handle_event(char *event);
 static void cleanup();
-static void parse_config();
-static void display_usage();
+static void parse_config(void);
+static void display_usage(const char *name);
 static enum dev_type determine_type(char *path);
 static int get_major();
-static void create_pid_file();
+static void create_pid_file(void);
 static void put_major(int major);
 static struct devmand_usb_driver* match_usb_driver(struct usb_device_id *id);
 static struct devmand_driver_instance *find_instance(int dev_id);
@@ -322,7 +322,7 @@ add_usb_match_id
 /*===========================================================================*
  *           parse_config                                                    *
  *===========================================================================*/
-static void parse_config()
+static void parse_config(void)
 {
 	int i, status, error;
 	struct stat stats;
@@ -394,7 +394,7 @@ static void parse_config()
 /*===========================================================================*
  *           cleanup                                                        *
  *===========================================================================*/
-static void cleanup() {
+static void cleanup(void) {
 	struct devmand_driver_instance *inst;
 	/* destroy fifo */
 	dbg("cleaning up... ");
@@ -417,7 +417,7 @@ static void sig_int(int sig) {
 /*===========================================================================*
  *           create_pid_file                                                 *
  *===========================================================================*/
-void create_pid_file()
+void create_pid_file(void)
 {
 	FILE *fd;
 
@@ -589,7 +589,7 @@ static int read_hex_uint(char *base_path, char *name, unsigned int* val )
 /*===========================================================================*
  *               get_major                                                   *
  *===========================================================================*/
-static int get_major() {
+static int get_major(void) {
 	int i, ret = args.major_offset;
 
 	for (i=0; i < 16; i++) {
@@ -875,7 +875,7 @@ static void handle_event(char *event)
 /*===========================================================================*
  *           main_loop                                                       *
  *===========================================================================*/
-static void main_loop()
+static void main_loop(void)
 {
 	char ev_path[128];
 	char buf[256];

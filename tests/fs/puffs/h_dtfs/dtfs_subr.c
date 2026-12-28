@@ -121,7 +121,7 @@ dtfs_genfile(struct puffs_node *dir, const struct puffs_cn *pcn,
 }
 
 struct dtfs_file *
-dtfs_newdir()
+dtfs_newdir(void)
 {
 	struct dtfs_file *dff;
 
@@ -133,7 +133,7 @@ dtfs_newdir()
 }
 
 struct dtfs_file *
-dtfs_newfile()
+dtfs_newfile(void)
 {
 	struct dtfs_file *dff;
 

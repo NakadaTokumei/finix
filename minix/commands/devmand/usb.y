@@ -14,7 +14,7 @@ void yyerror(char *s)
     fprintf(stderr,"parsing error: %s\n",s);
 }
 
-int yywrap()
+int yywrap(void)
 {
     return 1;
 }

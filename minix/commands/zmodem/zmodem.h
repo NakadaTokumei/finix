@@ -156,6 +156,7 @@ long rclhdr(char *hdr );
 /* rz.c sz.c */
 
 void vfile(const char *s, ...);
+void zperr(const char *s, ...);
 void bibi(int n );
 
 /* End of ZMODEM.H */

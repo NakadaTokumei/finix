@@ -9,10 +9,7 @@
 
 /*ARGSUSED*/
 void *
-memset(b, c, len)
-	void *b;
-	int c;
-	size_t len;
+memset(void *b, int c, size_t len)
 {
 	return (0);
 }

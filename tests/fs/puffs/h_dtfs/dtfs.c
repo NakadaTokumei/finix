@@ -60,7 +60,7 @@ int straightflush;
 static void usage(void);
 
 static void
-usage()
+usage(void)
 {
 
 	fprintf(stderr, "usage: %s [-bsdftl] [-c hashbuckets] [-m maxreqsize] "

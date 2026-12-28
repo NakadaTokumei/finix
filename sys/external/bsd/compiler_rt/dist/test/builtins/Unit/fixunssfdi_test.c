@@ -39,7 +39,7 @@ char assumption_1[sizeof(du_int) == 2*sizeof(si_int)] = {0};
 char assumption_2[sizeof(su_int)*CHAR_BIT == 32] = {0};
 char assumption_3[sizeof(float)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
     if (test__fixunssfdi(0.0F, 0))
         return 1;

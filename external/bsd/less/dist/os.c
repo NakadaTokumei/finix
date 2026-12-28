@@ -188,7 +188,7 @@ start:
  * Interrupt a pending iread().
  */
 	public void
-intread()
+intread(void)
 {
 	LONG_JUMP(read_label, 1);
 }
@@ -198,7 +198,7 @@ intread()
  */
 #if HAVE_TIME
 	public long
-get_time()
+get_time(void)
 {
 	time_type t;
 
@@ -348,7 +348,7 @@ memcpy(dst, src, len)
 	public int 
 os9_signal(type, handler)
 	int type;
-	RETSIGTYPE (*handler)();
+	RETSIGTYPE (*handler)(int);
 {
 	intercept(handler);
 }

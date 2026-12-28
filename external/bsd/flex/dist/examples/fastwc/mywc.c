@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <ctype.h>
 
-main()
+main(void)
 {
 	register int c, cc = 0, wc = 0, lc = 0;
 	FILE *f = stdin;

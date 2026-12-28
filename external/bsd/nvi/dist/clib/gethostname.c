@@ -14,9 +14,7 @@
  * PUBLIC: #endif
  */
 int
-gethostname(host, len)
-	char *host;
-	int len;
+gethostname(char *host, int len)
 {
 	return (sysinfo(SI_HOSTNAME, host, len) == -1 ? -1 : 0);
 }

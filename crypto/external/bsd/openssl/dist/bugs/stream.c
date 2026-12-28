@@ -69,7 +69,7 @@
  * while it does for cfb DES
  */
 
-main()
+main(void)
 {
     fprintf(stderr, "rc4\n");
     rc4();
@@ -77,7 +77,7 @@ main()
     des();
 }
 
-int des()
+int des(void)
 {
     des_key_schedule ks;
     des_cblock iv, key;
@@ -105,7 +105,7 @@ int des()
     fprintf(stderr, "\n");
 }
 
-int rc4()
+int rc4(void)
 {
     static char *keystr = "0123456789abcdef";
     RC4_KEY key;

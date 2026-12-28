@@ -46,7 +46,7 @@
 # error "No supported platform defined!"
 #endif
 
-int main()
+int main(void)
 {
     OPENSSL_DIR_CTX *ctx = NULL;
     const char *result;

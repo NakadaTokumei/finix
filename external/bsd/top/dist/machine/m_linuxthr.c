@@ -157,11 +157,11 @@ char *ordernames[] =
 {"cpu", "size", "res", "time", "command", NULL};
 
 /* forward definitions for comparison functions */
-int compare_cpu();
-int compare_size();
-int compare_res();
-int compare_time();
-int compare_cmd();
+int compare_cpu(struct top_proc **pp1, struct top_proc **pp2);
+int compare_size(struct top_proc **pp1, struct top_proc **pp2);
+int compare_res(struct top_proc **pp1, struct top_proc **pp2);
+int compare_time(struct top_proc **pp1, struct top_proc **pp2);
+int compare_cmd(struct top_proc **pp1, struct top_proc **pp2);
 
 int (*proc_compares[])() = {
     compare_cpu,
@@ -267,7 +267,7 @@ static struct top_proc *procblock = NULL;
 static struct top_proc *procmax = NULL;
 
 static struct top_proc *
-new_proc()
+new_proc(void)
 {
     struct top_proc *p;
 

@@ -30,7 +30,7 @@ int test__extendsfdf2vfp(float a)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__extendsfdf2vfp(0.0))

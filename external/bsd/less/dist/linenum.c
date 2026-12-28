@@ -79,7 +79,7 @@ static void longish __P((void));
  * Initialize the line number structures.
  */
 	public void
-clr_linenum()
+clr_linenum(void)
 {
 	register struct linenum_info *p;
 
@@ -215,7 +215,7 @@ add_lnum(linenum, pos)
  * line number, print a message to tell the user what we're doing.
  */
 	static void
-longloopmessage()
+longloopmessage(void)
 {
 	ierror("Calculating line numbers", NULL_PARG);
 }
@@ -226,7 +226,7 @@ static long startime;
 #endif
 
 	static void
-longish()
+longish(void)
 {
 #if HAVE_TIME
 	if (loopcount >= 0 && ++loopcount > 100)
@@ -252,7 +252,7 @@ longish()
  * a lengthy line number calculation.
  */
 	static void
-abort_long()
+abort_long(void)
 {
 	if (linenums == OPT_ONPLUS)
 		/*

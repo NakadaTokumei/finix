@@ -105,8 +105,8 @@ void install_master(const char *device, char *masterboot, char **guide)
 	(void) bread(masf, masterboot, buf, size);
 
 	/* Install signature. */
-	buf[SIGPOS+0]= (SIGNATURE >> 0) & 0xFF;
-	buf[SIGPOS+1]= (SIGNATURE >> 8) & 0xFF;
+	buf[SIGPOS+0]= (char)((SIGNATURE >> 0) & 0xFF);
+	buf[SIGPOS+1]= (char)((SIGNATURE >> 8) & 0xFF);
 
 	writeblock(BOOTBLOCK, buf, BOOT_BLOCK_SIZE);
 }

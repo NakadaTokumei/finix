@@ -58,7 +58,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void test38a()
+void test38a(void)
 {				/* Try normal operation. */
   int fd1;
   struct stat st1, st2;
@@ -495,7 +495,7 @@ errno =0;
   }
 }
 
-void test38b()
+void test38b(void)
 {
   int i, fd, stat_loc;
   char buf[BUF_SIZE];
@@ -557,7 +557,7 @@ void test38b()
   if (close(fd) != 0) e(27);
 }
 
-void test38c()
+void test38c(void)
 {				/* Test correct error behavior. */
   char buf[BUF_SIZE];
   int fd, tube[2], stat_loc;
@@ -724,8 +724,7 @@ void test38c()
   }
 }
 
-void setsignumber(signum)
-int signum;
+void setsignumber(int signum)
 {
   signumber = signum;
 }

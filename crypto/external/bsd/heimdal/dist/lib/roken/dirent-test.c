@@ -254,7 +254,7 @@ int check_list(const char * filespec, const char ** list, int n, int expect_dot_
     return rv;
 }
 
-int run_tests()
+int run_tests(void)
 {
     /* assumes that the test directory has been set up and we have
        changed into the test directory. */

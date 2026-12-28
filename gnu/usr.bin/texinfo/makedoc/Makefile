@@ -18,6 +18,7 @@ SRCS=		makedoc.c xexit.c xmalloc.c xstrdup.c
 .PATH: ${IDIST}/info ${IDIST}/lib
 HOST_CPPFLAGS+= -I${IDIST}/info -I${IDIST}/lib -I${.CURDIR}/../common
 HOST_CPPFLAGS+= -DHOSTTOOL
+HOST_CFLAGS+= -std=gnu17
 
 .include <bsd.hostprog.mk>
 

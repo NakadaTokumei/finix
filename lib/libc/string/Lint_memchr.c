@@ -9,10 +9,7 @@
 
 /*ARGSUSED*/
 void *
-memchr(b, c, len)
-	const void *b;
-	int c;
-	size_t len;
+memchr(const void *b, int c, size_t len)
 {
 	return (0);
 }

@@ -29,7 +29,7 @@ int test__ffsdi2(di_int a, si_int expected)
 
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 
-int main()
+int main(void)
 {
     if (test__ffsdi2(0x00000000, 0))
         return 1;

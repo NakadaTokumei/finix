@@ -310,7 +310,7 @@ static config_t *read_line(void)
 	skipwhite();
 
 	if (c == EOF || c == '}') {
-if(0)	    if (cline != nil) parse_err();
+	    if (0) if (cline != nil) parse_err();
 	    break;
 	} else
 	if (c == ';') {

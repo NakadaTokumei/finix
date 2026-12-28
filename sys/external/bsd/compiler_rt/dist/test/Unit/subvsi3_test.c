@@ -31,7 +31,7 @@ int test__subvsi3(si_int a, si_int b)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
 //     test__subvsi3(0x80000000, 1);  // should abort
 //     test__subvsi3(0, 0x80000000);  // should abort

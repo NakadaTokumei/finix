@@ -102,7 +102,7 @@ _ddekit_dump_queues(void)
 /*****************************************************************************
  *    ddekit_yield                                                           *
  ****************************************************************************/
-void ddekit_yield()
+void ddekit_yield(void)
 {
 	ddekit_thread_schedule();
 }
@@ -110,7 +110,7 @@ void ddekit_yield()
 /*****************************************************************************
  *    ddekit_thread_schedule                                                 *
  ****************************************************************************/
-void ddekit_thread_schedule()
+void ddekit_thread_schedule(void)
 {
 	_ddekit_thread_enqueue(current);
 	_ddekit_thread_schedule();
@@ -304,7 +304,7 @@ void  ddekit_thread_sleep(ddekit_lock_t *lock)
 /*****************************************************************************
  *    ddekit_thread_exit                                                     *
  ****************************************************************************/
-void  ddekit_thread_exit() 
+void  ddekit_thread_exit(void) 
 {
 	ddekit_sem_down(current->sleep_sem);
 	ddekit_panic("thread running after exit!\n");
@@ -373,7 +373,7 @@ void ddekit_init_threads(void)
 /*****************************************************************************
  *    _ddekit_thread_schedule                                                *
  ****************************************************************************/
-void _ddekit_thread_schedule()
+void _ddekit_thread_schedule(void)
 {
 
 	DDEBUG_MSG_VERBOSE("called schedule id: %d name %s, prio: %d",
@@ -557,7 +557,7 @@ void _ddekit_thread_set_myprio(int prio)
 /*****************************************************************************
  *    _ddekit_thread_wakeup_sleeping                                         *
  ****************************************************************************/
-void _ddekit_thread_wakeup_sleeping()
+void _ddekit_thread_wakeup_sleeping(void)
 {
 	ddekit_thread_t *th = sleep_queue;
 	

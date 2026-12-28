@@ -38,9 +38,9 @@
 #define YSIZE 10
 #define XSIZE 20
 
-int quit();
+int quit(void);
 
-main()
+main(void)
 {
 	int i, j, c;
 	size_t len;
@@ -84,7 +84,7 @@ main()
 
 
 int
-quit()
+quit(void)
 {
 	erase();		/* Terminate by erasing the screen */
 	refresh();

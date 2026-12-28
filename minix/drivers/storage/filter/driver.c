@@ -1004,7 +1004,7 @@ int read_write(u64_t pos, char *bufa, char *bufb, size_t *sizep, int request)
 /*===========================================================================*
  *				 ds_event				     *
  *===========================================================================*/
-void ds_event()
+void ds_event(void)
 {
 	char key[DS_MAX_KEYLEN];
 	char *blkdriver_prefix = "drv.blk.";

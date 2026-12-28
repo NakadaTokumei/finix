@@ -128,7 +128,7 @@ rotate(uint32_t u, unsigned c)
 	(c) += (d); (b) ^= (c); (b) = rotate((b),  7);			      \
 } while (/*CONSTCOND*/0)
 
-const uint8_t crypto_core_constant32[16] = "expand 32-byte k";
+const uint8_t crypto_core_constant32[16] __attribute__((__nonstring__)) = "expand 32-byte k";
 
 static void
 crypto_core(uint8_t *out, const uint8_t *in, const uint8_t *k,

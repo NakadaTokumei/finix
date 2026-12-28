@@ -10,8 +10,7 @@
 
 /*ARGSUSED*/
 uint32_t
-ntohl(net32)
-	uint32_t net32;
+ntohl(uint32_t net32)
 {
 	return (0);
 }

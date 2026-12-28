@@ -30,7 +30,7 @@ int test__muldf3vfp(double a, double b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__muldf3vfp(0.5, 10.0))

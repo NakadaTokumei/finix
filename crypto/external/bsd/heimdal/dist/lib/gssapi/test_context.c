@@ -291,10 +291,10 @@ wrapunwrap_iov(gss_ctx_id_t cctx, gss_ctx_id_t sctx, int flags, gss_OID mechoid)
     gss_iov_buffer_desc iov[6];
     unsigned char *p;
     int iov_len;
-    char header_data[9] = "ABCheader";
-    char trailer_data[10] = "trailerXYZ";
+    char header_data[9] __attribute__((__nonstring__)) = "ABCheader";
+    char trailer_data[10] __attribute__((__nonstring__)) = "trailerXYZ";
 
-    char token_data[16] = "0123456789abcdef";
+    char token_data[16] __attribute__((__nonstring__)) = "0123456789abcdef";
 
     memset(&iov, 0, sizeof(iov));
 

@@ -9,16 +9,13 @@
 
 /*ARGSUSED*/
 int
-_setjmp(env)
-	jmp_buf env;
+_setjmp(jmp_buf env)
 {
 	return (0);
 }
 
 /*ARGSUSED*/
 void
-_longjmp(env, val)
-	jmp_buf env;
-	int val;
+_longjmp(jmp_buf env, int val)
 {
 }

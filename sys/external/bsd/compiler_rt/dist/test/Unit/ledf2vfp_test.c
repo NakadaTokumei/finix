@@ -31,7 +31,7 @@ int test__ledf2vfp(double a, double b)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__ledf2vfp(0.0, 0.0))

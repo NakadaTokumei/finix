@@ -617,7 +617,7 @@ void zsendline(int c)
 }
 
 /* Decode two lower case hex digits into an 8 bit byte value */
-int zgethex()
+int zgethex(void)
 {
 	register int c;
 
@@ -626,7 +626,7 @@ int zgethex()
 		vfile("zgethex: %02X", c);
 	return c;
 }
-int zgeth1()
+int zgeth1(void)
 {
 	register int c, n;
 
@@ -652,7 +652,7 @@ int zgeth1()
  * Read a byte, checking for ZMODEM escape encoding
  *  including CAN*5 which represents a quick abort
  */
-int zdlread()
+int zdlread(void)
 {
 	register int c;
 
@@ -717,7 +717,7 @@ again2:
  * Read a character from the modem line with timeout.
  *  Eat parity, XON and XOFF characters.
  */
-int noxrd7()
+int noxrd7(void)
 {
 	register int c;
 

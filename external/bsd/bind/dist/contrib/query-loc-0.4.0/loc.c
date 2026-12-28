@@ -12,7 +12,7 @@ short rr_errno;
    Prints the actual usage
  */
 void
-usage ()
+usage (void)
 {
   (void) fprintf (stderr,
 		  "Usage: %s: [-v] [-d nnn] hostname\n", progname);
@@ -23,8 +23,7 @@ usage ()
    Panics
  */
 void
-panic (message)
-     char *message;
+panic(char *message)
 {
   (void) fprintf (stderr,
 		  "%s: %s\n", progname, message);
@@ -46,8 +45,7 @@ panic (message)
 #endif
 
 char *
-in_addr_arpa (dottedquad)
-     char *dottedquad;		/* input string with dotted quad */
+in_addr_arpa(char *dottedquad)
 {
   static char addrbuf[4 * 4 + sizeof (ARPA_ROOT) + 2];
   unsigned int a[4];
@@ -93,9 +91,7 @@ in_addr_arpa (dottedquad)
    and a boolean telling is it is a network name or a machine name.
  */
 char *
-getlocbyname (name, is_network)
-     const char *name;
-     short is_network;
+getlocbyname(const char *name, short is_network)
 {
   char *result;
   struct list_in_addr *list, *p;
@@ -146,9 +142,7 @@ getlocbyname (name, is_network)
    NULL if it failed. Argument is an IP address.
  */
 char *
-getlocbyaddr (addr, mask)
-     const struct in_addr addr;
-     const struct in_addr *mask;
+getlocbyaddr(const struct in_addr addr, const struct in_addr *mask)
 {
   struct in_addr netaddr;
   u_int32_t a;
@@ -209,10 +203,7 @@ getlocbyaddr (addr, mask)
    and the original address
  */
 char *
-getlocbynet (name, addr, mask)
-     char *name;
-     struct in_addr addr;
-     struct in_addr *mask;
+getlocbynet(char *name, struct in_addr addr, struct in_addr *mask)
 {
   char *network;
   char *result;
@@ -285,9 +276,7 @@ getlocbynet (name, addr, mask)
  *     you need to find it.                                     *
  ****************************************************************/
 int
-skipName (cp, endOfMsg)
-     u_char *cp;
-     u_char *endOfMsg;
+skipName(u_char *cp, u_char *endOfMsg)
 {
   int n;
 
@@ -304,13 +293,8 @@ skipName (cp, endOfMsg)
  *     it fills in the type, class, ttl, and data length        *
  ****************************************************************/
 int
-skipToData (cp, type, class, ttl, dlen, endOfMsg)
-     u_char *cp;
-     u_short *type;
-     u_short *class;
-     u_int32_t *ttl;
-     u_short *dlen;
-     u_char *endOfMsg;
+skipToData(u_char *cp, u_short *type, u_short *class, u_int32_t *ttl,
+        u_short *dlen, u_char *endOfMsg)
 {
   u_char *tmp_cp = cp;		/* temporary version of cp */
 
@@ -339,9 +323,7 @@ skipToData (cp, type, class, ttl, dlen, endOfMsg)
    book "DNS and BIND" (O'Reilly).
  */
 char *
-findRR (domain, requested_type)
-     char *domain;
-     int requested_type;
+findRR(char *domain, int requested_type)
 {
   char *result, *message;
 
@@ -484,8 +466,7 @@ return NULL;
 }
 
 struct list_in_addr *
-findA (domain)
-     char *domain;
+findA(char *domain)
 {
 
   struct list_in_addr *result, *end;

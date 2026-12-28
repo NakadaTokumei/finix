@@ -40,7 +40,7 @@ int test__paritydi2(di_int a)
 char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 char assumption_2[sizeof(si_int)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
     int i;
     for (i = 0; i < 10000; ++i)

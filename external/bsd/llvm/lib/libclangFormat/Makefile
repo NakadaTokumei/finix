@@ -1,18 +1,35 @@
-#	$NetBSD: Makefile,v 1.5 2015/01/29 20:41:37 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangFormat
 
 .include <bsd.init.mk>
 
 .PATH: ${CLANG_SRCDIR}/lib/Format
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/Format
 
-SRCS+=	BreakableToken.cpp \
+SRCS+= \
+	AffectedRangeManager.cpp \
+	BreakableToken.cpp \
 	ContinuationIndenter.cpp \
+	DefinitionBlockSeparator.cpp \
 	Format.cpp \
 	FormatToken.cpp \
+	FormatTokenLexer.cpp \
+	IntegerLiteralSeparatorFixer.cpp \
+	MacroCallReconstructor.cpp \
+	MacroExpander.cpp \
+	MatchFilePath.cpp \
+	NamespaceEndCommentsFixer.cpp \
+	NumericLiteralCaseFixer.cpp \
+	NumericLiteralInfo.cpp \
+	ObjCPropertyAttributeOrderFixer.cpp \
+	QualifierAlignmentFixer.cpp \
+	SortJavaScriptImports.cpp \
+	TokenAnalyzer.cpp \
 	TokenAnnotator.cpp \
 	UnwrappedLineFormatter.cpp \
 	UnwrappedLineParser.cpp \
+	UsingDeclarationsSorter.cpp \
 	WhitespaceManager.cpp
 
 .if defined(HOSTLIB)

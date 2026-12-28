@@ -28,9 +28,7 @@ int EVP_PKEY_assign(EVP_PKEY *pkey, int type, char *key);
 #define EVP_PKEY_assign_RSA(pkey,rsa) EVP_PKEY_assign((pkey),EVP_PKEY_RSA,\
                                         (char *)(rsa))
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
     RSA *rsa = NULL;
     NETSCAPE_SPKI *spki = NULL;
@@ -98,10 +96,7 @@ char *argv[];
 }
 
 /* This function is in the next version of SSLeay */
-int EVP_PKEY_assign(pkey, type, key)
-EVP_PKEY *pkey;
-int type;
-char *key;
+int EVP_PKEY_assign(EVP_PKEY *pkey, int type, char *key)
 {
     if (pkey == NULL)
         return (0);
@@ -122,9 +117,7 @@ char *key;
  * X509_REQ_set_pubkey() and NETSCAPE_SPKI_set_pubkey() as macros calling the
  * same function
  */
-int SPKI_set_pubkey(x, pkey)
-NETSCAPE_SPKI *x;
-EVP_PKEY *pkey;
+int SPKI_set_pubkey(NETSCAPE_SPKI *x, EVP_PKEY *pkey)
 {
     int ok = 0;
     X509_PUBKEY *pk;

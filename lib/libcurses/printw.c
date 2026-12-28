@@ -116,10 +116,7 @@ mvwprintw(WINDOW * win, int y, int x, const char *fmt,...)
  * Internal write-buffer-to-window function.
  */
 static int
-__winwrite(cookie, buf, n)
-	void   *cookie;
-	const char *buf;
-	int     n;
+__winwrite(void *cookie, const char *buf, int n)
 {
 	WINDOW *win;
 	int     c;

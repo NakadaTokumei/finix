@@ -9,17 +9,13 @@
 
 /*ARGSUSED*/
 int
-__sigsetjmp14(env, savemask)
-	sigjmp_buf env;
-	int savemask;
+__sigsetjmp14(sigjmp_buf env, int savemask)
 {
 	return (0);
 }
 
 /*ARGSUSED*/
 void
-__siglongjmp14(env, val)
-	sigjmp_buf env;
-	int val;
+__siglongjmp14(sigjmp_buf env, int val)
 {
 }

@@ -5057,8 +5057,7 @@ script_write_params6(struct client_state *client, const char *prefix,
  * requested_<option_name>=1
  * If it wasn't requested there won't be a variable.
  */
-static void script_write_requested6(client)
-	struct client_state *client;
+static void script_write_requested6(struct client_state *client)
 {
 	int i;
 	struct option **req;

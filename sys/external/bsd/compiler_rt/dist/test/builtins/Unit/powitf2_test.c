@@ -33,7 +33,7 @@ int test__powitf2(long double a, si_int b, long double expected)
 
 #endif
 
-int main()
+int main(void)
 {
 #if _ARCH_PPC
     if (test__powitf2(0, 0, 1))

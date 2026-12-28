@@ -234,7 +234,7 @@ omap_gpio_claim(char *owner, int nr, struct gpio **gpio)
 {
 	log_trace(&log, "%s s claiming %d\n", owner, nr);
 
-	if (nr < 0 && nr >= 32 * nbanks) {
+	if (nr < 0 || nr >= 32 * nbanks) {
 		log_warn(&log, "%s is claiming unknown GPIO number %d\n",
 		    owner, nr);
 		return EINVAL;
@@ -497,7 +497,7 @@ omap_gpio_init(struct gpio_driver *gpdrv)
 }
 
 int
-gpio_init()
+gpio_init(void)
 {
 	return omap_gpio_init(&drv);
 }

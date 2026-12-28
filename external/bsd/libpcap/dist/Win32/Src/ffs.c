@@ -41,8 +41,7 @@ static char sccsid[] = "@(#)ffs.c	8.1 (Berkeley) 6/4/93";
  * ffs -- vax ffs instruction
  */
 int
-ffs(mask)
-	register int mask;
+ffs(register int mask)
 {
 	register int bit;
 

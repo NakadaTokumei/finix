@@ -167,7 +167,7 @@ void rscan(Char **, void (*)(int));
 void tglob(Char **);
 void trim(Char **);
 #ifdef FILEC
-int sortscmp(const ptr_t, const ptr_t);
+int sortscmp(const void *, const void *);
 #endif /* FILEC */
 
 /*

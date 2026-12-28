@@ -93,7 +93,7 @@ static void dispatcher_thread(void *unused) {
 /****************************************************************************/
 /*      ddekit_dispatcher_thread_init                                       */
 /****************************************************************************/
-static void ddekit_dispatcher_thread_init()
+static void ddekit_dispatcher_thread_init(void)
 {
 
 	dispatch_th = ddekit_thread_create(dispatcher_thread, NULL, "dispatch");
@@ -124,7 +124,7 @@ void ddekit_init(void)
 /****************************************************************************/
 /*      dispatcher_shutdown                                                 */
 /****************************************************************************/
-void ddekit_shutdown() 
+void ddekit_shutdown(void) 
 {
 	ddekit_sem_up(exit_sem);
 }

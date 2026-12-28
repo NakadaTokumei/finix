@@ -129,8 +129,8 @@ static HANDLE con_out_ours = INVALID_HANDLE_VALUE; /* our own */
 HANDLE con_out = INVALID_HANDLE_VALUE;             /* current console */
 
 extern int quitting;
-static void win32_init_term();
-static void win32_deinit_term();
+static void win32_init_term(void);
+static void win32_deinit_term(void);
 
 #define FG_COLORS       (FOREGROUND_RED | FOREGROUND_GREEN | FOREGROUND_BLUE | FOREGROUND_INTENSITY)
 #define BG_COLORS       (BACKGROUND_RED | BACKGROUND_GREEN | BACKGROUND_BLUE | BACKGROUND_INTENSITY)
@@ -697,7 +697,7 @@ ltgetstr(capname, pp)
  * Get size of the output screen.
  */
 	public void
-scrsize()
+scrsize(void)
 {
 	register char *s;
 	int sys_height;
@@ -827,7 +827,7 @@ scrsize()
  * Figure out how many empty loops it takes to delay a millisecond.
  */
 	static void
-get_clock()
+get_clock(void)
 {
 	clock_t start;
 	
@@ -855,7 +855,7 @@ get_clock()
  * Delay for a specified number of milliseconds.
  */
 	static void
-dummy_func()
+dummy_func(void)
 {
 	static long delay_dummy = 0;
 	delay_dummy++;
@@ -1058,7 +1058,7 @@ special_key_str(key)
  * Get terminal capabilities via termcap.
  */
 	public void
-get_term()
+get_term(void)
 {
 #if MSDOS_COMPILER
 	auto_wrap = 1;
@@ -1462,7 +1462,7 @@ _settextposition(int row, int col)
  * Initialize the screen to the correct color at startup.
  */
 	static void
-initcolor()
+initcolor(void)
 {
 	SETCOLORS(nm_fg_color, nm_bg_color);
 #if 0
@@ -1495,7 +1495,7 @@ initcolor()
  * Termcap-like init with a private win32 console.
  */
 	static void
-win32_init_term()
+win32_init_term(void)
 {
 	CONSOLE_SCREEN_BUFFER_INFO scr;
 	COORD size;
@@ -1530,7 +1530,7 @@ win32_init_term()
  * Restore the startup console.
  */
 static void
-win32_deinit_term()
+win32_deinit_term(void)
 {
 	if (con_out_save == INVALID_HANDLE_VALUE)
 		return;
@@ -1546,7 +1546,7 @@ win32_deinit_term()
  * Initialize terminal
  */
 	public void
-init()
+init(void)
 {
 #if !MSDOS_COMPILER
 	if (!no_init)
@@ -1582,7 +1582,7 @@ init()
  * Deinitialize terminal
  */
 	public void
-deinit()
+deinit(void)
 {
 	if (!init_done)
 		return;
@@ -1609,7 +1609,7 @@ deinit()
  * Home cursor (move to upper left corner of screen).
  */
 	public void
-home()
+home(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_home, 1, putchr);
@@ -1624,7 +1624,7 @@ home()
  * Should scroll the display down.
  */
 	public void
-add_line()
+add_line(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_addline, sc_height, putchr);
@@ -1736,7 +1736,7 @@ remove_top(n)
  * Clear the screen.
  */
 	static void
-win32_clear()
+win32_clear(void)
 {
 	/*
 	 * This will clear only the currently visible rows of the NT
@@ -1833,7 +1833,7 @@ win32_scroll_up(n)
  * Move cursor to lower left corner of screen.
  */
 	public void
-lower_left()
+lower_left(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_lower_left, 1, putchr);
@@ -1847,7 +1847,7 @@ lower_left()
  * Move cursor to left position of current line.
  */
 	public void
-line_left()
+line_left(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_return, 1, putchr);
@@ -1879,7 +1879,7 @@ line_left()
  * (in lieu of SIGWINCH for WIN32).
  */
 	public void
-check_winch()
+check_winch(void)
 {
 #if MSDOS_COMPILER==WIN32C
 	CONSOLE_SCREEN_BUFFER_INFO scr;
@@ -1928,7 +1928,7 @@ goto_line(slinenum)
  * {{ Yuck!  There must be a better way to get a visual bell. }}
  */
 	static void
-create_flash()
+create_flash(void)
 {
 #if MSDOS_COMPILER==MSOFTC
 	struct videoconfig w;
@@ -1987,7 +1987,7 @@ create_flash()
  * Output the "visual bell", if there is one.
  */
 	public void
-vbell()
+vbell(void)
 {
 #if !MSDOS_COMPILER
 	if (*sc_visual_bell == '\0')
@@ -2051,7 +2051,7 @@ vbell()
  * Make a noise.
  */
 	static void
-beep()
+beep(void)
 {
 #if !MSDOS_COMPILER
 	putchr(CONTROL('G'));
@@ -2068,7 +2068,7 @@ beep()
  * Ring the terminal bell.
  */
 	public void
-bell()
+bell(void)
 {
 	if (quiet == VERY_QUIET)
 		vbell();
@@ -2080,7 +2080,7 @@ bell()
  * Clear the screen.
  */
 	public void
-clear()
+clear(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_clear, sc_height, putchr);
@@ -2099,7 +2099,7 @@ clear()
  * {{ This must not move the cursor. }}
  */
 	public void
-clear_eol()
+clear_eol(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_eol_clear, 1, putchr);
@@ -2158,7 +2158,7 @@ clear_eol()
  * Clear the screen if there's off-screen memory below the display.
  */
 	static void
-clear_eol_bot()
+clear_eol_bot(void)
 {
 #if MSDOS_COMPILER
 	clear_eol();
@@ -2175,7 +2175,7 @@ clear_eol_bot()
  * Leave the cursor at the beginning of the bottom line.
  */
 	public void
-clear_bot()
+clear_bot(void)
 {
 	/*
 	 * If we're in a non-normal attribute mode, temporarily exit
@@ -2239,7 +2239,7 @@ at_enter(attr)
 }
 
 	public void
-at_exit()
+at_exit(void)
 {
 #if !MSDOS_COMPILER
 	/* Undo things in the reverse order we did them.  */
@@ -2303,7 +2303,7 @@ apply_at_specials(attr)
  * and move the cursor left.
  */
 	public void
-backspace()
+backspace(void)
 {
 #if !MSDOS_COMPILER
 	/* 
@@ -2352,7 +2352,7 @@ backspace()
  * Output a plain backspace, without erasing the previous char.
  */
 	public void
-putbs()
+putbs(void)
 {
 #if !MSDOS_COMPILER
 	tputs(sc_backspace, 1, putchr);

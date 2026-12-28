@@ -34,8 +34,7 @@ int _net_stayopen;
 extern u_int32_t inet_network(const char *cp);
 
 void
-setnetent(f)
-	int f;
+setnetent(int f)
 {
 	if (netf == NULL)
 		netf = fopen(NETDB, "r" );
@@ -45,7 +44,7 @@ setnetent(f)
 }
 
 void
-endnetent()
+endnetent(void)
 {
 	if (netf) {
 		fclose(netf);
@@ -55,7 +54,7 @@ endnetent()
 }
 
 struct netent *
-getnetent()
+getnetent(void)
 {
 	char *p;
 	register char *cp, **q;
@@ -103,9 +102,7 @@ again:
 }
 
 static char *
-any(cp, match)
-	register char *cp;
-	char *match;
+any(register char *cp, char *match)
 {
 	register char *mp, c;
 

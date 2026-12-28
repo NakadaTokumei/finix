@@ -303,7 +303,7 @@ int AC97_init( DEV_STRUCT * pCC ) {
     if (OK != retVal)
         return (retVal);
 
-	set_nice_volume();
+    set_nice_volume();
 
     return OK;
 }

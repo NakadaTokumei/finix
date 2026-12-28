@@ -30,7 +30,7 @@ int test__addvdi3(di_int a, di_int b)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
 //     test__addvdi3(0x8000000000000000LL, -1);  // should abort
 //     test__addvdi3(-1, 0x8000000000000000LL);  // should abort

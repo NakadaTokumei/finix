@@ -179,7 +179,7 @@ static struct {
 #define	opack_icmp	out_pack.o_u.u_icmp
 static struct ip *opack_ip;
 
-static char optspace[MAX_IPOPTLEN];		/* record route space */
+static unsigned char optspace[MAX_IPOPTLEN];	/* record route space */
 static int optlen;
 
 static int npackets;				/* total packets to send */

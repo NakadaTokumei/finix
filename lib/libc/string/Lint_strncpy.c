@@ -9,10 +9,7 @@
 
 /*ARGSUSED*/
 char *
-strncpy(dst, src, n)
-	char *dst;
-	const char *src;
-	size_t n;
+strncpy(char *dst, const char *src, size_t n)
 {
 	return (0);
 }

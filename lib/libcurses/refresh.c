@@ -1310,8 +1310,7 @@ makech(int wy)
  *	Do a mvcur, leaving attributes if necessary.
  */
 static void
-domvcur(oy, ox, ny, nx)
-	int	oy, ox, ny, nx;
+domvcur(int oy, int ox, int ny, int nx)
 {
 #ifdef DEBUG
 	__CTRACE(__CTRACE_REFRESH, "domvcur: (%x,%d)=>(%d,%d)\n",
@@ -1679,8 +1678,8 @@ done:
  *	Scroll n lines, where n is starts - startw.
  */
 static void /* ARGSUSED */
-scrolln(starts, startw, curs, bot, top)
-	int	starts, startw, curs, bot, top;
+scrolln(int starts, int startw, int curs, int bot,
+        int top)
 {
 	int	i, oy, ox, n;
 

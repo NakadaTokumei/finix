@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 int
-bcmp(b1, b2, len)
-	const void *b1, *b2;
-	size_t len;
+bcmp(const void *b1, const void *b2, size_t len)
 {
 	return (0);
 }

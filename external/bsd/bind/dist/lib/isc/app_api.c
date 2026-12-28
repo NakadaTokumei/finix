@@ -199,7 +199,7 @@ isc_app_onrun(isc_mem_t *mctx, isc_task_t *task,
 }
 
 isc_result_t
-isc_app_run() {
+isc_app_run(void) {
 	if (isc_bind9)
 		return (isc__app_run());
 

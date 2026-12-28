@@ -52,7 +52,7 @@ jointhread(void *arg)
 }
 
 void
-rumptest_threadjoin()
+rumptest_threadjoin(void)
 {
 	struct lwp *newl;
 	int rv;
@@ -86,7 +86,7 @@ thethread(void *arg)
 }
 
 void
-rumptest_thread()
+rumptest_thread(void)
 {
 	struct lwp *newl;
 	int rv;

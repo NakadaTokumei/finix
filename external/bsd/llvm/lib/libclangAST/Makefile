@@ -1,26 +1,38 @@
-#	$NetBSD: Makefile,v 1.13 2015/01/29 20:41:36 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangAST
 
 .include <bsd.init.mk>
 
-.PATH: ${CLANG_SRCDIR}/lib/AST
+.PATH: \
+	${CLANG_SRCDIR}/lib/AST \
+	${CLANG_SRCDIR}/lib/AST/ByteCode
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/AST
 
-SRCS+=	APValue.cpp \
+SRCS+= \
+	APValue.cpp \
+	ASTConcept.cpp \
 	ASTConsumer.cpp \
 	ASTContext.cpp \
 	ASTDiagnostic.cpp \
 	ASTDumper.cpp \
 	ASTImporter.cpp \
+	ASTImporterLookupTable.cpp \
+	ASTStructuralEquivalence.cpp \
 	ASTTypeTraits.cpp \
+	AttrDocTable.cpp \
 	AttrImpl.cpp \
-	CXXInheritance.cpp \
+	Availability.cpp \
 	Comment.cpp \
 	CommentBriefParser.cpp \
 	CommentCommandTraits.cpp \
 	CommentLexer.cpp \
 	CommentParser.cpp \
 	CommentSema.cpp \
+	ComparisonCategories.cpp \
+	ComputeDependence.cpp \
+	CXXInheritance.cpp \
+	DataCollection.cpp \
 	Decl.cpp \
 	DeclarationName.cpp \
 	DeclBase.cpp \
@@ -28,39 +40,92 @@ SRCS+=	APValue.cpp \
 	DeclFriend.cpp \
 	DeclGroup.cpp \
 	DeclObjC.cpp \
+	DeclOpenACC.cpp \
 	DeclOpenMP.cpp \
 	DeclPrinter.cpp \
 	DeclTemplate.cpp \
+	DynamicRecursiveASTVisitor.cpp \
+	ParentMapContext.cpp \
 	Expr.cpp \
 	ExprClassification.cpp \
+	ExprConcepts.cpp \
 	ExprConstant.cpp \
 	ExprCXX.cpp \
+	ExprObjC.cpp \
+	ExternalASTMerger.cpp \
 	ExternalASTSource.cpp \
+	FormatString.cpp \
+	InferAlloc.cpp \
 	InheritViz.cpp \
+	BitcastBuffer.cpp \
+	ByteCodeEmitter.cpp \
+	Compiler.cpp \
+	Context.cpp \
+	Descriptor.cpp \
+	Disasm.cpp \
+	EvalEmitter.cpp \
+	Function.cpp \
+	InterpBuiltin.cpp \
+	InterpBuiltinBitCast.cpp \
+	Floating.cpp \
+	EvaluationResult.cpp \
+	DynamicAllocator.cpp \
+	InitMap.cpp \
+	Interp.cpp \
+	InterpBlock.cpp \
+	InterpFrame.cpp \
+	InterpStack.cpp \
+	InterpState.cpp \
+	Pointer.cpp \
+	PrimType.cpp \
+	Program.cpp \
+	Record.cpp \
+	Source.cpp \
+	State.cpp \
+	MemberPointer.cpp \
+	InterpShared.cpp \
+	HLSLResource.cpp \
 	ItaniumCXXABI.cpp \
 	ItaniumMangle.cpp \
+	JSONNodeDumper.cpp \
 	Mangle.cpp \
 	MicrosoftCXXABI.cpp \
 	MicrosoftMangle.cpp \
-	NSAPI.cpp \
 	NestedNameSpecifier.cpp \
+	NSAPI.cpp \
+	ODRDiagsEmitter.cpp \
+	ODRHash.cpp \
+	OpenACCClause.cpp \
+	OpenMPClause.cpp \
+	OSLog.cpp \
 	ParentMap.cpp \
+	PrintfFormatString.cpp \
+	QualTypeNames.cpp \
+	Randstruct.cpp \
 	RawCommentList.cpp \
 	RecordLayout.cpp \
 	RecordLayoutBuilder.cpp \
+	ScanfFormatString.cpp \
 	SelectorLocationsKind.cpp \
 	Stmt.cpp \
+	StmtCXX.cpp \
 	StmtIterator.cpp \
+	StmtObjC.cpp \
+	StmtOpenACC.cpp \
+	StmtOpenMP.cpp \
 	StmtPrinter.cpp \
 	StmtProfile.cpp \
 	StmtViz.cpp \
 	TemplateBase.cpp \
 	TemplateName.cpp \
+	TextNodeDumper.cpp \
 	Type.cpp \
 	TypeLoc.cpp \
 	TypePrinter.cpp \
-	VTTBuilder.cpp \
-	VTableBuilder.cpp
+	VTableBuilder.cpp \
+	VTTBuilder.cpp
+
+# TableGen/generated deps from CMake: ClangAttrDocTable Opcodes omp_gen ClangDriverOptions intrinsics_gen target_parser_gen
 
 .if defined(HOSTLIB)
 .include <bsd.hostlib.mk>

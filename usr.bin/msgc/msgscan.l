@@ -120,7 +120,8 @@ message { return MESSAGE; }
 #ifdef SCAN
 YYSTYPE yylval;
 
-main()
+int
+main(void)
 {
   int val;
 

@@ -29,7 +29,7 @@ int test__mulvsi3(si_int a, si_int b, si_int expected)
     return x != expected;
 }
 
-int main()
+int main(void)
 {
     if (test__mulvsi3(0, 0, 0))
         return 1;

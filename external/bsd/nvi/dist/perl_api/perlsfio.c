@@ -56,11 +56,7 @@ __RCSID("$NetBSD: perlsfio.c,v 1.3 2014/01/26 21:43:45 christos Exp $");
 #define NIL(type)       ((type)0)
 
 static int
-sfnviwrite(f, buf, n, disc)
-Sfio_t* f;      /* stream involved */
-char*           buf;    /* buffer to read into */
-int             n;      /* number of bytes to read */
-Sfdisc_t*       disc;   /* discipline */        
+sfnviwrite(Sfio_t *f, char *buf, int n, Sfdisc_t *disc)
 {
 	SCR *scrp;
 
@@ -77,8 +73,7 @@ Sfdisc_t*       disc;   /* discipline */
  */
 
 Sfdisc_t *
-sfdcnewnvi(scrp)
-	SCR *scrp;
+sfdcnewnvi(SCR *scrp)
 {
 	Sfdisc_t*   disc;
 

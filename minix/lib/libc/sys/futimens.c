@@ -5,7 +5,7 @@
 #include <string.h>
 #include <sys/stat.h>
 
-int futimens(int fd, const struct timespec tv[2])
+int futimens(int fd, const struct timespec *tv)
 {
   message m;
   static const struct timespec now[2] = { {0, UTIME_NOW}, {0, UTIME_NOW} };

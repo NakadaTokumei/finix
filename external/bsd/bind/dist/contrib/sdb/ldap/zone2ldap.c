@@ -61,13 +61,13 @@ typedef struct LDAP_INFO
 ldap_info;
 
 /* usage Info */
-void usage ();
+void usage (void);
 
 /* Add to the ldap dit */
 void add_ldap_values (ldap_info * ldinfo);
 
 /* Init an ldap connection */
-void init_ldap_conn ();
+void init_ldap_conn (void);
 
 /* Ldap error checking */
 void ldap_result_check (char *msg, char *dn, int err);
@@ -678,7 +678,7 @@ build_dn_from_dc_list (char **dc_list, unsigned int ttl, int flag)
 
 /* Initialize LDAP Conn */
 void
-init_ldap_conn ()
+init_ldap_conn (void)
 {
   int result;
   conn = ldap_open (ldapsystem, LDAP_PORT);
@@ -731,7 +731,7 @@ add_ldap_values (ldap_info * ldinfo)
 
 /* name says it all */
 void
-usage ()
+usage (void)
 {
   fprintf (stderr,
 	   "zone2ldap -D [BIND DN] -w [BIND PASSWORD] -b [BASE DN] -z [ZONE] -f [ZONE FILE] -h [LDAP HOST]

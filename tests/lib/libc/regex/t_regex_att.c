@@ -50,7 +50,7 @@ __RCSID("$NetBSD: t_regex_att.c,v 1.1 2012/08/24 20:24:40 jmmv Exp $");
 #include <atf-c.h>
 
 static const char sep[] = "\r\n\t";
-static const char delim[3] = "\\\\\0";
+static const char delim[3] __attribute__((__nonstring__)) = "\\\\\0";
 
 
 static void

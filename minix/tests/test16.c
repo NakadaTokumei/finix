@@ -29,9 +29,7 @@ void test16g(void);
 void test16h(void);
 void get_times(char *name, time_t *a, time_t *c, time_t *m);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m;
 
@@ -56,7 +54,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test16init()
+void test16init(void)
 {
 /* Test atime, ctime, and mtime. */
 
@@ -89,7 +87,7 @@ void test16init()
    * set all 3 times on the created object, and ctime and mtime of the dir.
    */
 
-void test16a()
+void test16a(void)
 {
 /* Test creat(). */
 
@@ -111,7 +109,7 @@ void test16a()
   if (unlink("T16.b") < 0) e(14);
 }
 
-void test16b()
+void test16b(void)
 {
   /* Test the times for mkfifo. */
   int fd;
@@ -132,7 +130,7 @@ void test16b()
   if (unlink("T16.c") < 0) e(21);
 }
 
-void test16c()
+void test16c(void)
 {
   /* Test the times for mkdir. */
   time_t a, c, m, pa, pc, pm, xa, xc, xm;
@@ -156,7 +154,7 @@ void test16c()
   if (xc != xm) e(30);
 }
 
-void test16d()
+void test16d(void)
 {
   /* Test open(file, O_TRUNC). */
   int fd;
@@ -193,7 +191,7 @@ void test16d()
   if (close(fd) != 0) e(93);
 }
 
-void test16e()
+void test16e(void)
 {
   /* Test the times for link/unlink. */
   time_t a, c, m, pa, pc, pm, xa, xc, xm, ya, yc, ym;
@@ -234,7 +232,7 @@ void test16e()
   if (unlink("T16.e") != 0) e(58);
 }
 
-void test16f()
+void test16f(void)
 {
   /* Test rename, read, write, chmod, utime. */
   int fd, fd1, fd2, fd3, fd4;
@@ -290,7 +288,7 @@ void test16f()
   if (unlink("T16.k") != 0) e(86); 
 }
 
-void test16g()
+void test16g(void)
 {
   /* Test the times for truncate. */
   time_t a, c, m, ta, tc, tm;
@@ -310,7 +308,7 @@ void test16g()
 
 }
 
-void test16h()
+void test16h(void)
 {
   /* Test utimes, futimes, lutimes, futimens, utimensat. */
   int fd, fd1, fd2, fd3, fd4;
@@ -361,9 +359,7 @@ void test16h()
   if (unlink("T16.q") != 0) e(113);
 }
 
-void get_times(name, a, c, m)
-char *name;
-time_t *a, *c, *m;
+void get_times(char *name, time_t *a, time_t *c, time_t *m)
 {
   struct stat s;
 

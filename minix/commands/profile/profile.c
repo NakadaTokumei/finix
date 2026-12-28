@@ -196,7 +196,7 @@ int handle_args(int argc, char *argv[])
 }
 
 
-int start()
+int start(void)
 {
  /* This is the "starter process" for statistical profiling.
   *
@@ -262,7 +262,7 @@ int start()
 }
 
 
-int stop()
+int stop(void)
 {
   /* This is the "stopper" process for statistical profiling.
    *
@@ -296,7 +296,7 @@ int stop()
 }
 
 
-int alloc_mem()
+int alloc_mem(void)
 {
   if ((mem_ptr = malloc(mem_size)) == 0) {
 	fprintf(stderr, "Unable to allocate memory.\n");
@@ -308,7 +308,7 @@ int alloc_mem()
 }
 
 
-int init_outfile()
+int init_outfile(void)
 {
   if ((outfile_fd = open(outfile, O_CREAT | O_TRUNC | O_WRONLY)) <= 0) {
 	fprintf(stderr, "Unable to create outfile %s.\n", outfile);
@@ -319,7 +319,7 @@ int init_outfile()
 }
 
 
-int create_named_pipe()
+int create_named_pipe(void)
 {
   if ((mkfifo(NPIPE, S_IRUSR | S_IWUSR) == -1) && (errno != EEXIST)) {
 	fprintf(stderr, "Unable to create named pipe %s.\n", NPIPE);
@@ -329,7 +329,7 @@ int create_named_pipe()
 }
 
 
-void detach()
+void detach(void)
 {
   setsid();
   (void) chdir("/");
@@ -364,7 +364,7 @@ static char * get_proc_name(endpoint_t ep)
 	return NULL;
 }
 
-int write_outfile()
+int write_outfile(void)
 {
   ssize_t n;
   int written;
@@ -391,7 +391,7 @@ int write_outfile()
   return 0;
 }
 
-int write_outfile_sprof()
+int write_outfile_sprof(void)
 {
   int towrite;
   ssize_t written, written_total = 0;

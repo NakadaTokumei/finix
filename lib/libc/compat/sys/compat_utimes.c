@@ -52,7 +52,7 @@ __warn_references(futimes,
  * libc12 compatible f,l,utimes routine.
  */
 int
-utimes(const char *path, const struct timeval50 *tv50)
+utimes(const char *path, const struct timeval50 tv50[2])
 {
 	struct timeval tv[2];
 
@@ -64,7 +64,7 @@ utimes(const char *path, const struct timeval50 *tv50)
 }
 
 int
-lutimes(const char *path, const struct timeval50 *tv50)
+lutimes(const char *path, const struct timeval50 tv50[2])
 {
 	struct timeval tv[2];
 
@@ -76,7 +76,7 @@ lutimes(const char *path, const struct timeval50 *tv50)
 }
 
 int
-futimes(int fd, const struct timeval50 *tv50)
+futimes(int fd, const struct timeval50 tv50[2])
 {
 	struct timeval tv[2];
 

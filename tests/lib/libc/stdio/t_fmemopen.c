@@ -37,12 +37,12 @@
 #include <assert.h>
 #include <stdio.h>
 #define ATF_TC(arg0)		static void arg0##_head(void)
-#define ATF_TC_HEAD(arg0, arg1)	static void arg0##_head()
+#define ATF_TC_HEAD(arg0, arg1)	static void arg0##_head(void)
 #define atf_tc_set_md_var(arg0, arg1, ...) do {	\
 	printf(__VA_ARGS__);			\
 	puts("");				\
 } while (/*CONSTCOND*/0)
-#define ATF_TC_BODY(arg0, arg1)	static void arg0##_body()
+#define ATF_TC_BODY(arg0, arg1)	static void arg0##_body(void)
 #define ATF_CHECK(arg0)		assert(arg0)
 #define ATF_TP_ADD_TCS(arg0)	int main(void)
 #define ATF_TP_ADD_TC(arg0, arg1) arg1##_head(); arg1##_body()

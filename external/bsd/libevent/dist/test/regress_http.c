@@ -3451,7 +3451,7 @@ struct terminate_state {
 	struct evhttp_request *req;
 	struct bufferevent *bev;
 	evutil_socket_t fd;
-	int gotclosecb: 1;
+	unsigned int gotclosecb: 1;
 };
 
 static void

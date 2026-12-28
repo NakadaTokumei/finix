@@ -37,7 +37,7 @@
 #include <crypto/cryptodev.h>
 
 unsigned char key[] = "abcdefgh";
-char plaintx[16] = "1234567890123456";
+char plaintx[16] __attribute__((__nonstring__)) = "1234567890123456";
 
 int
 main(void)

@@ -185,7 +185,8 @@ scroll { return SCROLL; }
 #ifdef SCAN
 YYSTYPE yylval;
 
-main()
+int
+main(void)
 {
   int val;
 

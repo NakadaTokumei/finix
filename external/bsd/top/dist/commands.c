@@ -551,12 +551,13 @@ renice_procs(char *str)
  * returns will be returned by command_process.
  */
 
-static void
+static int
 cmd_quit(globalstate *gstate)
 
 {
     quit(EX_OK);
     /*NOTREACHED*/
+    return CMD_OK;
 }
 
 static int
@@ -970,7 +971,7 @@ command command_table[] = {
     { '#', cmd_number, NULL },
     { 'o', cmd_order, "specify sort order (see below)" },
     { 'p', cmd_pid, "select a single pid" },
-    { 'q', (int (*)(globalstate *))cmd_quit, "quit" },
+    { 'q', cmd_quit, "quit" },
 #ifdef ENABLE_KILL
     { 'r', cmd_renice, "renice a process" },
 #endif

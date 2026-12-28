@@ -13,12 +13,12 @@ static void magic_srand(unsigned int seed)
     magic_rand_next = (unsigned long) seed;
 }
 
-static int magic_rand()
+static int magic_rand(void)
 {
     magic_rand_next = magic_rand_next * 1103515245 + 12345;
     return (int)(magic_rand_next % ((unsigned long)RAND_MAX + 1));
 }
-static int magic_rand_seed()
+static int magic_rand_seed(void)
 {
     int x;
     return (int)&x + (int)&magic_rand_seed;
@@ -113,7 +113,7 @@ PUBLIC void magic_asr_permute_dsentries(struct _magic_dsentry **first_dsentry_pt
     *first_dsentry_ptr = first_dsentry;
 }
 
-PUBLIC void magic_asr_init(){
+PUBLIC void magic_asr_init(void){
     int seed, heap_offset;
     if(_magic_asr_seed){
         seed = _magic_asr_seed;

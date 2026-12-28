@@ -22,9 +22,7 @@ int main(int argc, char *argv []);
 void test6a(void);
 void test6b(void);
 
-int main(argc, argv)
-int argc;
-char *argv[];
+int main(int argc, char *argv[])
 {
   int i, m = 0xFFFF;
 
@@ -41,7 +39,7 @@ char *argv[];
   return(-1);			/* impossible */
 }
 
-void test6a()
+void test6a(void)
 {
 /* Test sbrk() and brk(). */
 
@@ -91,7 +89,7 @@ void test6a()
   if (sbrk(0) != addr) e(12);
 }
 
-void test6b()
+void test6b(void)
 {
   int i, err;
 

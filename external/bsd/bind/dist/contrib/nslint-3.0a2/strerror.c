@@ -43,8 +43,7 @@ static const char sccsid[] = "@(#)strerror.c	8.1 (Berkeley) 6/4/93";
 #endif
 
 char *
-strerror(num)
-	int num;
+strerror(int num)
 {
 	extern int sys_nerr;
 	extern char *sys_errlist[];

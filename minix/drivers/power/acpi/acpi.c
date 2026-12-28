@@ -119,7 +119,7 @@ static int sef_cb_init_fresh(int type, sef_init_info_t *info)
 	return OK;
 }
 
-static void sef_local_startup()
+static void sef_local_startup(void)
 {
   /* Register init callbacks. */
   sef_setcb_init_fresh(sef_cb_init_fresh);

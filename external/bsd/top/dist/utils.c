@@ -695,7 +695,7 @@ time_mark(struct timeval *tv)
 }
 
 unsigned int
-time_elapsed()
+time_elapsed(void)
 
 {
     return elapsed_msecs;

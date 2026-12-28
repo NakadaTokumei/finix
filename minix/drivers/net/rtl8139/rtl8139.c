@@ -1413,6 +1413,8 @@ static int rl_handler(re_t *rep)
 						32);
 					rep->re_ertxth= ertxth;
 				}
+#else
+				(void)ertxth;
 #endif
 			}
 			rep->re_tx[tx_tail].ret_busy= FALSE;

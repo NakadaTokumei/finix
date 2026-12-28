@@ -94,7 +94,7 @@ static DST_KEY *dst_s_get_key_struct(const char *name, const int alg,
  *	none
  */
 void
-dst_init()
+dst_init(void)
 {
 	char *s;
 	unsigned len;

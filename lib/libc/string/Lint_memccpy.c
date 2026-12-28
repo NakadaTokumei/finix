@@ -9,11 +9,7 @@
 
 /*ARGSUSED*/
 void *
-memccpy(dst, src, c, n)
-	void *dst;
-	const void *src;
-	int c;
-	size_t n;
+memccpy(void *dst, const void *src, int c, size_t n)
 {
 	return(0);
 }

@@ -720,7 +720,7 @@ mass_storage_check_error(void)
  *    mass_storage_try_first_open                                            *
  *===========================================================================*/
 static int
-mass_storage_try_first_open()
+mass_storage_try_first_open(void)
 {
 	unsigned int llba;
 	unsigned int blen;

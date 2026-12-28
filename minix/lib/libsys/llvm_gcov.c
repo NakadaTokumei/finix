@@ -63,7 +63,7 @@ typedef void (*flush_cb_t)(void);
  * Except for llvm_gcda_emit_function(), these functions are already declared
  * in the 3.5+ ABI style.  With the 3.4 ABI, some parameters may have garbage.
  */
-void llvm_gcda_start_file(const char *, const char *, uint32_t);
+void llvm_gcda_start_file(const char *, const char[4], uint32_t);
 void llvm_gcda_emit_function(uint32_t, const char *,
 #if LLVM_35
 	uint32_t, uint8_t, uint32_t);

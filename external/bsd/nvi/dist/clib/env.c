@@ -146,8 +146,7 @@ setenv(name, value, rewrite)
  * PUBLIC: #endif
  */
 void
-unsetenv(name)
-	char *name;
+unsetenv(char *name)
 {
 	extern char **environ;
 	register char **p;

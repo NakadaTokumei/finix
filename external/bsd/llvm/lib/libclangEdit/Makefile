@@ -1,12 +1,14 @@
-#	$NetBSD: Makefile,v 1.1 2012/04/04 10:42:04 joerg Exp $
+# Auto-generated from LLVM 23.1.8 CMakeLists.txt by gen-llvm23-bsd-makefiles.py
 
 LIB=	clangEdit
 
 .include <bsd.init.mk>
 
 .PATH: ${CLANG_SRCDIR}/lib/Edit
+CPPFLAGS+=	-I${CLANG_SRCDIR}/lib/Edit
 
-SRCS+=	Commit.cpp \
+SRCS+= \
+	Commit.cpp \
 	EditedSource.cpp \
 	RewriteObjCFoundationAPI.cpp
 

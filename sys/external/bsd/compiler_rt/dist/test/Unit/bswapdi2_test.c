@@ -30,7 +30,7 @@ int test__bswapdi2(uint64_t a, uint64_t expected)
 }
 #endif
 
-int main()
+int main(void)
 {
 #if __arm__
     if (test__bswapdi2(0x123456789ABCDEF0LL, 0xF0DEBC9A78563412LL))

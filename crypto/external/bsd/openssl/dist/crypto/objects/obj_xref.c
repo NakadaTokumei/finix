@@ -196,7 +196,7 @@ void OBJ_sigid_free(void)
 
 #ifdef OBJ_XREF_TEST
 
-main()
+main(void)
 {
     int n1, n2, n3;
 

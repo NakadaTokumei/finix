@@ -37,7 +37,7 @@ char assumption_1[sizeof(di_int) == 2*sizeof(si_int)] = {0};
 char assumption_2[sizeof(di_int)*CHAR_BIT == 64] = {0};
 char assumption_3[sizeof(float)*CHAR_BIT == 32] = {0};
 
-int main()
+int main(void)
 {
     if (test__floatdisf(0, 0.0F))
         return 1;

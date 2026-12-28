@@ -665,7 +665,7 @@ summary_format_memory(int x, int y, long *numbers, const char **names, int *cidx
  */
 
 int
-display_resize()
+display_resize(void)
 
 {
     register int top_lines;
@@ -732,14 +732,14 @@ display_resize()
 }
 
 int
-display_lines()
+display_lines(void)
 
 {
     return(smart_terminal ? screen_length : Largest);
 }
 
 int
-display_columns()
+display_columns(void)
 
 {
     return(display_width);
@@ -1313,7 +1313,7 @@ u_cpustates(int *states)
 }
 
 void
-z_cpustates()
+z_cpustates(void)
 
 {
     register int i, c;
@@ -1591,7 +1591,7 @@ u_process(int line, char *new_line)
 }
 
 void
-i_endscreen()
+i_endscreen(void)
 
 {
     if (smart_terminal)
@@ -1608,7 +1608,7 @@ i_endscreen()
 }
 
 void
-u_endscreen()
+u_endscreen(void)
 
 {
     if (smart_terminal)
@@ -1757,7 +1757,7 @@ message_error(const char *msgfmt, ...)
  */
 
 void
-message_clear()
+message_clear(void)
 
 {
     /* remove any existing message */
@@ -1957,14 +1957,14 @@ readline(char *buffer, int size, int numeric)
 }
 
 void
-display_pagerstart()
+display_pagerstart(void)
 
 {
     display_clear();
 }
 
 void
-display_pagerend()
+display_pagerend(void)
 
 {
     char ch;

@@ -9,9 +9,7 @@
 
 /*ARGSUSED*/
 char *
-strcat(s, append)
-	char *s;
-	const char *append;
+strcat(char *s, const char *append)
 {
 	return (0);
 }

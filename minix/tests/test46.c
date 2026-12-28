@@ -62,7 +62,7 @@ int main(int argc, char *argv[])
   return(-1);	/* Unreachable */
 }
 
-void limit_test() {
+void limit_test(void) {
 /* According to POSIX 2008 a process can have up to NGROUPS_MAX simultaneous
  * supplementary group IDs. The minimum acceptable value is _POSIX_NGROUPS_MAX.
  * In turn, _POSIX_NGROUPS_MAX is defined as 8. */
@@ -72,7 +72,7 @@ void limit_test() {
   if (NGROUPS_MAX < _POSIX_NGROUPS_MAX) e(2);
 }
 
-void api_test() {
+void api_test(void) {
 /* int getgroups( int gidsetsize, gid_t grouplist[]);
  * int setgroups( int size_t size, const gid_t grouplist[]);
  */
@@ -188,7 +188,7 @@ void api_test() {
   free(grouplist2);
 }
 
-void group_test() {
+void group_test(void) {
 /* To test supplemental group support we're going to create a temporary
  * directory that can only be accessed (x bit) by members of our imaginary
  * group, read from (r bit) and written to (w bit). 
@@ -289,7 +289,7 @@ int dotest( void (*func)(void) ) {
   return(test_result);
 }
 
-void group_test_1() {
+void group_test_1(void) {
 /* Test x bit for group access. Exit value is 1 when we were able to read from
  * the directory and 0 otherwise. */
   DIR *dirp = NULL;
@@ -300,7 +300,7 @@ void group_test_1() {
   exit(dirp != NULL); /* If not NULL, we were able to access it */
 }
 
-void group_test_2() {
+void group_test_2(void) {
 /* Test x bit for group access. Exit value is 1 when we were able to access 
  * inode data of the directory and 0 otherwise. */
   struct stat buf;
@@ -312,7 +312,7 @@ void group_test_2() {
   exit(res == 0);
 }
 
-void group_test_3() {
+void group_test_3(void) {
 /* Test wx bits for group access. Exit value is 1 when we were able to write to 
  * the directory and 0 otherwise. */
   int fd;
@@ -324,7 +324,7 @@ void group_test_3() {
   exit(fd != -1); 
 }
 
-void group_test_4() {
+void group_test_4(void) {
 /* Test w bit for group access. Exit value is 1 when we were able to rename a 
  * the directory and 0 otherwise. */
   int res;
@@ -336,7 +336,7 @@ void group_test_4() {
   exit(res == 0); 
 }
 
-void group_test_5() {
+void group_test_5(void) {
 /* Test x bit for group access. Exit value is 1 when we were able to read from
  * the directory and 0 otherwise. */
   DIR *dirp = NULL;

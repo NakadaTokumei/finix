@@ -86,8 +86,7 @@ __mvcur(int ly, int lx, int y, int x, int in_refresh)
 }
 
 static void
-fgoto(in_refresh)
-	int	 in_refresh;
+fgoto(int in_refresh)
 {
 	int	 c, l;
 	char	*cgp;
@@ -197,8 +196,7 @@ fgoto(in_refresh)
 static int plodcnt, plodflg;
 
 static int
-plodput(c)
-	int	 c;
+plodput(int c)
 {
 	if (plodflg)
 		--plodcnt;
@@ -208,8 +206,7 @@ plodput(c)
 }
 
 static int
-plod(cnt, in_refresh)
-	int	 cnt, in_refresh;
+plod(int cnt, int in_refresh)
 {
 	int	 i, j, k, soutcol, soutline;
 
@@ -466,8 +463,7 @@ out:	if (plodflg) {
  * the case where col > COLS, even if ts does not divide COLS.
  */
 static int
-tabcol(col, ts)
-	int	 col, ts;
+tabcol(int col, int ts)
 {
 	int	 offset;
 
