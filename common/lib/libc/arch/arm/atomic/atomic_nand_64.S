@@ -1,4 +1,4 @@
-/*	$NetBSD: atomic_nand_64.S,v 1.3 2014/03/04 16:15:28 matt Exp $	*/
+/*	$NetBSD: atomic_nand_64.S,v 1.7 2021/07/28 07:32:20 skrll Exp $	*/
 /*-
  * Copyright (c) 2013 The NetBSD Foundation, Inc.
  * All rights reserved.
@@ -30,35 +30,37 @@
 
 #include "atomic_op_asm.h"
 
-#ifdef _ARM_ARCH_6
+#if defined(_ARM_ARCH_6)
 
 ENTRY_NP(_atomic_nand_64_nv)
-	push	{r3,r4}			/* save temporary */
+	push	{r3, r4}		/* save temporary */
 #ifndef __ARM_EABI__
 	mov	r3, r2
 	mov	r2, r1
 #endif
 	mov	ip, r0			/* need r0 for return value */
 1:	ldrexd	r0, r1, [ip]		/* load old value */
-	mvns	r0, r0			/* complement old value */
-	mvns	r1, r1			/* complement old value */
-	ands	r0, r0, r2		/* calculate new value */
-	ands	r1, r1, r3		/* calculate new value */
+	ands	r0, r0, r2		/* calculate new value step 1 */
+	ands	r1, r1, r3		/* calculate new value step 2 */
+	mvns	r0, r0			/* ... complement for new value */
+	mvns	r1, r1			/* ... complement for new value */
 	strexd	r4, r0, r1, [ip]	/* try to store */
 	cmp	r4, #0			/*   succeed? */
 	bne	1b			/*     no, try again? */
-#ifdef _ARM_ARCH_7
-	dmb
-#else
-	mcr	p15, 0, r4, c7, c10, 5	/* data memory barrier */
-#endif
-	pop	{r3,r4}			/* restore temporary */
+	pop	{r3, r4}		/* restore temporary */
 	RET				/* return new value */
 END(_atomic_nand_64_nv)
 
 STRONG_ALIAS(_atomic_nand_64,_atomic_nand_64_nv)
 ATOMIC_OP_ALIAS(atomic_nand_64_nv,_atomic_nand_64_nv)
 ATOMIC_OP_ALIAS(atomic_nand_64,_atomic_nand_64_nv)
-CRT_ALIAS(__sync_nand_and_fetch_8,_atomic_nand_64_nv)
+
+ENTRY_NP(__sync_nand_and_fetch_8)
+	push	{r4, lr}
+	DMB
+	bl	_atomic_nand_64_nv
+	DMB
+	pop	{r4, pc}
+END(__sync_nand_and_fetch_8)
 
 #endif /* _ARM_ARCH_6 */

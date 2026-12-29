@@ -1,4 +1,4 @@
-/*	$NetBSD: pthread_atfork.c,v 1.10 2015/01/20 18:31:25 christos Exp $	*/
+/*	$NetBSD: pthread_atfork.c,v 1.17.2.2 2026/10/26 06:06:21 martin Exp $	*/
 
 /*-
  * Copyright (c) 2002 The NetBSD Foundation, Inc.
@@ -31,15 +31,18 @@
 
 #include <sys/cdefs.h>
 #if defined(LIBC_SCCS) && !defined(lint)
-__RCSID("$NetBSD: pthread_atfork.c,v 1.10 2015/01/20 18:31:25 christos Exp $");
+__RCSID("$NetBSD: pthread_atfork.c,v 1.17.2.2 2026/10/26 06:06:21 martin Exp $");
 #endif /* LIBC_SCCS and not lint */
 
 #include "namespace.h"
 
+#include <sys/queue.h>
+#include <sys/mman.h>
 #include <errno.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include <sys/queue.h>
+
+#include "extern.h"
 #include "reentrant.h"
 
 #ifdef __weak_alias
@@ -48,6 +51,13 @@ __weak_alias(fork, _fork)
 #endif /* __weak_alias */
 
 pid_t	__fork(void);	/* XXX */
+pid_t	__locked_fork(int *) __weak; /* XXX */
+
+pid_t
+__locked_fork(int *my_errno)
+{
+	return __fork();
+}
 
 struct atfork_callback {
 	SIMPLEQ_ENTRY(atfork_callback) next;
@@ -73,11 +83,14 @@ static struct atfork_callback_q childq = SIMPLEQ_HEAD_INITIALIZER(childq);
 static struct atfork_callback *
 af_alloc(void)
 {
+	void *rv;
 
 	if (atfork_builtin.fn == NULL)
 		return &atfork_builtin;
 
-	return malloc(sizeof(atfork_builtin));
+	rv = mmap(0, sizeof(atfork_builtin), PROT_READ|PROT_WRITE,
+	    MAP_PRIVATE | MAP_ANON, -1, 0);
+	return rv == MAP_FAILED ? NULL : rv;
 }
 
 static void
@@ -85,7 +98,7 @@ af_free(struct atfork_callback *af)
 {
 
 	if (af != &atfork_builtin)
-		free(af);
+		munmap(af, sizeof(*af));
 }
 
 int
@@ -93,15 +106,20 @@ pthread_atfork(void (*prepare)(void), void (*parent)(void),
     void (*child)(void))
 {
 	struct atfork_callback *newprepare, *newparent, *newchild;
+	sigset_t mask, omask;
+	int error;
 
 	newprepare = newparent = newchild = NULL;
+
+	sigfillset(&mask);
+	thr_sigsetmask(SIG_SETMASK, &mask, &omask);
 
 	mutex_lock(&atfork_lock);
 	if (prepare != NULL) {
 		newprepare = af_alloc();
 		if (newprepare == NULL) {
-			mutex_unlock(&atfork_lock);
-			return ENOMEM;
+			error = ENOMEM;
+			goto out;
 		}
 		newprepare->fn = prepare;
 	}
@@ -111,8 +129,8 @@ pthread_atfork(void (*prepare)(void), void (*parent)(void),
 		if (newparent == NULL) {
 			if (newprepare != NULL)
 				af_free(newprepare);
-			mutex_unlock(&atfork_lock);
-			return ENOMEM;
+			error = ENOMEM;
+			goto out;
 		}
 		newparent->fn = parent;
 	}
@@ -124,8 +142,8 @@ pthread_atfork(void (*prepare)(void), void (*parent)(void),
 				af_free(newprepare);
 			if (newparent != NULL)
 				af_free(newparent);
-			mutex_unlock(&atfork_lock);
-			return ENOMEM;
+			error = ENOMEM;
+			goto out;
 		}
 		newchild->fn = child;
 	}
@@ -142,9 +160,11 @@ pthread_atfork(void (*prepare)(void), void (*parent)(void),
 		SIMPLEQ_INSERT_TAIL(&parentq, newparent, next);
 	if (child)
 		SIMPLEQ_INSERT_TAIL(&childq, newchild, next);
-	mutex_unlock(&atfork_lock);
+	error = 0;
 
-	return 0;
+out:	mutex_unlock(&atfork_lock);
+	thr_sigsetmask(SIG_SETMASK, &omask, NULL);
+	return error;
 }
 
 pid_t
@@ -156,19 +176,22 @@ fork(void)
 	mutex_lock(&atfork_lock);
 	SIMPLEQ_FOREACH(iter, &prepareq, next)
 		(*iter->fn)();
+	_malloc_prefork();
 
-	ret = __fork();
+	ret = __locked_fork(&errno);
 
 	if (ret != 0) {
 		/*
 		 * We are the parent. It doesn't matter here whether
 		 * the fork call succeeded or failed.
 		 */
+		_malloc_postfork();
 		SIMPLEQ_FOREACH(iter, &parentq, next)
 			(*iter->fn)();
 		mutex_unlock(&atfork_lock);
 	} else {
 		/* We are the child */
+		_malloc_postfork_child();
 		SIMPLEQ_FOREACH(iter, &childq, next)
 			(*iter->fn)();
 		/*
@@ -191,7 +214,7 @@ fork(void)
 		 * a locked mutex in this context.
 		 *
 		 * The problem exists for users of this interface,
-		 * too, since the intented use of pthread_atfork() is
+		 * too, since the intended use of pthread_atfork() is
 		 * to acquire locks across the fork call to ensure
 		 * that the child sees consistent state. There's not
 		 * much that can usefully be done in a child handler,

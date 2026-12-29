@@ -8,9 +8,10 @@ HOST_SRCDIR=	usr.sbin/installboot
 HOST_CPPFLAGS+=	-I. -I${.CURDIR} -I${.CURDIR}/../mips-elf2ecoff
 HOST_CPPFLAGS+=	-I${TOOLDIR}/include/nbinclude
 
-.if !defined(__MINIX)
 LIBPROP_INC=	${.CURDIR}/../../common/include
 HOST_CPPFLAGS+=	-I${LIBPROP_INC}
+
+.if !defined(__MINIX)
 
 HOST_CPPFLAGS+=	-DEVBOARDS_PLIST_BASE=\"${TOOLDIR}\"
 

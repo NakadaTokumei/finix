@@ -7,4 +7,6 @@ CPPFLAGS+=	-fpic
 
 CPPFLAGS+=	-DELFSIZE=32
 
+CPPFLAGS+= -DHAVE_INITFINI_ARRAY
+
 LDFLAGS+=	-Wl,-e,.rtld_start

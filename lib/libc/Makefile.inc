@@ -1,4 +1,4 @@
-#	$NetBSD: Makefile.inc,v 1.18 2015/08/28 11:45:02 joerg Exp $
+#	$NetBSD: Makefile.inc,v 1.20.6.1 2023/10/09 23:33:45 snj Exp $
 #	@(#)Makefile	8.2 (Berkeley) 2/3/94
 #
 # All library objects contain sccsid strings by default; they may be
@@ -27,6 +27,7 @@ NOGCCERROR?=    yes
 NOCLANGERROR?=  yes
 .endif # defined(__MINIX)
 
+NOSANITIZER=	# defined
 USE_FORT?=	yes
 
 USE_SHLIBDIR=	yes
@@ -40,13 +41,15 @@ RUMPRUN?=	no
 WARNS=5
 .if !defined(__MINIX)
 CPPFLAGS+=	-D_LIBC -DLIBC_SCCS -DSYSLIBC_SCCS -D_REENTRANT
-CPPFLAGS+=	-D_DIAGNOSTIC
+#CPPFLAGS+=	-D_DIAGNOSTIC
 .else
 CPPFLAGS+=	-D_LIBC
+.endif # !defined(__MINIX)
 .if defined(MLIBDIR)
 CPPFLAGS+=	-DMLIBDIR=\"${MLIBDIR}\"
 .endif
-.endif # !defined(__minix)
+# needed for csu_common.h
+CPPFLAGS+=	-I${NETBSDSRCDIR}/lib/csu/common
 
 .if (${USE_HESIOD} != "no")
 CPPFLAGS+=	-DHESIOD

@@ -1,4 +1,4 @@
-/*	$NetBSD: ctrace.c,v 1.20 2009/01/17 15:25:36 christos Exp $	*/
+/*	$NetBSD: ctrace.c,v 1.23 2018/10/29 00:31:57 uwe Exp $	*/
 
 /*-
  * Copyright (c) 1992, 1993
@@ -34,7 +34,7 @@
 #if 0
 static char sccsid[] = "@(#)ctrace.c	8.2 (Berkeley) 10/5/93";
 #else
-__RCSID("$NetBSD: ctrace.c,v 1.20 2009/01/17 15:25:36 christos Exp $");
+__RCSID("$NetBSD: ctrace.c,v 1.23 2018/10/29 00:31:57 uwe Exp $");
 #endif
 #endif				/* not lint */
 
@@ -55,7 +55,7 @@ static int tracemask;	/* Areas of trace output we want. */
 
 static int init_done = 0;
 
-void
+static void
 __CTRACE_init(void)
 {
 	char *tf, *tm;
@@ -63,9 +63,8 @@ __CTRACE_init(void)
 	tm = getenv("CURSES_TRACE_MASK");
 	if (tm == NULL)
 		tracemask = __CTRACE_ALL;
-	else {
-		tracemask = (int) strtol(tm, NULL, 0);
-	}
+	else
+		tracemask = (int)strtol(tm, NULL, 0);
 	if (tracemask < 0)
 		tracemask = (0 - tracemask) ^ __CTRACE_ALL;
 	if (tracemask == 0)
@@ -86,26 +85,25 @@ __CTRACE_init(void)
 void
 __CTRACE(int area, const char *fmt,...)
 {
-	struct timeval tv;
         static int seencr = 1;
 	va_list ap;
 
 	if (!init_done)
 		__CTRACE_init();
-	if (tracefp == NULL || !(tracemask & area)) {
+	if (tracefp == NULL || !(tracemask & area))
 		return;
-	}
-	gettimeofday(&tv, NULL);
+
         if (seencr && (tracemask & __CTRACE_TSTAMP)) {
+		struct timeval tv;
                 gettimeofday(&tv, NULL);
-                (void) fprintf(tracefp, "%llu.%06lu: ", 
+                (void)fprintf(tracefp, "%llu.%06lu: ",
 		    (long long)tv.tv_sec, (long)tv.tv_usec);
         }
 	va_start(ap, fmt);
-        (void) vfprintf(tracefp, fmt, ap);
+        (void)vfprintf(tracefp, fmt, ap);
         seencr = (strchr(fmt, '\n') != NULL);
 	va_end(ap);
-	(void) fflush(tracefp);
+	(void)fflush(tracefp);
 }
 #else
 /* this kills the empty translation unit message from lint... */

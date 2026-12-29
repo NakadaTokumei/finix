@@ -30,7 +30,7 @@ LIBCARCHDIR=	${LIBCDIR}/arch/${MACHINE_CPU}
 LIBCOMMONCDIR=	${NETBSDSRCDIR}/common/lib/libc
 LIBCOMMONCARCHDIR= ${LIBCOMMONCDIR}/arch/${MACHINE_CPU}
 
-CPPFLAGS+=	-I${LIBCDIR}/include -I${LIBCDIR}
+CPPFLAGS+=	-I${LIBCDIR}/include -I${LIBCDIR} -I${NETBSDSRCDIR}/lib/csu/common
 CPPFLAGS+=	-D_LIBMINC
 
 CFLAGS+=	-fno-builtin
@@ -112,6 +112,7 @@ CLEANFILES+= ${f:C/\.o/.bc/}
 .endfor
 
 CPPFLAGS.rb.c+=		-D_LIBC
+CPPFLAGS.localtime.c+=	-D_LIBC
 
 .for f in \
 	sha2.o

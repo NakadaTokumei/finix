@@ -1,4 +1,4 @@
-/*	$NetBSD: malloc.c,v 1.56 2014/09/18 13:58:20 christos Exp $	*/
+/*	$NetBSD: malloc.c,v 1.60.6.1 2026/06/27 19:20:12 martin Exp $	*/
 
 /*
  * ----------------------------------------------------------------------------
@@ -92,6 +92,7 @@ void utrace(struct ut *, int);
     static spinlock_t thread_lock	= _SPINLOCK_INITIALIZER;
 #   define _MALLOC_LOCK()		if (__isthreaded) _SPINLOCK(&thread_lock);
 #   define _MALLOC_UNLOCK()		if (__isthreaded) _SPINUNLOCK(&thread_lock);
+#   define _MALLOC_REINIT()		if (__isthreaded) thread_lock = (spinlock_t)_SPINLOCK_INITIALIZER;
 #endif /* __FreeBSD__ */
 
 #if defined(__minix)
@@ -105,21 +106,29 @@ void utrace(struct ut *, int);
 
 #include <sys/types.h>
 #if defined(__NetBSD__)
-#   define malloc_minsize               16U
-#   define HAS_UTRACE
-#   define UTRACE_LABEL "malloc",
-#include <sys/cdefs.h>
-#include "extern.h"
-#if defined(LIBC_SCCS) && !defined(lint)
-__RCSID("$NetBSD: malloc.c,v 1.56 2014/09/18 13:58:20 christos Exp $");
-#endif /* LIBC_SCCS and not lint */
+# define malloc_minsize               16U
+# ifdef _LIBC
+#  define HAS_UTRACE
+#  define UTRACE_LABEL "malloc",
 int utrace(const char *, void *, size_t);
-
-#include <reentrant.h>
+# endif
+# include <sys/cdefs.h>
+# include "extern.h"
+# if defined(LIBC_SCCS) && !defined(lint)
+__RCSID("$NetBSD: malloc.c,v 1.60.6.1 2026/06/27 19:20:12 martin Exp $");
+# endif /* LIBC_SCCS and not lint */
+# include <reentrant.h>
+# ifdef _REENTRANT
 extern int __isthreaded;
 static mutex_t thread_lock = MUTEX_INITIALIZER;
-#define _MALLOC_LOCK()	if (__isthreaded) mutex_lock(&thread_lock);
-#define _MALLOC_UNLOCK()	if (__isthreaded) mutex_unlock(&thread_lock);
+#  define _MALLOC_LOCK()	if (__isthreaded) mutex_lock(&thread_lock);
+#  define _MALLOC_UNLOCK()	if (__isthreaded) mutex_unlock(&thread_lock);
+#  define _MALLOC_REINIT()	if (__isthreaded) mutex_init(&thread_lock, NULL);
+# else
+#  define _MALLOC_LOCK()	
+#  define _MALLOC_UNLOCK()
+#  define _MALLOC_REINIT()
+# endif
 #endif /* __NetBSD__ */
 
 #if defined(__sparc__) && defined(sun)
@@ -221,6 +230,10 @@ static size_t malloc_pagemask;
 
 #ifndef _MALLOC_UNLOCK
 #define _MALLOC_UNLOCK()
+#endif
+
+#ifndef _MALLOC_REINIT
+#define _MALLOC_REINIT()
 #endif
 
 #ifndef MMAP_FD
@@ -506,8 +519,10 @@ malloc_init(void)
 		continue;
 	    b[j] = '\0';
 	    p = b;
+#ifdef _LIBC
 	} else if (i == 1 && issetugid() == 0) {
 	    p = getenv("MALLOC_OPTIONS");
+#endif
 	} else if (i == 1) {
 	    continue;
 	} else {
@@ -1328,4 +1343,11 @@ _malloc_postfork(void)
 {
 
 	_MALLOC_UNLOCK();
+}
+
+void
+_malloc_postfork_child(void)
+{
+
+	_MALLOC_REINIT();
 }

@@ -292,6 +292,7 @@
 ./usr/include/disktab.h                                 minix-comp
 ./usr/include/dlfcn.h                                   minix-comp
 ./usr/include/elf.h                                     minix-comp
+./usr/include/endian.h                                  minix-comp
 ./usr/include/env.h                                     minix-comp      obsolete
 ./usr/include/err.h                                     minix-comp
 ./usr/include/errno.h                                   minix-comp
@@ -1526,8 +1527,6 @@
 ./usr/include/rmd160.h                                  minix-comp
 ./usr/include/rmt.h                                     minix-comp
 ./usr/include/rpcsvc                                    minix-comp
-./usr/include/rpcsvc/yp_prot.h                          minix-comp
-./usr/include/rpcsvc/ypclnt.h                           minix-comp
 ./usr/include/saslc.h                                   minix-comp      crypto
 ./usr/include/sched.h                                   minix-comp
 ./usr/include/search.h                                  minix-comp
@@ -1547,12 +1546,14 @@
 ./usr/include/ssp/strings.h                             minix-comp
 ./usr/include/ssp/unistd.h                              minix-comp
 ./usr/include/stab.h                                    minix-comp
+./usr/include/stdalign.h                                minix-comp
 ./usr/include/stdarg.h                                  minix-comp
 ./usr/include/stdbool.h                                 minix-comp
 ./usr/include/stddef.h                                  minix-comp
 ./usr/include/stdint.h                                  minix-comp
 ./usr/include/stdio.h                                   minix-comp
 ./usr/include/stdlib.h                                  minix-comp
+./usr/include/stdnoreturn.h                             minix-comp
 ./usr/include/string.h                                  minix-comp
 ./usr/include/stringlist.h                              minix-comp
 ./usr/include/strings.h                                 minix-comp
@@ -1643,6 +1644,7 @@
 ./usr/include/sys/gmon.h                                minix-comp
 ./usr/include/sys/gpio.h                                minix-comp
 ./usr/include/sys/hash.h                                minix-comp
+./usr/include/sys/idtype.h                              minix-comp
 ./usr/include/sys/ieee754.h                             minix-comp
 ./usr/include/sys/intr.h                                minix-comp
 ./usr/include/sys/intrio.h                              minix-comp
@@ -1728,6 +1730,7 @@
 ./usr/include/sys/sem.h                                 minix-comp
 ./usr/include/sys/sha1.h                                minix-comp
 ./usr/include/sys/sha2.h                                minix-comp
+./usr/include/sys/sha3.h                                minix-comp
 ./usr/include/sys/shm.h                                 minix-comp
 ./usr/include/sys/siginfo.h                             minix-comp
 ./usr/include/sys/signal.h                              minix-comp
@@ -1804,6 +1807,7 @@
 ./usr/include/time.h                                    minix-comp
 ./usr/include/ttyent.h                                  minix-comp
 ./usr/include/tzfile.h                                  minix-comp
+./usr/include/uchar.h                                   minix-comp
 ./usr/include/ucontext.h                                minix-comp
 ./usr/include/ucontextoffsets.h                         minix-comp
 ./usr/include/ufs                                       minix-comp

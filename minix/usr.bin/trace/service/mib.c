@@ -408,6 +408,9 @@ static const struct sysctl_tab root_tab[] = {
  * currently the largest, so we base the buffer size on its length.
  * TODO: merge this buffer with ioctlbuf.
  */
+#ifndef KERN_MAXID
+#define KERN_MAXID 128
+#endif
 static char sysctlbuf[sizeof(struct sysctlnode) * KERN_MAXID];
 
 static const struct flags sysctl_flags[] = {

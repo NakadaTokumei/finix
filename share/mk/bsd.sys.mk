@@ -184,10 +184,10 @@ CFLAGS+=	${${_NOWERROR} == "no" :?-Werror:} ${CWARNFLAGS}
 # -fcommon (tentative defs), -gdwarf-4 (ld <= DWARF 4), -Wno-error=unused-but-set-*
 CFLAGS+=	${${ACTIVE_CC} == "clang":? -fcommon -gdwarf-4 -Wno-error=unused-but-set-variable -Wno-error=unused-but-set-global :}
 # MINIX 3.4.0 i386 csu/ld.elf_so use .ctors/.dtors (no HAVE_INITFINI_ARRAY).
-.if ${MACHINE_ARCH} == "i386"
-CFLAGS+=	${${ACTIVE_CC} == "clang":? -fno-use-init-array :}
-CXXFLAGS+=	${${ACTIVE_CC} == "clang":? -fno-use-init-array :}
-.endif
+# .if ${MACHINE_ARCH} == "i386"
+# CFLAGS+=	${${ACTIVE_CC} == "clang":? -fno-use-init-array :}
+# CXXFLAGS+=	${${ACTIVE_CC} == "clang":? -fno-use-init-array :}
+# .endif
 AFLAGS+=	${${ACTIVE_CC} == "clang":? -gdwarf-4 :}
 LINTFLAGS+=	${DESTDIR:D-d ${DESTDIR}/usr/include}
 

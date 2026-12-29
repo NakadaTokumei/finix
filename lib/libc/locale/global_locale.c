@@ -1,4 +1,4 @@
-/* $NetBSD: global_locale.c,v 1.21 2013/09/13 13:13:32 joerg Exp $ */
+/* $NetBSD: global_locale.c,v 1.25.26.1 2024/10/13 16:08:53 martin Exp $ */
 
 /*-
  * Copyright (c)2008 Citrus Project,
@@ -28,12 +28,15 @@
 
 #include <sys/cdefs.h>
 #if defined(LIBC_SCCS) && !defined(lint)
-__RCSID("$NetBSD: global_locale.c,v 1.21 2013/09/13 13:13:32 joerg Exp $");
+__RCSID("$NetBSD: global_locale.c,v 1.25.26.1 2024/10/13 16:08:53 martin Exp $");
 #endif /* LIBC_SCCS and not lint */
+
+#include "namespace.h"
 
 #include <sys/types.h>
 #include <sys/ctype_bits.h>
 #include <sys/localedef.h>
+#include <errno.h>
 #include <langinfo.h>
 #include <limits.h>
 #define __SETLOCALE_SOURCE__
@@ -141,9 +144,12 @@ __dso_hidden const struct _locale_cache_t _C_cache = {
     },
     .monetary_name = _lc_C_locale_name,
     .numeric_name = _lc_C_locale_name,
+    .message_name = _lc_C_locale_name,
+    .errlistp = &sys_errlist,
+    .errlist_prefix = "Unknown error: %d",
 };
 
-__dso_protected struct _locale _lc_global_locale = {
+struct _locale _lc_global_locale = {
     .cache = &_C_cache,
     .query = { _C_LOCALE },
     .part_name = {
@@ -171,7 +177,7 @@ __dso_protected struct _locale _lc_global_locale = {
     },
 };
 
-__dso_protected const struct _locale _lc_C_locale = {
+const struct _locale _lc_C_locale = {
     .cache = &_C_cache,
     .query = { _C_LOCALE },
     .part_name = {

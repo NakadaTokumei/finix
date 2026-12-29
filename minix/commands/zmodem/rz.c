@@ -1523,7 +1523,7 @@ void exec2(char *s)
 	if (*s == '!')
 		++s;
 	mode(0);
-	execl("/bin/sh", "sh", "-c", s);
+	execl("/bin/sh", "sh", "-c", s, (char *)NULL);
 }
 #endif
 /* End of rz.c */

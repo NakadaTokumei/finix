@@ -254,6 +254,9 @@
 #ifndef ALIGNED_POINTER
 #define	ALIGNED_POINTER(p,t)	((((uintptr_t)(p)) & (sizeof(t) - 1)) == 0)
 #endif
+#ifndef ALIGNED_POINTER_LOAD
+#define	ALIGNED_POINTER_LOAD(q,p,t)	memcpy((q), (p), sizeof(t))
+#endif
 
 /*
  * Historic priority levels.  These are meaningless and remain only

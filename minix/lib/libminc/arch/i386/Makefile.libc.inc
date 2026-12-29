@@ -3,7 +3,7 @@
 # Shared libc with userspace (/common/lib/libc)
 #
 .for f in \
-	strlcpy.o strncpy.o
+	memcmp.o strlcpy.o strncpy.o
 ${f} ${f:C/\.o/.bc/}:	${LIBCOMMONCDIR}/string/${f:C/\.o/.c/}
 ${f} ${f:C/\.o/.go/}:	${LIBCOMMONCDIR}/string/${f:C/\.o/.c/}
 OBJS+=	${f}
@@ -31,7 +31,7 @@ CLEANFILES+= ${f:C/\.o/.bc/}
 .endfor
 
 .for f in \
-	memchr.o memcmp.o memcpy.o memmove.o memset.o \
+	memchr.o memcpy.o memmove.o memset.o \
 	strcat.o strchr.o strcmp.o strcpy.o strlen.o \
 	strrchr.o
 ${f} ${f:C/\.o/.bc/}:	${LIBCOMMONCARCHDIR}/string/${f:C/\.o/.S/}

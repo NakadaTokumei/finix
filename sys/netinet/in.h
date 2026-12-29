@@ -42,15 +42,7 @@
 #include <sys/featuretest.h>
 #include <machine/int_types.h>
 
-#ifndef uint8_t
-typedef __uint8_t	uint8_t;
-#define	uint8_t		__uint8_t
-#endif
-
-#ifndef uint32_t
-typedef __uint32_t	uint32_t;
-#define	uint32_t	__uint32_t
-#endif
+#include <sys/stdint.h>
 
 #include <sys/ansi.h>
 
