@@ -1,4 +1,4 @@
-/*	$NetBSD: puffs.c,v 1.120 2015/06/17 00:15:26 christos Exp $	*/
+/*	$NetBSD: puffs.c,v 1.129 2022/04/19 20:32:17 rillig Exp $	*/
 
 /*
  * Copyright (c) 2005, 2006, 2007  Antti Kantee.  All Rights Reserved.
@@ -31,7 +31,7 @@
 
 #include <sys/cdefs.h>
 #if !defined(lint)
-__RCSID("$NetBSD: puffs.c,v 1.120 2015/06/17 00:15:26 christos Exp $");
+__RCSID("$NetBSD: puffs.c,v 1.129 2022/04/19 20:32:17 rillig Exp $");
 #endif /* !lint */
 
 #include <sys/param.h>
@@ -70,7 +70,7 @@ pthread_mutex_t pu_lock = PTHREAD_MUTEX_INITIALIZER;
 do {									\
 	if (pops->puffs_node_##lower)					\
 		opmask[PUFFS_VN_##upper] = 1;				\
-} while (/*CONSTCOND*/0)
+} while (0)
 static void
 fillvnopmask(struct puffs_ops *pops, struct puffs_kargs *pa)
 {
@@ -141,9 +141,9 @@ puffs_kernerr_abort(struct puffs_usermount *pu, uint8_t type,
 {
 
 #if !defined(__minix)
-	warnx("abort: type %d, error %d, cookie %p (%s)",
+	warnx("%s: type %d, error %d, cookie %p (%s)", __func__,
 #else
-	lpuffs_debug("abort: type %d, error %d, cookie %p (%s)\n",
+	lpuffs_debug("%s: type %d, error %d, cookie %p (%s)\n", __func__,
 #endif /* !defined(__minix) */
 	    type, error, cookie, str);
 	abort();
@@ -155,7 +155,7 @@ puffs_kernerr_log(struct puffs_usermount *pu, uint8_t type,
 	int error, const char *str, puffs_cookie_t cookie)
 {
 
-	syslog(LOG_WARNING, "kernel: type %d, error %d, cookie %p (%s)",
+	syslog(LOG_WARNING, "%s: type %d, error %d, cookie %p (%s)", __func__,
 	    type, error, cookie, str);
 }
 
@@ -281,7 +281,7 @@ puffs_getroot(struct puffs_usermount *pu)
 
 void
 puffs_setrootinfo(struct puffs_usermount *pu, enum vtype vt,
-	vsize_t vsize, dev_t rdev)
+	size_t vsize, dev_t rdev)
 {
 	struct puffs_kargs *pargs = pu->pu_kargp;
 
@@ -291,7 +291,7 @@ puffs_setrootinfo(struct puffs_usermount *pu, enum vtype vt,
 	}
 
 	pargs->pa_root_vtype = vt;
-	pargs->pa_root_vsize = vsize;
+	pargs->pa_root_vsize = (voff_t)vsize;
 	pargs->pa_root_rdev = rdev;
 }
 
@@ -457,9 +457,12 @@ puffs_daemon(struct puffs_usermount *pu, int nochdir, int noclose)
 {
 	long int n;
 	int parent, value, fd;
+	bool is_beforemount;
 
-	if (pipe(pu->pu_dpipe) == -1)
-		return -1;
+	is_beforemount = (puffs_getstate(pu) < PUFFS_STATE_RUNNING);
+	if (is_beforemount)
+		if (pipe(pu->pu_dpipe) == -1)
+			return -1;
 
 	switch (fork()) {
 	case -1:
@@ -471,18 +474,21 @@ puffs_daemon(struct puffs_usermount *pu, int nochdir, int noclose)
 		parent = 1;
 		break;
 	}
-	pu->pu_state |= PU_PUFFSDAEMON;
+	if (is_beforemount)
+		PU_SETSFLAG(pu, PU_PUFFSDAEMON);
 
 	if (parent) {
-		close(pu->pu_dpipe[1]);
-		n = read(pu->pu_dpipe[0], &value, sizeof(int));
-		if (n == -1)
-			err(1, "puffs_daemon");
-		if (n != sizeof(value))
-			errx(1, "puffs_daemon got %ld bytes", n);
-		if (value) {
-			errno = value;
-			err(1, "puffs_daemon");
+		if (is_beforemount) {
+			close(pu->pu_dpipe[1]);
+			n = read(pu->pu_dpipe[0], &value, sizeof(int));
+			if (n == -1)
+				err(1, "puffs_daemon");
+			if (n != sizeof(value))
+				errx(1, "puffs_daemon got %ld bytes", n);
+			if (value) {
+				errno = value;
+				err(1, "puffs_daemon");
+			}
 		}
 		exit(0);
 	} else {
@@ -506,8 +512,10 @@ puffs_daemon(struct puffs_usermount *pu, int nochdir, int noclose)
 	}
 
  fail:
-	n = write(pu->pu_dpipe[1], &errno, sizeof(int));
-	assert(n == 4);
+	if (is_beforemount) {
+		n = write(pu->pu_dpipe[1], &errno, sizeof(int));
+		assert(n == 4);
+	}
 	return -1;
 }
 #endif /* !defined(__minix) */
@@ -578,7 +586,7 @@ do {									\
 		rv = -1;						\
 		goto out;						\
 	}								\
-} while (/*CONSTCOND*/0)
+} while (0)
 		len = strlen(dir)+1;
 		allwrite(&len, sizeof(len));
 		allwrite(dir, len);
@@ -606,19 +614,20 @@ do {									\
 		dirlen = strlen(dir);
 		if (strncmp(dir, rp, rplen) != 0 ||
 		    strspn(dir + rplen, "/") != dirlen - rplen) {
-			warnx("puffs_mount: \"%s\" is a relative path.", dir);
-			warnx("puffs_mount: using \"%s\" instead.", rp);
+			warnx("%s: `%s' is a %s path.", __func__, dir,
+			    dir[0] != '/' ? "relative" : "non canonical");
+			warnx("%s: using `%s' instead.", __func__, rp);
 		}
 
 		fd = open(_PATH_PUFFS, O_RDWR);
 		if (fd == -1) {
-			warnx("puffs_mount: cannot open %s", _PATH_PUFFS);
+			warnx("%s: cannot open `%s'", __func__, _PATH_PUFFS);
 			rv = -1;
 			goto out;
 		}
 		if (fd <= 2)
-			warnx("puffs_mount: device fd %d (<= 2), sure this is "
-			    "what you want?", fd);
+			warnx("%s: device fd %d (<= 2), sure this is "
+			    "what you want?", __func__, fd);
 
 		pu->pu_kargp->pa_fd = pu->pu_fd = fd;
 		if ((rv = mount(MOUNT_PUFFS, rp, mntflags,
@@ -647,7 +656,7 @@ do {									\
 	free(pu->pu_kargp);
 	pu->pu_kargp = NULL;
 
-	if (pu->pu_state & PU_PUFFSDAEMON)
+	if (PU_GETSFLAG(pu, PU_PUFFSDAEMON))
 		shutdaemon(pu, sverrno);
 
 	errno = sverrno;
@@ -749,8 +758,8 @@ puffs_init(struct puffs_ops *pops, const char *mntfromname,
 void
 puffs_cancel(struct puffs_usermount *pu, int error)
 {
-
 	assert(puffs_getstate(pu) < PUFFS_STATE_RUNNING);
+	assert(PU_GETSFLAG(pu, PU_PUFFSDAEMON));
 	shutdaemon(pu, error);
 	free(pu);
 }
@@ -807,7 +816,7 @@ puffs_exit(struct puffs_usermount *pu, int unused /* strict compat */)
 }
 
 #if !defined(__minix)
-/* no sigset_t static intializer */
+/* no sigset_t static initializer */
 static int sigs[NSIG] = { 0, };
 static int sigcatch = 0;
 
@@ -916,14 +925,14 @@ puffs__theloop(struct puffs_cc *pcc)
 			if (FIO_EN_WRITE(fio)) {
 				EV_SET(&pu->pu_evs[nchanges], fio->io_fd,
 				    EVFILT_WRITE, EV_ENABLE, 0, 0,
-				    (uintptr_t)fio);
+				    (intptr_t)fio);
 				fio->stat |= FIO_WR;
 				nchanges++;
 			}
 			if (FIO_RM_WRITE(fio)) {
 				EV_SET(&pu->pu_evs[nchanges], fio->io_fd,
 				    EVFILT_WRITE, EV_DISABLE, 0, 0,
-				    (uintptr_t)fio);
+				    (intptr_t)fio);
 				fio->stat &= ~FIO_WR;
 				nchanges++;
 			}
@@ -973,21 +982,23 @@ puffs__theloop(struct puffs_cc *pcc)
 			}
 
 			what = 0;
-			if (curev->filter == EVFILT_READ) {
+			switch (curev->filter) {
+			case EVFILT_READ:
 				puffs__framev_input(pu, pfctrl, fio);
 				what |= PUFFS_FBIO_READ;
-			}
-
-			else if (curev->filter == EVFILT_WRITE) {
+				break;
+			case EVFILT_WRITE:
 				puffs__framev_output(pu, pfctrl, fio);
 				what |= PUFFS_FBIO_WRITE;
-			}
-
-			else if (__predict_false(curev->filter==EVFILT_SIGNAL)){
+				break;
+			case EVFILT_SIGNAL:
 				if ((pu->pu_state & PU_DONEXIT) == 0) {
 					PU_SETSFLAG(pu, PU_DONEXIT);
 					puffs_exit(pu, 0);
 				}
+				break;
+			default:
+				warn("unhandled filter %d", curev->filter);
 			}
 			if (what)
 				puffs__framev_notify(fio, what);
@@ -1042,18 +1053,20 @@ puffs_mainloop(struct puffs_usermount *pu)
 		goto out;
 
 	nevs = pu->pu_nevs + sigcatch;
-	curev = realloc(pu->pu_evs, nevs * sizeof(struct kevent));
-	if (curev == NULL)
+	if (reallocarr(&pu->pu_evs, nevs, sizeof(struct kevent)) != 0) {
+		errno = ENOMEM;
 		goto out;
-	pu->pu_evs = curev;
+	}
 	pu->pu_nevs = nevs;
+
+	curev = pu->pu_evs;
 
 	LIST_FOREACH(fio, &pu->pu_ios, fio_entries) {
 		EV_SET(curev, fio->io_fd, EVFILT_READ, EV_ADD,
-		    0, 0, (uintptr_t)fio);
+		    0, 0, (intptr_t)fio);
 		curev++;
 		EV_SET(curev, fio->io_fd, EVFILT_WRITE, EV_ADD | EV_DISABLE,
-		    0, 0, (uintptr_t)fio);
+		    0, 0, (intptr_t)fio);
 		curev++;
 	}
 	for (i = 0; i < NSIG; i++) {

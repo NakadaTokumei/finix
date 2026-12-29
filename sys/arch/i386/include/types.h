@@ -87,6 +87,7 @@ typedef unsigned long	vsize_t;
 
 typedef int		pmc_evid_t;
 typedef __uint64_t	pmc_ctr_t;
+typedef int		__register_t;
 typedef int		register_t;
 #define	PRIxREGISTER	"x"
 
