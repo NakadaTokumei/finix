@@ -1,4 +1,4 @@
-/* $NetBSD: csh.c,v 1.46 2013/07/16 17:47:43 christos Exp $ */
+/* $NetBSD: csh.c,v 1.56 2022/09/15 11:35:06 martin Exp $ */
 
 /*-
  * Copyright (c) 1980, 1991, 1993
@@ -39,7 +39,7 @@ __COPYRIGHT("@(#) Copyright (c) 1980, 1991, 1993\
 #if 0
 static char sccsid[] = "@(#)csh.c	8.2 (Berkeley) 10/12/93";
 #else
-__RCSID("$NetBSD: csh.c,v 1.46 2013/07/16 17:47:43 christos Exp $");
+__RCSID("$NetBSD: csh.c,v 1.56 2022/09/15 11:35:06 martin Exp $");
 #endif
 #endif /* not lint */
 
@@ -78,6 +78,12 @@ __RCSID("$NetBSD: csh.c,v 1.46 2013/07/16 17:47:43 christos Exp $");
  */
 
 FILE *cshin, *cshout, *csherr;
+struct timespec time0;
+struct rusage ru0;
+struct varent shvhed, aliases;
+Char HISTSUB;
+int editing;
+
 int child;
 int chkstop;
 int didfds;
@@ -98,8 +104,6 @@ Char *arginp;
 Char *ffile;
 int onelflg;
 Char *shtemp;
-struct timespec time0;
-struct rusage ru0;
 time_t chktim;
 Char *doldol;
 pid_t backpid;
@@ -107,24 +111,31 @@ gid_t egid, gid;
 uid_t euid, uid;
 int shpgrp;
 int tpgrp;
+
 int opgrp;
+
 int SHIN;
 int SHOUT;
 int SHERR;
 int OLDSTD;
+
 jmp_buf reslab;
+
 Char *gointr;
+
 sig_t parintr;
 sig_t parterm;
-int AsciiOnly;
+
 struct Bin B;
+
 struct Ain lineloc;
 int cantell;
 Char *lap;
 struct whyle *whyles;
-struct varent shvhed, aliases;
-struct wordent *alhistp;
-struct wordent *alhistt;
+
+struct wordent *alhistp,*alhistt;
+
+int AsciiOnly;
 int gflag;
 long pnleft;
 Char *pargs;
@@ -153,7 +164,7 @@ Char **STR_environ;
 EditLine *el;
 History *hi;
 #endif
-int editing = 0;
+int editing;
 
 Char *dumphist[] = {STRhistory, STRmh, 0, 0};
 Char *tildehist[] = {STRsource, STRmh, STRtildothist, 0};
@@ -688,7 +699,7 @@ importpath(Char *cp)
      * i+2 where i is the number of colons in the path. There are i+1
      * directories in the path plus we need room for a zero terminator.
      */
-    pv = (Char **)xcalloc((size_t) (i + 2), sizeof(Char **));
+    pv = xcalloc((size_t) (i + 2), sizeof(*pv));
     dp = cp;
     i = 0;
     if (*dp)
@@ -720,7 +731,7 @@ srccat(Char *cp, Char *dp)
 
     ep = Strspl(cp, dp);
     ptr = short2str(ep);
-    xfree((ptr_t) ep);
+    free(ep);
     return srcfile(ptr, mflag ? 0 : 1, 0);
 }
 
@@ -836,12 +847,12 @@ srcunit(int unit, int onlyown, int hflg)
 	int i;
 
 	/* We made it to the new state... free up its storage */
-	/* This code could get run twice but xfree doesn't care */
 	for (i = 0; i < fblocks; i++)
-	    xfree((ptr_t) fbuf[i]);
-	xfree((ptr_t) fbuf);
+	    free(fbuf[i]);
+	free(fbuf);
 
 	/* Reset input arena */
+	/* (note that this clears fbuf and fblocks) */
 	(void)memcpy(&B, &saveB, sizeof(B));
 
 	(void)close(SHIN), SHIN = oSHIN;
@@ -1130,6 +1141,9 @@ process(int catch)
 	    pnote();
 	if (intty && prompt && evalvec == 0) {
 	    mailchk();
+#ifdef EDIT
+	    updateediting();
+#endif
 	    /*
 	     * If we are at the end of the input buffer then we are going to
 	     * read fresh stuff. Otherwise, we are rereading input and don't
@@ -1140,9 +1154,10 @@ process(int catch)
 	    (void)fflush(cshout);
 	}
 	if (seterr) {
-	    xfree((ptr_t) seterr);
+	    free(seterr);
 	    seterr = NULL;
 	}
+
 
 	/*
 	 * Echo not only on VERBOSE, but also with history expansion. If there
@@ -1201,7 +1216,7 @@ process(int catch)
 	 * Made it!
 	 */
 	freelex(&paraml);
-	freesyn((struct command *) savet), savet = NULL;
+	freesyn(savet), savet = NULL;
     }
     resexit(osetexit);
     savet = t;
@@ -1224,7 +1239,7 @@ dosource(Char **v, struct command *t)
     (void)Strcpy(buf, *v);
     f = globone(buf, G_ERROR);
     (void)strcpy((char *)buf, short2str(f));
-    xfree((ptr_t) f);
+    free(f);
     if (!srcfile((char *)buf, 0, hflg) && !hflg)
 	stderror(ERR_SYSTEM, (char *)buf, strerror(errno));
 }

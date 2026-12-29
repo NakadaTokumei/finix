@@ -1,4 +1,4 @@
-/* $NetBSD: csh.h,v 1.26 2013/07/16 17:47:43 christos Exp $ */
+/* $NetBSD: csh.h,v 1.29 2020/04/03 18:11:29 joerg Exp $ */
 
 /*-
  * Copyright (c) 1980, 1991, 1993
@@ -80,8 +80,6 @@ typedef char Char;
 
 typedef void *ioctl_t;		/* Third arg of ioctl */
 
-typedef void *ptr_t;
-
 #include "const.h"
 #include "char.h"
 #include "errnum.h"
@@ -89,7 +87,6 @@ typedef void *ptr_t;
 #define xmalloc(i) Malloc(i)
 #define xrealloc(p, i) Realloc(p, i)
 #define xcalloc(n, s) Calloc(n, s)
-#define xfree(p) Free(p)
 
 #include <stdio.h>
 extern FILE *cshin, *cshout, *csherr;
@@ -213,7 +210,7 @@ extern sig_t parterm;		/* Parents terminate catch */
 #define	TRIM ((Char)0x7f)	/* Mask to strip quote bit */
 #endif
 
-extern int AsciiOnly;		/* If set only 7 bits is expected in characters */
+extern int AsciiOnly;			/* If set only 7 bits is expected in characters */
 
 /*
  * Each level of input has a buffered input structure.
@@ -222,14 +219,13 @@ extern int AsciiOnly;		/* If set only 7 bits is expected in characters */
  * In other cases, the shell buffers enough blocks to keep all loops
  * in the buffer.
  */
-struct Bin {
+extern struct Bin {
     off_t Bfseekp;		/* Seek pointer */
     off_t Bfbobp;		/* Seekp of beginning of buffers */
     off_t Bfeobp;		/* Seekp of end of buffers */
     int Bfblocks;		/* Number of buffer blocks */
     Char **Bfbuf;		/* The array of buffer blocks */
-};
-extern struct Bin B;
+} B;
 
 /*
  * This structure allows us to seek inside aliases
@@ -247,7 +243,7 @@ struct Ain {
 #define f_seek fc._f_seek
 #define c_seek fc._c_seek
     Char **a_seek;
-} ;
+};
 extern int aret;		/* What was the last character returned */
 #define SEEKEQ(a, b) ((a)->type == (b)->type && \
 		      (a)->f_seek == (b)->f_seek && \
@@ -266,7 +262,7 @@ extern int aret;		/* What was the last character returned */
  */
 extern struct Ain lineloc;
 
-extern int cantell;		/* Is current source tellable ? */
+extern int cantell;	/* Is current source tellable ? */
 
 /*
  * Input lines are parsed into doubly linked circular

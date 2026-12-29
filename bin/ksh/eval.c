@@ -1,4 +1,4 @@
-/*	$NetBSD: eval.c,v 1.15 2013/10/18 19:53:34 christos Exp $	*/
+/*	$NetBSD: eval.c,v 1.26 2019/09/26 11:01:09 mlelstv Exp $	*/
 
 /*
  * Expansion - quoting, separation, substitution, globbing
@@ -6,15 +6,15 @@
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: eval.c,v 1.15 2013/10/18 19:53:34 christos Exp $");
+__RCSID("$NetBSD: eval.c,v 1.26 2019/09/26 11:01:09 mlelstv Exp $");
 #endif
 
+#include <sys/stat.h>
 #include <stdint.h>
 #include <pwd.h>
 
 #include "sh.h"
 #include "ksh_dir.h"
-#include "ksh_stat.h"
 
 /*
  * string expansion
@@ -50,7 +50,7 @@ typedef struct Expand {
 static	int	varsub ARGS((Expand *xp, char *sp, char *word, int *stypep, int *slenp));
 static	int	comsub ARGS((Expand *xp, char *cp));
 static	char   *trimsub ARGS((char *str, char *pat, int how));
-static	void	glob ARGS((char *cp, XPtrV *wp, int markdirs));
+static	void	ksh_glob ARGS((char *cp, XPtrV *wp, int markdirs));
 static	void	globit ARGS((XString *xs, char **xpp, char *sp, XPtrV *wp,
 			     int check));
 static char	*maybe_expand_tilde ARGS((char *p, XString *dsp, char **dpp,
@@ -64,7 +64,9 @@ static void	alt_expand ARGS((XPtrV *wp, char *start, char *exp_start,
 
 /* compile and expand word */
 char *
-substitute(const char *cp, int f)
+substitute(cp, f)
+	const char *cp;
+	int f;
 {
 	struct source *s, *sold;
 
@@ -83,7 +85,9 @@ substitute(const char *cp, int f)
  * expand arg-list
  */
 char **
-eval(register char **ap, int f)
+eval(ap, f)
+	char **ap;
+	int f;
 {
 	XPtrV w;
 
@@ -91,24 +95,19 @@ eval(register char **ap, int f)
 		return ap;
 	XPinit(w, 32);
 	XPput(w, NULL);		/* space for shell name */
-#ifdef	SHARPBANG
-	XPput(w, NULL);		/* and space for one arg */
-#endif
 	while (*ap != NULL)
 		expand(*ap++, &w, f);
 	XPput(w, NULL);
-#ifdef	SHARPBANG
-	return (char **) XPclose(w) + 2;
-#else
 	return (char **) XPclose(w) + 1;
-#endif
 }
 
 /*
  * expand string
  */
 char *
-evalstr(char *cp, int f)
+evalstr(cp, f)
+	char *cp;
+	int f;
 {
 	XPtrV w;
 
@@ -124,7 +123,9 @@ evalstr(char *cp, int f)
  * used from iosetup to expand redirection files
  */
 char *
-evalonestr(register char *cp, int f)
+evalonestr(cp, f)
+	char *cp;
+	int f;
 {
 	XPtrV w;
 
@@ -157,19 +158,23 @@ typedef struct SubType {
 } SubType;
 
 void
-expand(char *cp, register XPtrV *wp, int f)
+expand(cp, wp, f)
+	char *cp;		/* input word */
+	XPtrV *wp;		/* output words */
+	int f;			/* DO* flags */
 {
-	register int UNINITIALIZED(c);
-	register int type;	/* expansion type */
-	register int quote = 0;	/* quoted */
+	int UNINITIALIZED(c);
+	int type;		/* expansion type */
+	int quote = 0;		/* quoted */
 	XString ds;		/* destination string */
-	register char *dp, *sp;	/* dest., source */
+	char *dp, *sp;		/* dest., source */
 	int fdo, word;		/* second pass flags; have word */
 	int doblank;		/* field splitting of parameter/command subst */
 	Expand x;		/* expansion variables */
 	SubType st_head, *st;
 	int UNINITIALIZED(newlines); /* For trailing newlines in COMSUB */
-	int saw_eq, tilde_ok;
+	int saw_eq;
+	unsigned int tilde_ok;
 	int make_magic;
 	size_t len;
 
@@ -488,6 +493,7 @@ expand(char *cp, register XPtrV *wp, int f)
 		  case XARGSEP:
 			type = XARG;
 			quote = 1;
+			/* FALLTHROUGH */
 		  case XARG:
 			if ((c = *x.str++) == '\0') {
 				/* force null words to be created so
@@ -574,7 +580,7 @@ expand(char *cp, register XPtrV *wp, int f)
 				else
 #endif /* BRACE_EXPAND */
 				if (fdo & DOGLOB)
-					glob(p, wp, f & DOMARKDIRS);
+					ksh_glob(p, wp, f & DOMARKDIRS);
 				else if ((f & DOPAT) || !(fdo & DOMAGIC_))
 					XPput(*wp, p);
 				else
@@ -688,7 +694,12 @@ expand(char *cp, register XPtrV *wp, int f)
  * Prepare to generate the string returned by ${} substitution.
  */
 static int
-varsub(Expand *xp, char *sp, char *word, int *stypep, int *slenp)
+varsub(xp, sp, word, stypep, slenp)
+	Expand *xp;
+	char *sp;
+	char *word;
+	int *stypep;	/* becomes qualifier type */
+	int *slenp;	/* " " len (=, :=, etc.) valid iff *stypep != 0 */
 {
 	int c;
 	int state;	/* next state: XBASE, XARG, XSUB, XNULLSUB */
@@ -802,7 +813,7 @@ varsub(Expand *xp, char *sp, char *word, int *stypep, int *slenp)
 				XPfree(wv);
 			} else {
 				XPput(wv, 0);
-				xp->u.strv = (void *) XPptrv(wv);
+				xp->u.strv = (const char **) XPptrv(wv);
 				xp->str = *xp->u.strv++;
 				xp->split = p[1] == '@'; /* ${foo[@]} */
 				state = XARG;
@@ -834,10 +845,12 @@ varsub(Expand *xp, char *sp, char *word, int *stypep, int *slenp)
  * Run the command in $(...) and read its output.
  */
 static int
-comsub(register Expand *xp, char *cp)
+comsub(xp, cp)
+	Expand *xp;
+	char *cp;
 {
 	Source *s, *sold;
-	register struct op *t;
+	struct op *t;
 	struct shf *shf;
 
 	s = pushs(SSTRING, ATEMP);
@@ -852,7 +865,7 @@ comsub(register Expand *xp, char *cp)
 
 	if (t != NULL && t->type == TCOM && /* $(<file) */
 	    *t->args == NULL && *t->vars == NULL && t->ioact != NULL) {
-		register struct ioword *io = *t->ioact;
+		struct ioword *io = *t->ioact;
 		char *name;
 
 		if ((io->flag&IOTYPE) != IOREAD)
@@ -869,7 +882,7 @@ comsub(register Expand *xp, char *cp)
 		shf = shf_fdopen(pv[0], SHF_RD, (struct shf *) 0);
 		ofd1 = savefd(1, 0);	/* fd 1 may be closed... */
 		if (pv[1] != 1) {
-			ksh_dup2(pv[1], 1, FALSE);
+			ksh_dup2(pv[1], 1, false);
 			close(pv[1]);
 		}
 		execute(t, XFORK|XXCOM|XPIPEO);
@@ -887,16 +900,19 @@ comsub(register Expand *xp, char *cp)
  */
 
 static char *
-trimsub(register char *str, char *pat, int how)
+trimsub(str, pat, how)
+	char *str;
+	char *pat;
+	int how;
 {
-	register char *end = strchr(str, 0);
-	register char *p, c;
+	char *end = strchr(str, 0);
+	char *p, c;
 
 	switch (how&0xff) {	/* UCHAR_MAX maybe? */
 	  case '#':		/* shortest at beginning */
 		for (p = str; p <= end; p++) {
 			c = *p; *p = '\0';
-			if (gmatch(str, pat, FALSE)) {
+			if (gmatch(str, pat, false)) {
 				*p = c;
 				return p;
 			}
@@ -906,7 +922,7 @@ trimsub(register char *str, char *pat, int how)
 	  case '#'|0x80:	/* longest match at beginning */
 		for (p = end; p >= str; p--) {
 			c = *p; *p = '\0';
-			if (gmatch(str, pat, FALSE)) {
+			if (gmatch(str, pat, false)) {
 				*p = c;
 				return p;
 			}
@@ -915,13 +931,13 @@ trimsub(register char *str, char *pat, int how)
 		break;
 	  case '%':		/* shortest match at end */
 		for (p = end; p >= str; p--) {
-			if (gmatch(p, pat, FALSE))
+			if (gmatch(p, pat, false))
 				return str_nsave(str, p - str, ATEMP);
 		}
 		break;
 	  case '%'|0x80:	/* longest match at end */
 		for (p = str; p <= end; p++) {
-			if (gmatch(p, pat, FALSE))
+			if (gmatch(p, pat, false))
 				return str_nsave(str, p - str, ATEMP);
 		}
 		break;
@@ -931,13 +947,16 @@ trimsub(register char *str, char *pat, int how)
 }
 
 /*
- * glob
+ * ksh_glob
  * Name derived from V6's /etc/glob, the program that expanded filenames.
  */
 
 /* XXX cp not const 'cause slashes are temporarily replaced with nulls... */
 static void
-glob(char *cp, register XPtrV *wp, int markdirs)
+ksh_glob(cp, wp, markdirs)
+	char *cp;
+	XPtrV *wp;
+	int markdirs;
 {
 	int oldsize = XPsize(*wp);
 
@@ -957,7 +976,10 @@ glob(char *cp, register XPtrV *wp, int markdirs)
  * the number of matches found.
  */
 int
-glob_str(char *cp, XPtrV *wp, int markdirs)
+glob_str(cp, wp, markdirs)
+	char *cp;
+	XPtrV *wp;
+	int markdirs;
 {
 	int oldsize = XPsize(*wp);
 	XString xs;
@@ -971,10 +993,14 @@ glob_str(char *cp, XPtrV *wp, int markdirs)
 }
 
 static void
-globit(XString *xs, char **xpp, char *sp, register XPtrV *wp,
-        int check)
+globit(xs, xpp, sp, wp, check)
+	XString *xs;		/* dest string */
+	char **xpp;		/* ptr to dest end */
+	char *sp;		/* source path */
+	XPtrV *wp;		/* output list */
+	int check;		/* GF_* flags */
 {
-	register char *np;	/* next source component */
+	char *np;		/* next source component */
 	char *xp = *xpp;
 	char *se;
 	char odirsep;
@@ -1031,15 +1057,7 @@ globit(XString *xs, char **xpp, char *sp, register XPtrV *wp,
 				*xp = '\0';
 			}
 		}
-#ifdef OS2 /* Done this way to avoid bug in gcc 2.7.2... */
-    /* Ugly kludge required for command
-     * completion - see how search_access()
-     * is implemented for OS/2...
-     */
-# define KLUDGE_VAL	4
-#else /* OS2 */
 # define KLUDGE_VAL	0
-#endif /* OS2 */
 		XPput(*wp, str_nsave(Xstring(*xs, xp), Xlength(*xs, xp)
 			+ KLUDGE_VAL, ATEMP));
 		return;
@@ -1090,7 +1108,7 @@ globit(XString *xs, char **xpp, char *sp, register XPtrV *wp,
 		while ((d = readdir(dirp)) != NULL) {
 			name = d->d_name;
 			if ((*name == '.' && *sp != '.')
-			    || !gmatch(name, sp, TRUE))
+			    || !gmatch(name, sp, true))
 				continue;
 
 			len = NLENGTH(d) + 1;
@@ -1116,7 +1134,10 @@ globit(XString *xs, char **xpp, char *sp, register XPtrV *wp,
  */
 static int	copy_non_glob ARGS((XString *xs, char **xpp, char *p));
 static int
-copy_non_glob(XString *xs, char **xpp, char *p)
+copy_non_glob(xs, xpp, p)
+	XString *xs;
+	char **xpp;
+	char *p;
 {
 	char *xp;
 	int len = strlen(p);
@@ -1153,7 +1174,10 @@ copy_non_glob(XString *xs, char **xpp, char *p)
 
 /* remove MAGIC from string */
 char *
-debunk(char *dp, const char *sp, size_t dlen)
+debunk(dp, sp, dlen)
+	char *dp;
+	const char *sp;
+	size_t dlen;
 {
 	char *d, *s;
 
@@ -1183,8 +1207,11 @@ debunk(char *dp, const char *sp, size_t dlen)
  * past the name, otherwise returns 0.
  */
 static char *
-maybe_expand_tilde(char *p, XString *dsp, char **dpp,
-        int isassign)
+maybe_expand_tilde(p, dsp, dpp, isassign)
+	char *p;
+	XString *dsp;
+	char **dpp;
+	int isassign;
 {
 	XString ts;
 	char *dp = *dpp;
@@ -1222,7 +1249,8 @@ maybe_expand_tilde(char *p, XString *dsp, char **dpp,
  */
 
 static char *
-tilde(char *cp)
+tilde(cp)
+	char *cp;
 {
 	char *dp;
 
@@ -1248,16 +1276,13 @@ tilde(char *cp)
  */
 
 static char *
-homedir(char *name)
+homedir(name)
+	char *name;
 {
-	register struct tbl *ap;
+	struct tbl *ap;
 
 	ap = tenter(&homedirs, name, hash(name));
 	if (!(ap->flag & ISSET)) {
-#ifdef OS2
-		/* No usernames in OS2 - punt */
-		return NULL;
-#else /* OS2 */
 		struct passwd *pw;
 		size_t n;
 
@@ -1273,15 +1298,17 @@ homedir(char *name)
 			ap->val.s = str_save(pw->pw_dir, APERM);
 		}
 		ap->flag |= DEFINED|ISSET|ALLOC;
-#endif /* OS2 */
 	}
 	return ap->val.s;
 }
 
 #ifdef BRACE_EXPAND
 static void
-alt_expand(XPtrV *wp, char *start, char *exp_start, char *end,
-        int fdo)
+alt_expand(wp, start, exp_start, end, fdo)
+	XPtrV *wp;
+	char *start, *exp_start;
+	char *end;
+	int fdo;
 {
 	int UNINITIALIZED(count);
 	char *brace_start, *brace_end, *UNINITIALIZED(comma);
@@ -1315,7 +1342,7 @@ alt_expand(XPtrV *wp, char *start, char *exp_start, char *end,
 		 * expansion. }
 		 */
 		if (fdo & DOGLOB)
-			glob(start, wp, fdo & DOMARKDIRS);
+			ksh_glob(start, wp, fdo & DOMARKDIRS);
 		else
 			XPput(*wp, debunk(start, start, end - start));
 		return;

@@ -1,4 +1,4 @@
-/* $NetBSD: extern.h,v 1.29 2013/07/16 17:47:43 christos Exp $ */
+/* $NetBSD: extern.h,v 1.34 2022/09/15 11:35:06 martin Exp $ */
 
 /*-
  * Copyright (c) 1991, 1993
@@ -291,14 +291,23 @@ void unsetv(Char *);
 void setNS(Char *);
 void shift(Char **, struct command *);
 void plist(struct varent *);
+#ifdef EDIT
+void updateediting(void);
+#endif
 
 /*
  * time.c
  */
 void donice(Char **, struct command *);
 void dotime(Char **, struct command *);
+void prusage1(FILE *, const char *, int, struct rusage *, struct rusage *,
+	     struct timespec *, struct timespec *);
 void prusage(FILE *, struct rusage *, struct rusage *, struct timespec *,
              struct timespec *);
+void prusage1(FILE *fp, const char *cp, int prec,
+    struct rusage *r0, struct rusage *r1,
+    struct timespec *e, struct timespec *b);
+    
 void ruadd(struct rusage *, struct rusage *);
 void settimes(void);
 void psecs(long);
@@ -306,10 +315,10 @@ void psecs(long);
 /*
  * alloc.c
  */
-void Free(ptr_t);
-ptr_t Malloc(size_t);
-ptr_t Realloc(ptr_t, size_t);
-ptr_t Calloc(size_t, size_t);
+void Free(void *);
+void * Malloc(size_t);
+void *Realloc(void *, size_t);
+void *Calloc(size_t, size_t);
 
 /*
  * str.c:

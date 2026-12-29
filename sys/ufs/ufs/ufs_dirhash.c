@@ -1,4 +1,4 @@
-/*	$NetBSD: ufs_dirhash.c,v 1.37 2014/12/20 00:28:05 christos Exp $	*/
+/*	$NetBSD: ufs_dirhash.c,v 1.41 2022/08/07 02:33:47 simonb Exp $	*/
 
 /*
  * Copyright (c) 2001, 2002 Ian Dowse.  All rights reserved.
@@ -28,7 +28,7 @@
  */
 
 #include <sys/cdefs.h>
-__KERNEL_RCSID(0, "$NetBSD: ufs_dirhash.c,v 1.37 2014/12/20 00:28:05 christos Exp $");
+__KERNEL_RCSID(0, "$NetBSD: ufs_dirhash.c,v 1.41 2022/08/07 02:33:47 simonb Exp $");
 
 /*
  * This implements a hash-based lookup scheme for UFS directories.
@@ -55,13 +55,26 @@ __KERNEL_RCSID(0, "$NetBSD: ufs_dirhash.c,v 1.37 2014/12/20 00:28:05 christos Ex
 #include <ufs/ufs/ufs_bswap.h>
 #include <ufs/ufs/ufs_extern.h>
 
+
+/*
+ * Defaults for dirhash cache sizes:
+ *  - use up to 1/64th of system memory.
+ *  - disable dirhash (set the cache size to 0 bytes) if the
+ *    calculated value of hash is less than 2MB.
+ *  - cap maximum size of the dirhash cache at 32MB.
+ */
+#define	DIRHASH_DEFAULT_DIVIDER	64
+#define	MIN_DEFAULT_DIRHASH_MEM	(2 * 1024 * 1024)
+#define	MAX_DEFAULT_DIRHASH_MEM	(32 * 1024 * 1024)
+
+
 #define WRAPINCR(val, limit)	(((val) + 1 == (limit)) ? 0 : ((val) + 1))
 #define WRAPDECR(val, limit)	(((val) == 0) ? ((limit) - 1) : ((val) - 1))
 #define OFSFMT(ip)		((ip)->i_ump->um_maxsymlinklen <= 0)
 #define BLKFREE2IDX(n)		((n) > DH_NFSTATS ? DH_NFSTATS : (n))
 
 static u_int ufs_dirhashminblks = 5;
-static u_int ufs_dirhashmaxmem = 2 * 1024 * 1024;
+static u_int ufs_dirhashmaxmem = 0;
 static u_int ufs_dirhashmem;
 static u_int ufs_dirhashcheck = 0;
 
@@ -93,8 +106,6 @@ static TAILQ_HEAD(, dirhash) ufsdirhash_list;
 /* Protects: ufsdirhash_list, `dh_list' field, ufs_dirhashmem. */
 static kmutex_t ufsdirhash_lock;
 
-static struct sysctllog *ufsdirhash_sysctl_log;
-
 /*
  * Locking order:
  *	ufsdirhash_lock
@@ -123,7 +134,9 @@ ufsdirhash_build(struct inode *ip)
 
 	/* Check if we can/should use dirhash. */
 	if (ip->i_dirhash == NULL) {
-		if (ip->i_size < (ufs_dirhashminblks * dirblksiz) || OFSFMT(ip))
+		if (ufs_dirhashmaxmem == 0 ||
+		    ip->i_size < (ufs_dirhashminblks * dirblksiz) ||
+		    OFSFMT(ip))
 			return (-1);
 	} else {
 		/* Hash exists, but sysctls could have changed. */
@@ -212,10 +225,8 @@ ufsdirhash_build(struct inode *ip)
 	bmask = VFSTOUFS(vp->v_mount)->um_mountp->mnt_stat.f_iosize - 1;
 	pos = 0;
 	while (pos < ip->i_size) {
-		if ((curcpu()->ci_schedstate.spc_flags & SPCF_SHOULDYIELD)
-		    != 0) {
-			preempt();
-		}
+		preempt_point();
+
 		/* If necessary, get the next directory block. */
 		if ((pos & bmask) == 0) {
 			if (bp != NULL)
@@ -285,12 +296,10 @@ ufsdirhash_free(struct inode *ip)
 
 	ip->i_dirhash = NULL;
 
-	if (dh->dh_onlist) {
-		DIRHASHLIST_LOCK();
-		if (dh->dh_onlist)
-			TAILQ_REMOVE(&ufsdirhash_list, dh, dh_list);
-		DIRHASHLIST_UNLOCK();
-	}
+	DIRHASHLIST_LOCK();
+	if (dh->dh_onlist)
+		TAILQ_REMOVE(&ufsdirhash_list, dh, dh_list);
+	DIRHASHLIST_UNLOCK();
 
 	/* The dirhash pointed to by 'dh' is exclusively ours now. */
 	mem = sizeof(*dh);
@@ -1093,47 +1102,46 @@ ufsdirhash_recycle(int wanted)
 	return (0);
 }
 
-static void
-ufsdirhash_sysctl_init(void)
+SYSCTL_SETUP(ufsdirhash_sysctl_init, "ufs_dirhash sysctl")
 {
 	const struct sysctlnode *rnode, *cnode;
 
-	sysctl_createv(&ufsdirhash_sysctl_log, 0, NULL, &rnode,
+	sysctl_createv(clog, 0, NULL, &rnode,
 		       CTLFLAG_PERMANENT,
 		       CTLTYPE_NODE, "ufs",
 		       SYSCTL_DESCR("ufs"),
 		       NULL, 0, NULL, 0,
 		       CTL_VFS, CTL_CREATE, CTL_EOL);
 
-	sysctl_createv(&ufsdirhash_sysctl_log, 0, &rnode, &rnode,
+	sysctl_createv(clog, 0, &rnode, &rnode,
 		       CTLFLAG_PERMANENT,
 		       CTLTYPE_NODE, "dirhash",
 		       SYSCTL_DESCR("dirhash"),
 		       NULL, 0, NULL, 0,
 		       CTL_CREATE, CTL_EOL);
 
-	sysctl_createv(&ufsdirhash_sysctl_log, 0, &rnode, &cnode,
+	sysctl_createv(clog, 0, &rnode, &cnode,
 		       CTLFLAG_PERMANENT|CTLFLAG_READWRITE,
 		       CTLTYPE_INT, "minblocks",
 		       SYSCTL_DESCR("minimum hashed directory size in blocks"),
 		       NULL, 0, &ufs_dirhashminblks, 0,
 		       CTL_CREATE, CTL_EOL);
 
-	sysctl_createv(&ufsdirhash_sysctl_log, 0, &rnode, &cnode,
+	sysctl_createv(clog, 0, &rnode, &cnode,
 		       CTLFLAG_PERMANENT|CTLFLAG_READWRITE,
 		       CTLTYPE_INT, "maxmem",
 		       SYSCTL_DESCR("maximum dirhash memory usage"),
 		       NULL, 0, &ufs_dirhashmaxmem, 0,
 		       CTL_CREATE, CTL_EOL);
 
-	sysctl_createv(&ufsdirhash_sysctl_log, 0, &rnode, &cnode,
+	sysctl_createv(clog, 0, &rnode, &cnode,
 		       CTLFLAG_PERMANENT|CTLFLAG_READONLY,
 		       CTLTYPE_INT, "memused",
 		       SYSCTL_DESCR("current dirhash memory usage"),
 		       NULL, 0, &ufs_dirhashmem, 0,
 		       CTL_CREATE, CTL_EOL);
 
-	sysctl_createv(&ufsdirhash_sysctl_log, 0, &rnode, &cnode,
+	sysctl_createv(clog, 0, &rnode, &cnode,
 		       CTLFLAG_PERMANENT|CTLFLAG_READWRITE,
 		       CTLTYPE_INT, "docheck",
 		       SYSCTL_DESCR("enable extra sanity checks"),
@@ -1145,13 +1153,32 @@ void
 ufsdirhash_init(void)
 {
 
+	/*
+	 * Only initialise defaults for the dirhash size if it hasn't
+	 * hasn't been set.
+	 */
+	if (ufs_dirhashmaxmem == 0) {
+		/* Use 64-bit math to avoid overflows. */
+		uint64_t physmem_bytes, hash_bytes;
+
+		physmem_bytes = ctob((uint64_t)physmem);
+		hash_bytes = physmem_bytes / DIRHASH_DEFAULT_DIVIDER;
+
+		if (hash_bytes < MIN_DEFAULT_DIRHASH_MEM)
+			hash_bytes = 0;
+
+		if (hash_bytes > MAX_DEFAULT_DIRHASH_MEM)
+			hash_bytes = MAX_DEFAULT_DIRHASH_MEM;
+
+		ufs_dirhashmaxmem = (u_int)hash_bytes;
+	}
+
 	mutex_init(&ufsdirhash_lock, MUTEX_DEFAULT, IPL_NONE);
 	ufsdirhashblk_cache = pool_cache_init(DH_NBLKOFF * sizeof(daddr_t), 0,
 	    0, 0, "dirhashblk", NULL, IPL_NONE, NULL, NULL, NULL);
 	ufsdirhash_cache = pool_cache_init(sizeof(struct dirhash), 0,
 	    0, 0, "dirhash", NULL, IPL_NONE, NULL, NULL, NULL);
 	TAILQ_INIT(&ufsdirhash_list);
-	ufsdirhash_sysctl_init();
 }
 
 void
@@ -1162,5 +1189,4 @@ ufsdirhash_done(void)
 	pool_cache_destroy(ufsdirhashblk_cache);
 	pool_cache_destroy(ufsdirhash_cache);
 	mutex_destroy(&ufsdirhash_lock);
-	sysctl_teardown(&ufsdirhash_sysctl_log);
 }

@@ -1,4 +1,4 @@
-/*	$NetBSD: getopt_long.c,v 1.1.1.4 2015/01/02 20:34:27 christos Exp $	*/
+/*	$NetBSD: getopt_long.c,v 1.1.1.5 2018/10/18 23:54:09 christos Exp $	*/
 
 /*	NetBSD: getopt_long.c,v 1.21.4.1 2008/01/09 01:34:14 matt Exp 	*/
 
@@ -35,9 +35,9 @@
 
 #ifndef	lint
 #if 0
-FILE_RCSID("@(#)$File: getopt_long.c,v 1.6 2009/02/13 18:48:05 christos Exp $")
+FILE_RCSID("@(#)$File: getopt_long.c,v 1.7 2018/09/09 20:33:28 christos Exp $")
 #else
-__RCSID("$NetBSD: getopt_long.c,v 1.1.1.4 2015/01/02 20:34:27 christos Exp $");
+__RCSID("$NetBSD: getopt_long.c,v 1.1.1.5 2018/10/18 23:54:09 christos Exp $");
 #endif
 #endif	/* lint */
 
@@ -128,7 +128,7 @@ gcd(int a, int b)
 		b = c;
 		c = a % b;
 	}
-	   
+
 	return b;
 }
 
@@ -221,7 +221,7 @@ start:
 			place = EMSG;
 			if (IN_ORDER) {
 				/*
-				 * GNU extension: 
+				 * GNU extension:
 				 * return non-option as argument to option 1
 				 */
 				optarg = nargv[optind++];
@@ -267,7 +267,7 @@ start:
 	}
 	if (optchar == 'W' && oli[1] == ';') {		/* -W long-option */
 		/* XXX: what if no long options provided (called by getopt)? */
-		if (*place) 
+		if (*place)
 			return -2;
 
 		if (++optind >= nargc) {	/* no arg */
@@ -395,7 +395,7 @@ getopt_long(int nargc, char * const *nargv, const char *options,
 			has_equal++;
 		} else
 			current_argv_len = strlen(current_argv);
-	    
+
 		for (i = 0; long_options[i].name; i++) {
 			/* find matching long option */
 			if (strncmp(current_argv, long_options[i].name,
@@ -479,7 +479,7 @@ getopt_long(int nargc, char * const *nargv, const char *options,
 		if (long_options[match].flag) {
 			*long_options[match].flag = long_options[match].val;
 			retval = 0;
-		} else 
+		} else
 			retval = long_options[match].val;
 		if (idx)
 			*idx = match;

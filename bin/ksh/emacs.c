@@ -1,4 +1,4 @@
-/*	$NetBSD: emacs.c,v 1.32 2009/04/25 05:11:37 lukem Exp $	*/
+/*	$NetBSD: emacs.c,v 1.38 2018/05/08 16:37:59 kamil Exp $	*/
 
 /*
  *  Emacs-like command line editing and history
@@ -10,18 +10,19 @@
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: emacs.c,v 1.32 2009/04/25 05:11:37 lukem Exp $");
+__RCSID("$NetBSD: emacs.c,v 1.38 2018/05/08 16:37:59 kamil Exp $");
 #endif
-
 
 #include "config.h"
 #ifdef EMACS
 
-#include "sh.h"
-#include "ksh_stat.h"
-#include "ksh_dir.h"
+#include <sys/stat.h>
 #include <ctype.h>
 #include <locale.h>
+#include <stdbool.h>
+
+#include "sh.h"
+#include "ksh_dir.h"
 #include "edit.h"
 
 static	Area	aedit;
@@ -62,17 +63,8 @@ struct x_defbindings {
 #define	is_cfs(c)	(c == ' ' || c == '\t' || c == '"' || c == '\'')
 #define	is_mfs(c)	(!(isalnum((unsigned char)c) || c == '_' || c == '$'))  /* Separator for motion */
 
-#ifdef OS2
-  /* Deal with 8 bit chars & an extra prefix for function key (these two
-   * changes increase memory usage from 9,216 bytes to 24,416 bytes...)
-   */
-# define CHARMASK	0xFF		/* 8-bit ASCII character mask */
-# define X_NTABS	4		/* normal, meta1, meta2, meta3 */
-static int	x_prefix3 = 0xE0;
-#else /* OS2 */
 # define CHARMASK	0xFF		/* 8-bit character mask */
 # define X_NTABS	3		/* normal, meta1, meta2 */
-#endif /* OS2 */
 #define X_TABSZ		(CHARMASK+1)	/* size of keydef tables etc */
 
 /* Arguments for do_complete()
@@ -233,10 +225,6 @@ static const struct x_ftab x_ftab[] = {
         { x_debug_info,		"debug-info",			0 },
 #else
 	{ 0, 0, 0 },
-#endif
-#ifdef OS2
-	{ x_meta3,		"prefix-3",			XF_PREFIX },
-#else
 	{ 0, 0, 0 },
 #endif
 /* @END-FUNC-TAB@ */
@@ -316,13 +304,6 @@ static	struct x_defbindings const x_defbindings[] = {
         { XFUNC_fold_lower,		1,	'l'  },
         { XFUNC_fold_capitalize,	1,	'C'  },
         { XFUNC_fold_capitalize,	1,	'c'  },
-#ifdef OS2
-	{ XFUNC_meta3,			0,	0xE0 },
-	{ XFUNC_mv_back,		3,	'K'  },
-	{ XFUNC_mv_forw,		3,	'M'  },
-	{ XFUNC_next_com,		3,	'P'  },
-	{ XFUNC_prev_com,		3,	'H'  },
-#endif /* OS2 */
 	/* These for ansi arrow keys: arguablely shouldn't be here by
 	 * default, but its simpler/faster/smaller than using termcap
 	 * entries.
@@ -336,7 +317,9 @@ static	struct x_defbindings const x_defbindings[] = {
 };
 
 int
-x_emacs(char *buf, size_t len)
+x_emacs(buf, len)
+	char *buf;
+	size_t len;
 {
 	int	c;
 	const char *p;
@@ -346,7 +329,7 @@ x_emacs(char *buf, size_t len)
 	xbp = xbuf = buf; xend = buf + len;
 	xlp = xcp = xep = buf;
 	*xcp = 0;
-	xlp_valid = TRUE;
+	xlp_valid = true;
 	xmp = NULL;
 	x_curprefix = 0;
 	macroptr = (char *) 0;
@@ -405,14 +388,15 @@ x_emacs(char *buf, size_t len)
 			return i;
 		  case KINTR:	/* special case for interrupt */
 			trapsig(SIGINT);
-			x_mode(FALSE);
+			x_mode(false);
 			unwind(LSHELL);
 		}
 	}
 }
 
 static int
-x_insert(int c)
+x_insert(c)
+	int c;
 {
 	char	str[2];
 
@@ -431,7 +415,8 @@ x_insert(int c)
 }
 
 static int
-x_ins_string(int c)
+x_ins_string(c)
+	int c;
 {
 	if (macroptr)   {
 		x_e_putc(BEL);
@@ -448,7 +433,9 @@ x_ins_string(int c)
 static int x_do_ins(const char *cp, int len);
 
 static int
-x_do_ins(const char *cp, int len)
+x_do_ins(cp, len)
+	const char *cp;
+	int len;
 {
 	if (xep+len >= xend) {
 		x_e_putc(BEL);
@@ -463,10 +450,11 @@ x_do_ins(const char *cp, int len)
 }
 
 static int
-x_ins(char *s)
+x_ins(s)
+	char	*s;
 {
 	char *cp = xcp;
-	register int	adj = x_adj_done;
+	int	adj = x_adj_done;
 
 	if (x_do_ins(s, strlen(s)) < 0)
 		return -1;
@@ -474,7 +462,7 @@ x_ins(char *s)
 	 * x_zots() may result in a call to x_adjust()
 	 * we want xcp to reflect the new position.
 	 */
-	xlp_valid = FALSE;
+	xlp_valid = false;
 	x_lastcp();
 	x_adj_ok = (xcp >= xlp);
 	x_zots(cp);
@@ -493,7 +481,9 @@ x_ins(char *s)
  * this is used for x_escape() in do_complete()
  */
 static int
-x_emacs_putbuf(const char *s, size_t len)
+x_emacs_putbuf(s, len)
+	const char *s;
+	size_t len;
 {
 	int rval;
 
@@ -503,7 +493,8 @@ x_emacs_putbuf(const char *s, size_t len)
 }
 
 static int
-x_del_back(int c)
+x_del_back(c)
+	int c;
 {
 	int col = xcp - xbuf;
 
@@ -514,12 +505,13 @@ x_del_back(int c)
 	if (x_arg > col)
 		x_arg = col;
 	x_goto(xcp - x_arg);
-	x_delete(x_arg, FALSE);
+	x_delete(x_arg, false);
 	return KSTD;
 }
 
 static int
-x_del_char(int c)
+x_del_char(c)
+	int c;
 {
 	int nleft = xep - xcp;
 
@@ -529,13 +521,15 @@ x_del_char(int c)
 	}
 	if (x_arg > nleft)
 		x_arg = nleft;
-	x_delete(x_arg, FALSE);
+	x_delete(x_arg, false);
 	return KSTD;
 }
 
 /* Delete nc chars to the right of the cursor (including cursor position) */
 static void
-x_delete(int nc, int push)
+x_delete(nc, push)
+	int nc;
+	int push;
 {
 	int	i,j;
 	char	*cp;
@@ -582,7 +576,7 @@ x_delete(int nc, int push)
 	}
 	/*x_goto(xcp);*/
 	x_adj_ok = 1;
-	xlp_valid = FALSE;
+	xlp_valid = false;
 	for (cp = x_lastcp(); cp > xcp; )
 		x_bs(*--cp);
 
@@ -590,38 +584,42 @@ x_delete(int nc, int push)
 }
 
 static int
-x_del_bword(int c)
+x_del_bword(c)
+	int c;
 {
-	x_delete(x_bword(), TRUE);
+	x_delete(x_bword(), true);
 	return KSTD;
 }
 
 static int
-x_mv_bword(int c)
+x_mv_bword(c)
+	int c;
 {
 	(void)x_bword();
 	return KSTD;
 }
 
 static int
-x_mv_fword(int c)
+x_mv_fword(c)
+	int c;
 {
 	x_goto(xcp + x_fword());
 	return KSTD;
 }
 
 static int
-x_del_fword(int c)
+x_del_fword(c)
+	int c;
 {
-	x_delete(x_fword(), TRUE);
+	x_delete(x_fword(), true);
 	return KSTD;
 }
 
 static int
-x_bword(void)
+x_bword()
 {
 	int	nc = 0;
-	register char *cp = xcp;
+	char *cp = xcp;
 
 	if (cp == xbuf)  {
 		x_e_putc(BEL);
@@ -645,10 +643,10 @@ x_bword(void)
 }
 
 static int
-x_fword(void)
+x_fword()
 {
 	int	nc = 0;
-	register char	*cp = xcp;
+	char	*cp = xcp;
 
 	if (cp == xep)  {
 		x_e_putc(BEL);
@@ -671,7 +669,8 @@ x_fword(void)
 }
 
 static void
-x_goto(register char *cp)
+x_goto(cp)
+	char *cp;
 {
   if (cp < xbp || cp >= (xbp + x_displen))
   {
@@ -698,25 +697,28 @@ x_goto(register char *cp)
 }
 
 static void
-x_bs(int c)
+x_bs(c)
+	int c;
 {
-	register int i;
+	int i;
 	i = x_size(c);
 	while (i--)
 		x_e_putc('\b');
 }
 
 static int
-x_size_str(register char *cp)
+x_size_str(cp)
+	char *cp;
 {
-	register int size = 0;
+	int size = 0;
 	while (*cp)
 		size += x_size(*cp++);
 	return size;
 }
 
 static int
-x_size(int c)
+x_size(c)
+	int c;
 {
 	if (c=='\t')
 		return 4;	/* Kludge, tabs are always four spaces. */
@@ -726,9 +728,10 @@ x_size(int c)
 }
 
 static void
-x_zots(register char *str)
+x_zots(str)
+	char *str;
 {
-  register int	adj = x_adj_done;
+  int	adj = x_adj_done;
 
   x_lastcp();
   while (*str && str < xlp && adj == x_adj_done)
@@ -736,7 +739,8 @@ x_zots(register char *str)
 }
 
 static void
-x_zotc(int c)
+x_zotc(c)
+	int c;
 {
 	if (c == '\t')  {
 		/*  Kludge, tabs are always four spaces.  */
@@ -749,7 +753,8 @@ x_zotc(int c)
 }
 
 static int
-x_mv_back(int c)
+x_mv_back(c)
+	int c;
 {
 	int col = xcp - xbuf;
 
@@ -764,7 +769,8 @@ x_mv_back(int c)
 }
 
 static int
-x_mv_forw(int c)
+x_mv_forw(c)
+	int c;
 {
 	int nleft = xep - xcp;
 
@@ -779,7 +785,8 @@ x_mv_forw(int c)
 }
 
 static int
-x_search_char_forw(int c)
+x_search_char_forw(c)
+	int c;
 {
 	char *cp = xcp;
 
@@ -799,7 +806,8 @@ x_search_char_forw(int c)
 }
 
 static int
-x_search_char_back(int c)
+x_search_char_back(c)
+	int c;
 {
 	char *cp = xcp, *p;
 
@@ -820,7 +828,8 @@ x_search_char_back(int c)
 }
 
 static int
-x_newline(int c)
+x_newline(c)
+	int c;
 {
 	x_e_putc('\r');
 	x_e_putc('\n');
@@ -830,25 +839,27 @@ x_newline(int c)
 }
 
 static int
-x_end_of_text(int c)
+x_end_of_text(c)
+	int c;
 {
 	return KEOL;
 }
 
-static int x_beg_hist(int c) { x_load_hist(histlist); return KSTD;}
+static int x_beg_hist(c) int c; { x_load_hist(histlist); return KSTD;}
 
-static int x_end_hist(int c) { x_load_hist(histptr); return KSTD;}
+static int x_end_hist(c) int c; { x_load_hist(histptr); return KSTD;}
 
-static int x_prev_com(int c) { x_load_hist(x_histp - x_arg); return KSTD;}
+static int x_prev_com(c) int c; { x_load_hist(x_histp - x_arg); return KSTD;}
 
-static int x_next_com(int c) { x_load_hist(x_histp + x_arg); return KSTD;}
+static int x_next_com(c) int c; { x_load_hist(x_histp + x_arg); return KSTD;}
  
 /* Goto a particular history number obtained from argument.
  * If no argument is given history 1 is probably not what you
  * want so we'll simply go to the oldest one.
  */
 static int
-x_goto_hist(int c)
+x_goto_hist(c)
+	int c;
 {
 	if (x_arg_defaulted)
 		x_load_hist(histlist);
@@ -858,7 +869,8 @@ x_goto_hist(int c)
 }
 
 static void
-x_load_hist(register char **hp)
+x_load_hist(hp)
+	char **hp;
 {
 	int	oldsize;
 
@@ -871,7 +883,7 @@ x_load_hist(register char **hp)
 	strlcpy(xbuf, *hp, xend - xbuf);
 	xbp = xbuf;
 	xep = xcp = xbuf + strlen(xbuf);
-	xlp_valid = FALSE;
+	xlp_valid = false;
 	if (xep > x_lastcp())
 	  x_goto(xep);
 	else
@@ -879,14 +891,16 @@ x_load_hist(register char **hp)
 }
 
 static int
-x_nl_next_com(int c)
+x_nl_next_com(c)
+	int	c;
 {
 	x_nextcmd = source->line - (histptr - x_histp) + 1;
 	return (x_newline(c));
 }
 
 static int
-x_eot_del(int c)
+x_eot_del(c)
+	int	c;
 {
 	if (xep == xbuf && x_arg_defaulted)
 		return (x_end_of_text(c));
@@ -896,11 +910,12 @@ x_eot_del(int c)
 
 /* reverse incremental history search */
 static int
-x_search_hist(int c)
+x_search_hist(c)
+	int c;
 {
 	int offset = -1;	/* offset of match in xbuf, else -1 */
 	char pat [256+1];	/* pattern buffer */
-	register char *p = pat;
+	char *p = pat;
 	Findex f;
 
 	*p = '\0';
@@ -958,9 +973,12 @@ x_search_hist(int c)
 
 /* search backward from current line */
 static int
-x_search(char *pat, int sameline, int offset)
+x_search(pat, sameline, offset)
+	char *pat;
+	int sameline;
+	int offset;
 {
-	register char **hp;
+	char **hp;
 	int i;
 
 	for (hp = x_histp - (sameline ? 0 : 1) ; hp >= histlist; --hp) {
@@ -980,7 +998,8 @@ x_search(char *pat, int sameline, int offset)
 
 /* return position of first match of pattern in string, else -1 */
 static int
-x_match(char *str, char *pat)
+x_match(str, pat)
+	char *str, *pat;
 {
 	if (*pat == '^') {
 		return (strncmp(str, pat+1, strlen(pat+1)) == 0) ? 0 : -1;
@@ -991,7 +1010,8 @@ x_match(char *str, char *pat)
 }
 
 static int
-x_del_line(int c)
+x_del_line(c)
+	int c;
 {
 	int	i, j;
 
@@ -1001,7 +1021,7 @@ x_del_line(int c)
 	xcp = xbuf;
 	x_push(i);
 	xlp = xbp = xep = xbuf;
-	xlp_valid = TRUE;
+	xlp_valid = true;
 	*xcp = 0;
 	xmp = NULL;
 	x_redraw(j);
@@ -1009,21 +1029,24 @@ x_del_line(int c)
 }
 
 static int
-x_mv_end(int c)
+x_mv_end(c)
+	int c;
 {
 	x_goto(xep);
 	return KSTD;
 }
 
 static int
-x_mv_begin(int c)
+x_mv_begin(c)
+	int c;
 {
 	x_goto(xbuf);
 	return KSTD;
 }
 
 static int
-x_draw_line(int c)
+x_draw_line(c)
+	int c;
 {
 	x_redraw(-1);
 	return KSTD;
@@ -1035,7 +1058,8 @@ x_draw_line(int c)
  * redrawing.
  */
 static void
-x_redraw(int limit)
+x_redraw(limit)
+  int limit;
 {
 	int	i, j;
 	char	*cp;
@@ -1052,7 +1076,7 @@ x_redraw(int limit)
 	  x_col = promptlen(prompt, (const char **) 0);
 	}
 	x_displen = xx_cols - 2 - x_col;
-	xlp_valid = FALSE;
+	xlp_valid = false;
 	cp = x_lastcp();
 	x_zots(xbp);
 	if (xbp != xbuf || xep > xlp)
@@ -1090,7 +1114,8 @@ x_redraw(int limit)
 }
 
 static int
-x_transpose(int c)
+x_transpose(c)
+	int c;
 {
 	char	tmp;
 
@@ -1142,37 +1167,32 @@ x_transpose(int c)
 }
 
 static int
-x_literal(int c)
+x_literal(c)
+	int c;
 {
 	x_curprefix = -1;
 	return KSTD;
 }
 
 static int
-x_meta1(int c)
+x_meta1(c)
+	int c;
 {
 	x_curprefix = 1;
 	return KSTD;
 }
 
 static int
-x_meta2(int c)
+x_meta2(c)
+	int c;
 {
 	x_curprefix = 2;
 	return KSTD;
 }
 
-#ifdef OS2
 static int
-x_meta3(int c)
-{
-	x_curprefix = 3;
-	return KSTD;
-}
-#endif /* OS2 */
-
-static int
-x_kill(int c)
+x_kill(c)
+	int c;
 {
 	int col = xcp - xbuf;
 	int lastcol = xep - xbuf;
@@ -1187,12 +1207,13 @@ x_kill(int c)
 		x_goto(xbuf + x_arg);
 		ndel = -ndel;
 	}
-	x_delete(ndel, TRUE);
+	x_delete(ndel, true);
 	return KSTD;
 }
 
 static void
-x_push(int nchars)
+x_push(nchars)
+	int nchars;
 {
 	char	*cp = str_nsave(xcp, nchars, AEDIT);
 	if (killstack[killsp])
@@ -1202,7 +1223,8 @@ x_push(int nchars)
 }
 
 static int
-x_yank(int c)
+x_yank(c)
+	int c;
 {
 	if (killsp == 0)
 		killtp = KILLSIZE;
@@ -1220,7 +1242,8 @@ x_yank(int c)
 }
 
 static int
-x_meta_yank(int c)
+x_meta_yank(c)
+	int c;
 {
 	int	len;
 	if ((x_last_command != XFUNC_yank && x_last_command != XFUNC_meta_yank)
@@ -1232,7 +1255,7 @@ x_meta_yank(int c)
 	}
 	len = strlen(killstack[killtp]);
 	x_goto(xcp - len);
-	x_delete(len, FALSE);
+	x_delete(len, false);
 	do {
 		if (killtp == 0)
 			killtp = KILLSIZE - 1;
@@ -1244,24 +1267,27 @@ x_meta_yank(int c)
 }
 
 static int
-x_abort(int c)
+x_abort(c)
+	int c;
 {
 	/* x_zotc(c); */
 	xlp = xep = xcp = xbp = xbuf;
-	xlp_valid = TRUE;
+	xlp_valid = true;
 	*xcp = 0;
 	return KINTR;
 }
 
 static int
-x_error(int c)
+x_error(c)
+	int c;
 {
 	x_e_putc(BEL);
 	return KSTD;
 }
 
 static int
-x_stuffreset(int c)
+x_stuffreset(c)
+	int c;
 {
 #ifdef TIOCSTI
 	(void)x_stuff(c);
@@ -1269,7 +1295,7 @@ x_stuffreset(int c)
 #else
 	x_zotc(c);
 	xlp = xcp = xep = xbp = xbuf;
-	xlp_valid = TRUE;
+	xlp_valid = true;
 	*xcp = 0;
 	x_redraw(-1);
 	return KSTD;
@@ -1277,11 +1303,12 @@ x_stuffreset(int c)
 }
 
 static int
-x_stuff(int c)
+x_stuff(c)
+	int c;
 {
 #if 0 || defined TIOCSTI
 	char	ch = c;
-	bool_t	savmode = x_mode(FALSE);
+	bool	savmode = x_mode(false);
 
 	(void)ioctl(TTY, TIOCSTI, &ch);
 	(void)x_mode(savmode);
@@ -1291,7 +1318,9 @@ x_stuff(int c)
 }
 
 static char *
-x_mapin(const char *cp, Area *area)
+x_mapin(cp, area)
+	const char *cp;
+	Area *area;
 {
 	char *new, *op;
 
@@ -1300,11 +1329,6 @@ x_mapin(const char *cp, Area *area)
 		/* XXX -- should handle \^ escape? */
 		if (*cp == '^')  {
 			cp++;
-#ifdef OS2
-			if (*cp == '0')	/* To define function keys */
-				*op++ = 0xE0;
-			else
-#endif /* OS2 */
 			if (*cp >= '?')	/* includes '?'; ASCII */
 				*op++ = CTRL(*cp);
 			else  {
@@ -1321,17 +1345,12 @@ x_mapin(const char *cp, Area *area)
 }
 
 static char *
-x_mapout(int c)
+x_mapout(c)
+	int c;
 {
 	static char buf[8];
-	register char *p = buf;
+	char *p = buf;
 
-#ifdef OS2
-	if (c == 0xE0) {
-		*p++ = '^';
-		*p++ = '0';
-	} else
-#endif /* OS2 */
 	if (iscntrl((unsigned char)c))  {
 		*p++ = '^';
 		*p++ = UNCTRL(c);
@@ -1342,16 +1361,14 @@ x_mapout(int c)
 }
 
 static void
-x_print(int prefix, int key)
+x_print(prefix, key)
+	int prefix, key;
 {
 	if (prefix == 1)
 		shprintf("%s", x_mapout(x_prefix1));
 	if (prefix == 2)
 		shprintf("%s", x_mapout(x_prefix2));
-#ifdef OS2
-	if (prefix == 3)
-		shprintf("%s", x_mapout(x_prefix3));
-#endif /* OS2 */
+
 	shprintf("%s = ", x_mapout(key));
 	if (x_tab[prefix][key] != XFUNC_ins_string)
 		shprintf("%s\n", x_ftab[x_tab[prefix][key]].xf_name);
@@ -1360,7 +1377,10 @@ x_print(int prefix, int key)
 }
 
 int
-x_bind(const char *a1, const char *a2, int macro, int list)
+x_bind(a1, a2, macro, list)
+	const char *a1, *a2;
+	int macro;		/* bind -m */
+	int list;		/* bind -l */
 {
 	Findex f;
 	int prefix, key;
@@ -1401,10 +1421,6 @@ x_bind(const char *a1, const char *a2, int macro, int list)
 			prefix = 1;
 		else if (x_tab[prefix][key] == XFUNC_meta2)
 			prefix = 2;
-#ifdef OS2
-		else if (x_tab[prefix][key] == XFUNC_meta3)
-			prefix = 3;
-#endif /* OS2 */
 		else
 			break;
 	}
@@ -1454,10 +1470,10 @@ x_bind(const char *a1, const char *a2, int macro, int list)
 }
 
 void
-x_init_emacs(void)
+x_init_emacs()
 {
 	size_t i;
-	register int j;
+	int j;
 	char *locale;
 
 	ainit(AEDIT);
@@ -1490,7 +1506,9 @@ x_init_emacs(void)
 static void bind_if_not_bound(int p, int k, int func);
 
 static void
-bind_if_not_bound(int p, int k, int func)
+bind_if_not_bound(p, k, func)
+	int p, k;
+	int func;
 {
 	/* Has user already bound this key?  If so, don't override it */
 	if (x_bound[((p) * X_TABSZ + (k)) / 8]
@@ -1501,7 +1519,8 @@ bind_if_not_bound(int p, int k, int func)
 }
 
 void
-x_emacs_keys(X_chars *ec)
+x_emacs_keys(ec)
+	X_chars *ec;
 {
 	if (ec->erase >= 0) {
 		bind_if_not_bound(0, ec->erase, XFUNC_del_back);
@@ -1518,14 +1537,16 @@ x_emacs_keys(X_chars *ec)
 }
 
 static int
-x_set_mark(int c)
+x_set_mark(c)
+	int c;
 {
 	xmp = xcp;
 	return KSTD;
 }
 
 static int
-x_kill_region(int c)
+x_kill_region(c)
+	int c;
 {
 	int	rsize;
 	char	*xr;
@@ -1542,13 +1563,14 @@ x_kill_region(int c)
 		xr = xmp;
 	}
 	x_goto(xr);
-	x_delete(rsize, TRUE);
+	x_delete(rsize, true);
 	xmp = xr;
 	return KSTD;
 }
 
 static int
-x_xchg_point_mark(int c)
+x_xchg_point_mark(c)
+	int c;
 {
 	char	*tmp;
 
@@ -1563,7 +1585,8 @@ x_xchg_point_mark(int c)
 }
 
 static int
-x_version(int c)
+x_version(c)
+	int c;
 {
 	char *o_xbuf = xbuf, *o_xend = xend;
 	char *o_xbp = xbp, *o_xep = xep, *o_xcp = xcp;
@@ -1592,17 +1615,19 @@ x_version(int c)
 }
 
 static int
-x_noop(int c)
+x_noop(c)
+	int c;
 {
 	return KSTD;
 }
 
 #ifdef SILLY
 static int
-x_game_of_life(int c)
+x_game_of_life(c)
+	int c;
 {
 	char	newbuf [256+1];
-	register char *ip, *op;
+	char	*ip, *op;
 	int	i, len;
 
 	i = xep - xbuf;
@@ -1655,49 +1680,57 @@ x_game_of_life(int c)
 
 
 static int
-x_comp_comm(int c)
+x_comp_comm(c)
+	int c;
 {
 	do_complete(XCF_COMMAND, CT_COMPLETE);
 	return KSTD;
 }
 static int
-x_list_comm(int c)
+x_list_comm(c)
+	int c;
 {
 	do_complete(XCF_COMMAND, CT_LIST);
 	return KSTD;
 }
 static int
-x_complete(int c)
+x_complete(c)
+	int c;
 {
 	do_complete(XCF_COMMAND_FILE, CT_COMPLETE);
 	return KSTD;
 }
 static int
-x_enumerate(int c)
+x_enumerate(c)
+	int c;
 {
 	do_complete(XCF_COMMAND_FILE, CT_LIST);
 	return KSTD;
 }
 static int
-x_comp_file(int c)
+x_comp_file(c)
+	int c;
 {
 	do_complete(XCF_FILE, CT_COMPLETE);
 	return KSTD;
 }
 static int
-x_list_file(int c)
+x_list_file(c)
+	int c;
 {
 	do_complete(XCF_FILE, CT_LIST);
 	return KSTD;
 }
 static int
-x_comp_list(int c)
+x_comp_list(c)
+	int c;
 {
 	do_complete(XCF_COMMAND_FILE, CT_COMPLIST);
 	return KSTD;
 }
 static int
-x_expand(int c)
+x_expand(c)
+	int c;
 {
 	char **words;
 	int nwords = 0;
@@ -1715,7 +1748,7 @@ x_expand(int c)
 	}
 
 	x_goto(xbuf + start);
-	x_delete(end - start, FALSE);
+	x_delete(end - start, false);
 	for (i = 0; i < nwords;) {
 		if (x_escape(words[i], strlen(words[i]), x_emacs_putbuf) < 0 ||
 		    (++i < nwords && x_ins(space) < 0))
@@ -1731,7 +1764,9 @@ x_expand(int c)
 
 /* type == 0 for list, 1 for complete and 2 for complete-list */
 static void
-do_complete(int flags, Comp_type type)
+do_complete(flags, type)
+	int flags;	/* XCF_{COMMAND,FILE,COMMAND_FILE} */
+	Comp_type type;
 {
 	char **words;
 	int nwords;
@@ -1759,7 +1794,7 @@ do_complete(int flags, Comp_type type)
 	/* complete */
 	if (nwords == 1 || nlen > olen) {
 		x_goto(xbuf + start);
-		x_delete(olen, FALSE);
+		x_delete(olen, false);
 		x_escape(words[0], nlen, x_emacs_putbuf);
 		x_adjust();
 		completed = 1;
@@ -1796,7 +1831,7 @@ do_complete(int flags, Comp_type type)
  */
 
 static void
-x_adjust(void)
+x_adjust()
 {
   x_adj_done++;			/* flag the fact that we were called. */
   /*
@@ -1804,7 +1839,7 @@ x_adjust(void)
    */
   if ((xbp = xcp - (x_displen / 2)) < xbuf)
     xbp = xbuf;
-  xlp_valid = FALSE;
+  xlp_valid = false;
   x_redraw(xx_cols);
   x_flush();
 }
@@ -1812,13 +1847,14 @@ x_adjust(void)
 static int unget_char = -1;
 
 static void
-x_e_ungetc(int c)
+x_e_ungetc(c)
+	int c;
 {
 	unget_char = c;
 }
 
 static int
-x_e_getc(void)
+x_e_getc()
 {
 	int c;
 	
@@ -1838,7 +1874,8 @@ x_e_getc(void)
 }
 
 static void
-x_e_putc(int c)
+x_e_putc(c)
+	int c;
 {
   if (c == '\r' || c == '\n')
     x_col = 0;
@@ -1868,7 +1905,8 @@ x_e_putc(int c)
 
 #ifdef DEBUG
 static int
-x_debug_info(int c)
+x_debug_info(c)
+	int c;
 {
 	x_flush();
 	shellf("\nksh debug:\n");
@@ -1885,9 +1923,10 @@ x_debug_info(int c)
 #endif
 
 static void
-x_e_puts(const char *s)
+x_e_puts(s)
+	const char *s;
 {
-  register int	adj = x_adj_done;
+  int	adj = x_adj_done;
 
   while (*s && adj == x_adj_done)
     x_e_putc(*s++);
@@ -1904,7 +1943,8 @@ x_e_puts(const char *s)
  */
 
 static int
-x_set_arg(int c)
+x_set_arg(c)
+	int c;
 {
 	int n = 0;
 	int first = 1;
@@ -1927,7 +1967,8 @@ x_set_arg(int c)
 
 /* Comment or uncomment the current line. */
 static int
-x_comment(int c)
+x_comment(c)
+	int c;
 {
 	int oldsize = x_size_str(xbuf);
 	int len = xep - xbuf;
@@ -1963,9 +2004,10 @@ x_comment(int c)
  */
 
 static int
-x_prev_histword(int c)
+x_prev_histword(c)
+	int c;
 {
-  register char *rcp;
+  char *rcp;
   char *cp;
 
   cp = *histptr;
@@ -2012,21 +2054,24 @@ x_prev_histword(int c)
 
 /* Uppercase N(1) words */
 static int
-x_fold_upper(int c)
+x_fold_upper(c)
+  int c;
 {
 	return x_fold_case('U');
 }
 
 /* Lowercase N(1) words */
 static int
-x_fold_lower(int c)
+x_fold_lower(c)
+  int c;
 {
 	return x_fold_case('L');
 }
 
 /* Lowercase N(1) words */
 static int
-x_fold_capitalize(int c)
+x_fold_capitalize(c)
+  int c;
 {
 	return x_fold_case('C');
 }
@@ -2043,7 +2088,8 @@ x_fold_capitalize(int c)
  */
 
 static int
-x_fold_case(int c)
+x_fold_case(c)
+	int c;
 {
 	char *cp = xcp;
 	
@@ -2110,10 +2156,10 @@ x_fold_case(int c)
  */
 
 static char *
-x_lastcp(void)
+x_lastcp()
 {
-  register char *rcp;
-  register int i;
+  char *rcp;
+  int i;
 
   if (!xlp_valid)
   {
@@ -2121,7 +2167,7 @@ x_lastcp(void)
       i += x_size(*rcp);
     xlp = rcp;
   }
-  xlp_valid = TRUE;
+  xlp_valid = true;
   return (xlp);
 }
 

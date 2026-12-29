@@ -1,4 +1,4 @@
-/* $NetBSD: udf_strat_rmw.c,v 1.27 2015/10/06 08:57:34 hannken Exp $ */
+/* $NetBSD: udf_strat_rmw.c,v 1.30 2022/01/15 10:55:53 msaitoh Exp $ */
 
 /*
  * Copyright (c) 2006, 2008 Reinoud Zandijk
@@ -28,7 +28,7 @@
 
 #include <sys/cdefs.h>
 #ifndef lint
-__KERNEL_RCSID(0, "$NetBSD: udf_strat_rmw.c,v 1.27 2015/10/06 08:57:34 hannken Exp $");
+__KERNEL_RCSID(0, "$NetBSD: udf_strat_rmw.c,v 1.30 2022/01/15 10:55:53 msaitoh Exp $");
 #endif /* not lint */
 
 
@@ -171,7 +171,7 @@ udf_lock_eccline(struct udf_eccline *eccline, const char *fname, int sline)
 		ret = cv_timedwait(&priv->discstrat_cv, &priv->discstrat_mutex,
 			hz/8);
 		if (ret == EWOULDBLOCK)
-			DPRINTF(LOCKING, ("eccline lock helt, waiting for "
+			DPRINTF(LOCKING, ("eccline lock held, waiting for "
 				"release"));
 	}
 	eccline->flags |= ECC_LOCKED;
@@ -956,7 +956,7 @@ udf_queuebuf_rmw(struct udf_strat_args *args)
 
 	/*
 	 * Translate new mappings in lmapping to pmappings.
-	 * pmapping to contain lb_nums as used for disc adressing.
+	 * pmapping to contain lb_nums as used for disc addressing.
 	 */
 	pmapping = ump->la_pmapping;
 	sectors  = (buf->b_bcount + sector_size -1) / sector_size;
@@ -1001,6 +1001,16 @@ udf_queuebuf_rmw(struct udf_strat_args *args)
 	eccline->flags |= ECC_SEQWRITING;
 	udf_puteccline(eccline);
 	mutex_exit(&priv->seqwrite_mutex);
+}
+
+/* --------------------------------------------------------------------- */
+
+static void
+udf_sync_caches_rmw(struct udf_strat_args *args)
+{
+	struct udf_mount *ump = args->ump;
+
+	udf_mmc_synchronise_caches(ump);
 }
 
 /* --------------------------------------------------------------------- */
@@ -1495,6 +1505,7 @@ struct udf_strategy udf_strat_rmw =
 	udf_read_nodedscr_rmw,
 	udf_write_nodedscr_rmw,
 	udf_queuebuf_rmw,
+	udf_sync_caches_rmw,
 	udf_discstrat_init_rmw,
 	udf_discstrat_finish_rmw
 };

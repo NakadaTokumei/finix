@@ -1,4 +1,4 @@
-#	$NetBSD: Makefile,v 1.7 2013/09/29 14:20:35 christos Exp $
+#	$NetBSD: Makefile,v 1.12 2020/04/04 00:46:54 christos Exp $
 
 NOLINKLIB=	# defined
 NOLINT=		# defined
@@ -6,7 +6,7 @@ NOMAN=		# defined
 NOPROFILE=	# defined
 NOCLANGERROR=	# defined
 
-.include <bsd.own.mk>
+.include <bsd.init.mk>
 
 LIB=		opcodes
 
@@ -23,7 +23,7 @@ GNUHOSTDIST=	${DIST}
 .include "${.CURDIR}/../../../../../minix/Makefile.fetchgnu"
 .endif # defined(__MINIX)
 
-SHLIB_MAJOR=	6
+SHLIB_MAJOR=	10
 SHLIB_MINOR=	0
 
 GCPPFLAGS=	${G_archdefs} ${G_DEFS} ${G_INCLUDES} ${G_TDEFAULTS}

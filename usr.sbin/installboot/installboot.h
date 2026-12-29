@@ -1,4 +1,4 @@
-/*	$NetBSD: installboot.h,v 1.39 2014/02/24 07:23:44 skrll Exp $	*/
+/*	$NetBSD: installboot.h,v 1.43.2.1 2024/06/22 10:57:10 martin Exp $	*/
 
 /*-
  * Copyright (c) 2002 The NetBSD Foundation, Inc.
@@ -67,7 +67,18 @@ typedef enum {
 	IB_CONSADDR = 	1<<20,		/* i386 console io address */
 	IB_MODULES =	1<<21,		/* i386: load modules */
 	IB_BOOTCONF = 	1<<22,		/* i386: read boot.conf */
+
+	IB_BOARD =	1<<23,		/* evb*: board specification */
+	IB_DTB=		1<<24,		/* evb*: device tree blob */
+
+	/* IB_MEDIA is required for some evb*, but not all. */
+	IB_MEDIA =	1<<25,		/* evb*: boot media type */
 } ib_flags;
+
+typedef enum {
+
+	MF_UBOOT =	1<<0,		/* platform (maybe) uses u-boot */
+} m_flags;
 
 typedef struct {
 	ib_flags	 flags;		/* flags (see above) */
@@ -83,6 +94,7 @@ typedef struct {
 	const char	*stage2;	/* name of stage2 bootstrap */
 	uint64_t	 s2start;	/*  start block of stage2 */
 	uint32_t	 sectorsize;	/* sector size of target fs */
+	const char	*uboot_paths;	/* u-boot paths */
 		/* parsed -o option=value data */
 	const char	*command;	/* name of command string */
 	const char	*console;	/* name of console */
@@ -91,6 +103,12 @@ typedef struct {
 	const char	*password;	/* boot password */
 	int		 timeout;	/* interactive boot timeout */
 	const char	*keymap;	/* keyboard translations */
+	const char	*board;		/* board specification */
+	const char	*dtb;		/* dtb specification */
+	const char	*media;		/* boot media type */
+
+		/* temporary working data */
+	void		*mach_data;	/* platform-specific data */
 } ib_params;
 
 typedef struct {
@@ -103,7 +121,9 @@ struct ib_mach {
 	int		(*setboot)	(ib_params *);
 	int		(*clearboot)	(ib_params *);
 	int		(*editboot)	(ib_params *);
+	void		(*usage)	(ib_params *);
 	ib_flags	valid_flags;
+	m_flags		mach_flags;
 };
 
 struct ib_fs {
@@ -151,15 +171,23 @@ int		shared_bbinfo_clearboot(ib_params *, struct bbinfo_params *,
 int		shared_bbinfo_setboot(ib_params *, struct bbinfo_params *,
 		    int (*)(ib_params *, struct bbinfo_params *, uint8_t *));
 
-	/* fstypes.c */
-int		hardcode_stage2(ib_params *, uint32_t *, ib_block *);
+	/* cd9660.c */
+int		cd9660_match(ib_params *);
+int		cd9660_findstage2(ib_params *, uint32_t *, ib_block *);
+
+	/* ext2fs.c */
+int		ext2fs_match(ib_params *);
+int		ext2fs_findstage2(ib_params *, uint32_t *, ib_block *);
+
+	/* ffs.c */
 int		ffs_match(ib_params *);
 int		ffs_findstage2(ib_params *, uint32_t *, ib_block *);
 int		raid_match(ib_params *);
+
+	/* fstypes.c */
+int		hardcode_stage2(ib_params *, uint32_t *, ib_block *);
 int		raw_match(ib_params *);
 int		raw_findstage2(ib_params *, uint32_t *, ib_block *);
-int		ext2fs_match(ib_params *);
-int		ext2fs_findstage2(ib_params *, uint32_t *, ib_block *);
 
 	/* install_master.c */
 void		install_master(const char *device, char *masterboot, char **guide);
@@ -174,6 +202,9 @@ int minixfs3_has_bootblock_space(ib_params *params);
 extern struct ib_mach ib_mach_alpha;
 extern struct ib_mach ib_mach_amd64;
 extern struct ib_mach ib_mach_amiga;
+extern struct ib_mach ib_mach_emips;
+extern struct ib_mach ib_mach_evbarm;
+extern struct ib_mach ib_mach_evbmips;
 extern struct ib_mach ib_mach_ews4800mips;
 extern struct ib_mach ib_mach_hp300;
 extern struct ib_mach ib_mach_hppa;

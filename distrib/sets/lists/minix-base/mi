@@ -811,6 +811,8 @@
 ./usr/lib/libatf-c_pic.a                                minix-base      atf
 ./usr/lib/libbfd.so.13.0                                minix-base      binutils
 ./usr/lib/libbfd.so.13                                  minix-base      binutils
+./usr/lib/libbfd.so.17.0                                minix-base      binutils
+./usr/lib/libbfd.so.17                                  minix-base      binutils
 ./usr/lib/libbind9.so                                   minix-base
 ./usr/lib/libbind9.so.8                                 minix-base
 ./usr/lib/libbind9.so.8.2                               minix-base
@@ -887,6 +889,8 @@
 ./usr/lib/libgcc_s.so                                   minix-base
 ./usr/lib/libgcc_s.so.1                                 minix-base
 ./usr/lib/libgcc_s.so.1.0                               minix-base
+./usr/lib/libgnuctf.so.0.0                              minix-base      binutils
+./usr/lib/libgnuctf.so.0                                minix-base      binutils
 ./usr/lib/libintl.so                                    minix-base
 ./usr/lib/libintl.so.1                                  minix-base
 ./usr/lib/libintl.so.1.1                                minix-base
@@ -930,9 +934,11 @@
 ./usr/lib/libm.so.0.10                                  minix-base      obsolete
 ./usr/lib/libm.so.0.11                                  minix-base
 ./usr/lib/libmagic.so                                   minix-base
-./usr/lib/libmagic.so.5                                 minix-base
 ./usr/lib/libmagic.so.5.0                               minix-base      obsolete
-./usr/lib/libmagic.so.5.1                               minix-base
+./usr/lib/libmagic.so.5.1                               minix-base      obsolete
+./usr/lib/libmagic.so.5                                 minix-base      obsolete
+./usr/lib/libmagic.so.8                                 minix-base
+./usr/lib/libmagic.so.8.0                               minix-base
 ./usr/lib/libmenu.so                                    minix-base
 ./usr/lib/libmenu.so.6                                  minix-base
 ./usr/lib/libmenu.so.6.0                                minix-base
@@ -964,6 +970,8 @@
 ./usr/lib/libobjc.so.4                                  minix-base      gcc=5
 ./usr/lib/libobjc.so                                    minix-base      gcc
 ./usr/lib/libobjc_pic.a                                 minix-base      gcc=5
+./usr/lib/libopcodes.so.10.0                            minix-base      binutils
+./usr/lib/libopcodes.so.10                              minix-base      binutils
 ./usr/lib/libopcodes.so.6.0                             minix-base      binutils
 ./usr/lib/libopcodes.so.6                               minix-base      binutils
 ./usr/lib/libpcap.so                                    minix-base
@@ -1010,6 +1018,8 @@
 ./usr/lib/libterminfo.so                                minix-base
 ./usr/lib/libterminfo.so.1                              minix-base
 ./usr/lib/libterminfo.so.1.0                            minix-base
+./usr/lib/libterminfo.so.2                              minix-base
+./usr/lib/libterminfo.so.2.0                            minix-base
 ./usr/lib/libtermlib.so                                 minix-base
 ./usr/lib/libtermlib.so.0                               minix-base
 ./usr/lib/libtermlib.so.0.6                             minix-base
@@ -3228,10 +3238,12 @@
 ./usr/share/mk/bsd.clean.mk                             minix-base
 ./usr/share/mk/bsd.dep.mk                               minix-base
 ./usr/share/mk/bsd.doc.mk                               minix-base
+./usr/share/mk/bsd.dtb.mk                               minix-base
 ./usr/share/mk/bsd.endian.mk                            minix-base
 ./usr/share/mk/bsd.files.mk                             minix-base
 ./usr/share/mk/bsd.gcc.mk                               minix-base
 ./usr/share/mk/bsd.host.mk                              minix-base
+./usr/share/mk/bsd.hostinit.mk                          minix-base
 ./usr/share/mk/bsd.hostlib.mk                           minix-base
 ./usr/share/mk/bsd.hostprog.mk                          minix-base
 ./usr/share/mk/bsd.inc.mk                               minix-base
@@ -3250,10 +3262,8 @@
 ./usr/share/mk/bsd.obj.mk                               minix-base
 ./usr/share/mk/bsd.own.mk                               minix-base
 ./usr/share/mk/bsd.prog.mk                              minix-base
-./usr/share/mk/bsd.dtb.mk                               minix-base
-./usr/share/mk/bsd.hostinit.mk                          minix-base
-./usr/share/mk/bsd.sanitizer.mk                         minix-base
 ./usr/share/mk/bsd.rpc.mk                               minix-base
+./usr/share/mk/bsd.sanitizer.mk                         minix-base
 ./usr/share/mk/bsd.shlib.mk                             minix-base
 ./usr/share/mk/bsd.subdir.mk                            minix-base
 ./usr/share/mk/bsd.sys.mk                               minix-base

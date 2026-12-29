@@ -1,17 +1,19 @@
-/*	$NetBSD: var.c,v 1.17 2011/10/16 17:12:11 joerg Exp $	*/
+/*	$NetBSD: var.c,v 1.24 2018/05/08 16:37:59 kamil Exp $	*/
 
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: var.c,v 1.17 2011/10/16 17:12:11 joerg Exp $");
+__RCSID("$NetBSD: var.c,v 1.24 2018/05/08 16:37:59 kamil Exp $");
 #endif
 
+#include <sys/stat.h>
+#include <sys/time.h>
+#include <time.h>
+#include <ctype.h>
+#include <stdbool.h>
 
 #include "sh.h"
-#include "ksh_time.h"
 #include "ksh_limval.h"
-#include "ksh_stat.h"
-#include <ctype.h>
 
 /*
  * Variables
@@ -38,9 +40,9 @@ static struct tbl *arraysearch  ARGS((struct tbl *, int));
  * assume caller has allocated and set up e->loc
  */
 void
-newblock(void)
+newblock()
 {
-	register struct block *l;
+	struct block *l;
 	static char *const empty[] = {null};
 
 	l = (struct block *) alloc(sizeof(struct block), ATEMP);
@@ -64,11 +66,11 @@ newblock(void)
  * pop a block handling special variables
  */
 void
-popblock(void)
+popblock()
 {
-	register struct block *l = e->loc;
-	register struct tbl *vp, **vpp = l->vars.tbls, *vq;
-	register int i;
+	struct block *l = e->loc;
+	struct tbl *vp, **vpp = l->vars.tbls, *vq;
+	int i;
 
 	e->loc = l->next;	/* pop block */
 	for (i = l->vars.size; --i >= 0; ) {
@@ -87,7 +89,7 @@ popblock(void)
 
 /* called by main() to initialize variable data structures */
 void
-initvar(void)
+initvar()
 {
 	static const struct {
 		const char *name;
@@ -133,22 +135,25 @@ initvar(void)
  * non-zero if this is an array, sets *valp to the array index, returns
  * the basename of the array.
  */
-const char *array_index_calc(const char *n, bool_t *arrayp, int *valp);
+const char *array_index_calc(const char *n, bool *arrayp, int *valp);
 
 const char *
-array_index_calc(const char *n, bool_t *arrayp, int *valp)
+array_index_calc(n, arrayp, valp)
+	const char *n;
+	bool *arrayp;
+	int *valp;
 {
 	const char *p;
 	int len;
 
-	*arrayp = FALSE;
-	p = skip_varname(n, FALSE);
+	*arrayp = false;
+	p = skip_varname(n, false);
 	if (p != n && *p == '[' && (len = array_ref_len(p))) {
 		char *sub, *tmp;
 		long rval;
 
 		/* Calculate the value of the subscript */
-		*arrayp = TRUE;
+		*arrayp = true;
 		tmp = str_nsave(p+1, len-2, ATEMP);
 		sub = substitute(tmp, 0);
 		afree(tmp, ATEMP);
@@ -166,13 +171,14 @@ array_index_calc(const char *n, bool_t *arrayp, int *valp)
  * Search for variable, if not found create globally.
  */
 struct tbl *
-global(register const char *n)
+global(n)
+	const char *n;
 {
-	register struct block *l = e->loc;
-	register struct tbl *vp;
-	register int c;
+	struct block *l = e->loc;
+	struct tbl *vp;
+	int c;
 	unsigned h;
-	bool_t	 array;
+	bool	 array;
 	int	 val;
 
 	/* Check to see if this is an array */
@@ -225,7 +231,7 @@ global(register const char *n)
 		return vp;
 	}
 	for (l = e->loc; ; l = l->next) {
-		vp = tsearch(&l->vars, n, h);
+		vp = mytsearch(&l->vars, n, h);
 		if (vp != NULL) {
 			if (array)
 				return arraysearch(vp, val);
@@ -248,12 +254,12 @@ global(register const char *n)
  * Search for local variable, if not found create locally.
  */
 struct tbl *
-local(register const char *n, bool_t copy)
+local(const char *n, bool copy)
 {
-	register struct block *l = e->loc;
-	register struct tbl *vp;
+	struct block *l = e->loc;
+	struct tbl *vp;
 	unsigned h;
-	bool_t	 array;
+	bool	 array;
 	int	 val;
 
 	/* Check to see if this is an array */
@@ -271,7 +277,7 @@ local(register const char *n, bool_t copy)
 		struct block *ll = l;
 		struct tbl *vq = (struct tbl *) 0;
 
-		while ((ll = ll->next) && !(vq = tsearch(&ll->vars, n, h)))
+		while ((ll = ll->next) && !(vq = mytsearch(&ll->vars, n, h)))
 			;
 		if (vq) {
 			vp->flag |= vq->flag & (EXPORT|INTEGER|RDONLY
@@ -292,7 +298,8 @@ local(register const char *n, bool_t copy)
 
 /* get variable string value */
 char *
-str_val(register struct tbl *vp)
+str_val(vp)
+	struct tbl *vp;
 {
 	char *s;
 
@@ -309,8 +316,8 @@ str_val(register struct tbl *vp)
 		const char *digits = (vp->flag & UCASEV_AL) ?
 				  "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
 				: "0123456789abcdefghijklmnopqrstuvwxyz";
-		register unsigned long n;
-		register int base;
+		unsigned long n;
+		int base;
 
 		s = strbuf + sizeof(strbuf);
 		if (vp->flag & INT_U)
@@ -344,7 +351,8 @@ str_val(register struct tbl *vp)
 
 /* get variable integer value, with error checking */
 long
-intval(register struct tbl *vp)
+intval(vp)
+	struct tbl *vp;
 {
 	long num;
 	int base;
@@ -358,13 +366,16 @@ intval(register struct tbl *vp)
 
 /* set variable to string value */
 int
-setstr(register struct tbl *vq, const char *s, int error_ok)
+setstr(vq, s, error_ok)
+	struct tbl *vq;
+	const char *s;
+	int error_ok;
 {
 	char *fs = NULL;
 	int no_ro_check = error_ok & 0x4;
 	error_ok &= ~0x4;
 	if ((vq->flag & RDONLY) && !no_ro_check) {
-		warningf(TRUE, "%s: is read only", vq->name);
+		warningf(true, "%s: is read only", vq->name);
 		if (!error_ok)
 			errorf("%s", null);
 		return 0;
@@ -374,7 +385,7 @@ setstr(register struct tbl *vq, const char *s, int error_ok)
 			/* debugging */
 			if (s >= vq->val.s
 			    && s <= vq->val.s + strlen(vq->val.s))
-				internal_errorf(TRUE,
+				internal_errorf(true,
 				    "setstr: %s=%s: assigning to self",
 				    vq->name, s);
 			afree((void*)vq->val.s, vq->areap);
@@ -402,10 +413,12 @@ setstr(register struct tbl *vq, const char *s, int error_ok)
 
 /* set variable to integer */
 void
-setint(register struct tbl *vq, long n)
+setint(vq, n)
+	struct tbl *vq;
+	long n;
 {
 	if (!(vq->flag&INTEGER)) {
-		register struct tbl *vp = &vtemp;
+		struct tbl *vp = &vtemp;
 		vp->flag = (ISSET|INTEGER);
 		vp->type = 0;
 		vp->areap = ATEMP;
@@ -420,10 +433,12 @@ setint(register struct tbl *vq, long n)
 }
 
 int
-getint(struct tbl *vp, long *nump)
+getint(vp, nump)
+	struct tbl *vp;
+	long *nump;
 {
-	register char *s;
-	register int c;
+	char *s;
+	int c;
 	int base, neg;
 	int have_base = 0;
 	long num;
@@ -484,7 +499,8 @@ getint(struct tbl *vp, long *nump)
  * (vq and vp may be the same)
  */
 struct tbl *
-setint_v(register struct tbl *vq, register struct tbl *vp)
+setint_v(vq, vp)
+	struct tbl *vq, *vp;
 {
 	int base;
 	long num;
@@ -505,7 +521,9 @@ setint_v(register struct tbl *vq, register struct tbl *vp)
 }
 
 static char *
-formatstr(struct tbl *vp, const char *s)
+formatstr(vp, s)
+	struct tbl *vp;
+	const char *s;
 {
 	int olen, nlen;
 	char *p, *q;
@@ -567,9 +585,11 @@ formatstr(struct tbl *vp, const char *s)
  * make vp->val.s be "name=value" for quick exporting.
  */
 static void
-export(register struct tbl *vp, const char *val)
+export(vp, val)
+	struct tbl *vp;
+	const char *val;
 {
-	register char *xp;
+	char *xp;
 	char *op = (vp->flag&ALLOC) ? vp->val.s : NULL;
 	int namelen = strlen(vp->name);
 	int vallen = strlen(val) + 1;
@@ -591,16 +611,18 @@ export(register struct tbl *vp, const char *val)
  * LCASEV, UCASEV_AL), and optionally set its value if an assignment.
  */
 struct tbl *
-typeset(register const char *var, Tflag set, Tflag clr, int field,
-        int base)
+typeset(var, set, clr, field, base)
+	const char *var;
+	Tflag clr, set;
+	int field, base;
 {
-	register struct tbl *vp;
+	struct tbl *vp;
 	struct tbl *vpbase, *t;
 	char *tvar;
 	const char *val;
 
 	/* check for valid variable name, search for value */
-	val = skip_varname(var, FALSE);
+	val = skip_varname(var, false);
 	if (val == var)
 		return NULL;
 	if (*val == '[') {
@@ -639,7 +661,7 @@ typeset(register const char *var, Tflag set, Tflag clr, int field,
 				  || strcmp(tvar, "SHELL") == 0))
 		errorf("%s: restricted", tvar);
 
-	vp = (set&LOCAL) ? local(tvar, (set & LOCAL_COPY) ? TRUE : FALSE)
+	vp = (set&LOCAL) ? local(tvar, (set & LOCAL_COPY) ? true : false)
 		: global(tvar);
 	set &= ~(LOCAL|LOCAL_COPY);
 
@@ -743,7 +765,9 @@ typeset(register const char *var, Tflag set, Tflag clr, int field,
  * the name lookup (eg, x[2]).
  */
 void
-unset(register struct tbl *vp, int array_ref)
+unset(vp, array_ref)
+	struct tbl *vp;
+	int array_ref;
 {
 	if (vp->flag & ALLOC)
 		afree((void*)vp->val.s, vp->areap);
@@ -771,7 +795,9 @@ unset(register struct tbl *vp, int array_ref)
  * null if whole string is legal).
  */
 char *
-skip_varname(const char *s, int aok)
+skip_varname(s, aok)
+	const char *s;
+	int aok;
 {
 	int alen;
 
@@ -786,7 +812,9 @@ skip_varname(const char *s, int aok)
 
 /* Return a pointer to the first character past any legal variable name.  */
 char *
-skip_wdvarname(const char *s, int aok)
+skip_wdvarname(s, aok)
+	const char *s;
+	int aok;	/* skip array de-reference? */
 {
 	if (s[0] == CHAR && letter(s[1])) {
 		do
@@ -817,7 +845,9 @@ skip_wdvarname(const char *s, int aok)
 
 /* Check if coded string s is a variable name */
 int
-is_wdvarname(const char *s, int aok)
+is_wdvarname(s, aok)
+	const char *s;
+	int aok;
 {
 	char *p = skip_wdvarname(s, aok);
 
@@ -826,9 +856,10 @@ is_wdvarname(const char *s, int aok)
 
 /* Check if coded string s is a variable assignment */
 int
-is_wdvarassign(const char *s)
+is_wdvarassign(s)
+	const char *s;
 {
-	char *p = skip_wdvarname(s, TRUE);
+	char *p = skip_wdvarname(s, true);
 
 	return p != s && p[0] == CHAR && p[1] == '=';
 }
@@ -837,25 +868,25 @@ is_wdvarassign(const char *s)
  * Make the exported environment from the exported names in the dictionary.
  */
 char **
-makenv(void)
+makenv()
 {
 	struct block *l = e->loc;
 	XPtrV env;
-	register struct tbl *vp, **vpp;
-	register int i;
+	struct tbl *vp, **vpp;
+	int i;
 
 	XPinit(env, 64);
 	for (l = e->loc; l != NULL; l = l->next)
 		for (vpp = l->vars.tbls, i = l->vars.size; --i >= 0; )
 			if ((vp = *vpp++) != NULL
 			    && (vp->flag&(ISSET|EXPORT)) == (ISSET|EXPORT)) {
-				register struct block *l2;
-				register struct tbl *vp2;
+				struct block *l2;
+				struct tbl *vp2;
 				unsigned h = hash(vp->name);
 
 				/* unexport any redefined instances */
 				for (l2 = l->next; l2 != NULL; l2 = l2->next) {
-					vp2 = tsearch(&l2->vars, vp->name, h);
+					vp2 = mytsearch(&l2->vars, vp->name, h);
 					if (vp2 != NULL)
 						vp2->flag &= ~EXPORT;
 				}
@@ -879,7 +910,7 @@ makenv(void)
  * if the parent doesn't use $RANDOM.
  */
 void
-change_random(void)
+change_random()
 {
     rand();
 }
@@ -890,23 +921,25 @@ change_random(void)
 
 /* Test if name is a special parameter */
 static int
-special(register const char *name)
+special(name)
+	const char * name;
 {
-	register struct tbl *tp;
+	struct tbl *tp;
 
-	tp = tsearch(&specials, name, hash(name));
+	tp = mytsearch(&specials, name, hash(name));
 	return tp && (tp->flag & ISSET) ? tp->type : V_NONE;
 }
 
 /* Make a variable non-special */
 static void
-unspecial(register const char *name)
+unspecial(name)
+	const char * name;
 {
-	register struct tbl *tp;
+	struct tbl *tp;
 
-	tp = tsearch(&specials, name, hash(name));
+	tp = mytsearch(&specials, name, hash(name));
 	if (tp)
-		tdelete(tp);
+		mytdelete(tp);
 }
 
 #ifdef KSH
@@ -915,7 +948,8 @@ static	time_t	seconds;		/* time SECONDS last set */
 static	int	user_lineno;		/* what user set $LINENO to */
 
 static void
-getspec(register struct tbl *vp)
+getspec(vp)
+	struct tbl *vp;
 {
 	switch (special(vp->name)) {
 #ifdef KSH
@@ -956,7 +990,8 @@ getspec(register struct tbl *vp)
 }
 
 static void
-setspec(register struct tbl *vp)
+setspec(vp)
+	struct tbl *vp;
 {
 	char *s;
 
@@ -1056,7 +1091,8 @@ setspec(register struct tbl *vp)
 }
 
 static void
-unsetspec(register struct tbl *vp)
+unsetspec(vp)
+	struct tbl *vp;
 {
 	switch (special(vp->name)) {
 	  case V_PATH:
@@ -1114,7 +1150,9 @@ unsetspec(register struct tbl *vp)
  * vp, indexed by val.
  */
 static struct tbl *
-arraysearch(struct tbl *vp, int val)
+arraysearch(vp, val)
+	struct tbl *vp;
+	int val;
 {
 	struct tbl *prev, *curr, *new;
 	size_t namelen = strlen(vp->name) + 1;
@@ -1158,7 +1196,8 @@ arraysearch(struct tbl *vp, int val)
  * bracket.
  */
 int
-array_ref_len(const char *cp)
+array_ref_len(cp)
+	const char *cp;
 {
 	const char *s = cp;
 	int c;
@@ -1176,7 +1215,8 @@ array_ref_len(const char *cp)
  * Make a copy of the base of an array name
  */
 char *
-arrayname(const char *str)
+arrayname(str)
+	const char *str;
 {
 	const char *p;
 
@@ -1190,7 +1230,10 @@ arrayname(const char *str)
 /* Set (or overwrite, if !reset) the array variable var to the values in vals.
  */
 void
-set_array(const char *var, int reset, char **vals)
+set_array(var, reset, vals)
+	const char *var;
+	int reset;
+	char **vals;
 {
 	struct tbl *vp, *vq;
 	int i;

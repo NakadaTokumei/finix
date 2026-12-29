@@ -1447,6 +1447,7 @@
 ./usr/man/man3/el_getc.3                                minix-man
 ./usr/man/man3/el_gets.3                                minix-man
 ./usr/man/man3/el_init.3                                minix-man
+./usr/man/man3/el_init_fd.3                             minix-man
 ./usr/man/man3/el_insertstr.3                           minix-man
 ./usr/man/man3/el_line.3                                minix-man
 ./usr/man/man3/el_parse.3                               minix-man
@@ -1455,6 +1456,15 @@
 ./usr/man/man3/el_resize.3                              minix-man
 ./usr/man/man3/el_set.3                                 minix-man
 ./usr/man/man3/el_source.3                              minix-man
+./usr/man/man3/el_wdeletestr.3                          minix-man
+./usr/man/man3/el_wget.3                                minix-man
+./usr/man/man3/el_wgetc.3                               minix-man
+./usr/man/man3/el_wgets.3                               minix-man
+./usr/man/man3/el_winsertstr.3                          minix-man
+./usr/man/man3/el_wline.3                               minix-man
+./usr/man/man3/el_wparse.3                              minix-man
+./usr/man/man3/el_wpush.3                               minix-man
+./usr/man/man3/el_wset.3                                minix-man
 ./usr/man/man3/elf.3                                    minix-man
 ./usr/man/man3/elf32_checksum.3                         minix-man
 ./usr/man/man3/elf32_fsize.3                            minix-man
@@ -1928,6 +1938,9 @@
 ./usr/man/man3/history.3                                minix-man
 ./usr/man/man3/history_end.3                            minix-man
 ./usr/man/man3/history_init.3                           minix-man
+./usr/man/man3/history_w.3                              minix-man
+./usr/man/man3/history_wend.3                           minix-man
+./usr/man/man3/history_winit.3                          minix-man
 ./usr/man/man3/hline.3                                  minix-man
 ./usr/man/man3/hostalias.3                              minix-man
 ./usr/man/man3/hosts_access.3                           minix-man
@@ -3109,6 +3122,11 @@
 ./usr/man/man3/tok_line.3                               minix-man
 ./usr/man/man3/tok_reset.3                              minix-man
 ./usr/man/man3/tok_str.3                                minix-man
+./usr/man/man3/tok_wend.3                               minix-man
+./usr/man/man3/tok_winit.3                              minix-man
+./usr/man/man3/tok_wline.3                              minix-man
+./usr/man/man3/tok_wreset.3                             minix-man
+./usr/man/man3/tok_wstr.3                               minix-man
 ./usr/man/man3/tolower.3                                minix-man
 ./usr/man/man3/top_row.3                                minix-man
 ./usr/man/man3/touchline.3                              minix-man
@@ -3442,6 +3460,7 @@
 ./usr/man/man7/ascii.7                                  minix-man
 ./usr/man/man7/atf.7                                    minix-man       atf
 ./usr/man/man7/des_modes.7                              minix-man       crypto
+./usr/man/man7/editline.7                               minix-man
 ./usr/man/man7/environ.7                                minix-man
 ./usr/man/man7/hier.7                                   minix-man
 ./usr/man/man7/kyua-atf-interface.7                     minix-man       kyua

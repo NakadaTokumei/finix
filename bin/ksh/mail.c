@@ -1,4 +1,4 @@
-/*	$NetBSD: mail.c,v 1.5 2006/01/15 18:16:30 jschauma Exp $	*/
+/*	$NetBSD: mail.c,v 1.9 2018/05/08 16:37:59 kamil Exp $	*/
 
 /*
  * Mailbox checking code by Robert J. Gibson, adapted for PD ksh by
@@ -7,16 +7,17 @@
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: mail.c,v 1.5 2006/01/15 18:16:30 jschauma Exp $");
+__RCSID("$NetBSD: mail.c,v 1.9 2018/05/08 16:37:59 kamil Exp $");
 #endif
-
 
 #include "config.h"
 
 #ifdef KSH
+#include <sys/stat.h>
+#include <sys/time.h>
+#include <time.h>
+
 #include "sh.h"
-#include "ksh_stat.h"
-#include "ksh_time.h"
 
 #define MBMESSAGE	"You have mail in $_"
 
@@ -43,9 +44,9 @@ static mbox_t * mballoc     ARGS((char *p, char *m)); /* allocate a new mbox */
 static void     mprintit    ARGS((mbox_t *mbp));
 
 void
-mcheck(void)
+mcheck()
 {
-	register mbox_t	*mbp;
+	mbox_t	*mbp;
 	time_t		 now;
 	struct tbl	*vp;
 	struct stat	 stbuf;
@@ -87,13 +88,15 @@ mcheck(void)
 }
 
 void
-mcset(long interval)
+mcset(interval)
+	long interval;
 {
 	mailcheck_interval = interval;
 }
 
 void
-mbset(register char *p)
+mbset(p)
+	char	*p;
 {
 	struct stat	stbuf;
 
@@ -111,10 +114,11 @@ mbset(register char *p)
 }
 
 void
-mpset(register char *mptoparse)
+mpset(mptoparse)
+	char	*mptoparse;
 {
-	register mbox_t	*mbp;
-	register char	*mpath, *mmsg, *mval;
+	mbox_t	*mbp;
+	char	*mpath, *mmsg, *mval;
 	char *p;
 
 	munset( mplist );
@@ -150,9 +154,10 @@ mpset(register char *mptoparse)
 }
 
 static void
-munset(register mbox_t *mlist)
+munset(mlist)
+mbox_t	*mlist;
 {
-	register mbox_t	*mbp;
+	mbox_t	*mbp;
 
 	while (mlist != NULL) {
 		mbp = mlist;
@@ -164,10 +169,12 @@ munset(register mbox_t *mlist)
 }
 
 static mbox_t *
-mballoc(char *p, char *m)
+mballoc(p, m)
+	char	*p;
+	char	*m;
 {
 	struct stat	stbuf;
-	register mbox_t	*mbp;
+	mbox_t	*mbp;
 
 	mbp = (mbox_t *)alloc(sizeof(mbox_t), APERM);
 	mbp->mb_next = NULL;
@@ -181,12 +188,13 @@ mballoc(char *p, char *m)
 }
 
 static void
-mprintit(mbox_t *mbp)
+mprintit( mbp )
+mbox_t	*mbp;
 {
 	struct tbl	*vp;
 
 	/* Ignore setstr errors here (arbitrary) */
-	setstr((vp = local("_", FALSE)), mbp->mb_path, KSH_RETURN_ERROR);
+	setstr((vp = local("_", false)), mbp->mb_path, KSH_RETURN_ERROR);
 
 	shellf("%s\n", substitute(mbp->mb_msg ? mbp->mb_msg : MBMESSAGE, 0));
 

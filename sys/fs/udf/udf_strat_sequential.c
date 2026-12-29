@@ -1,9 +1,9 @@
-/* $NetBSD: udf_strat_sequential.c,v 1.14 2015/10/06 08:57:34 hannken Exp $ */
+/* $NetBSD: udf_strat_sequential.c,v 1.19 2022/08/27 05:32:41 skrll Exp $ */
 
 /*
  * Copyright (c) 2006, 2008 Reinoud Zandijk
  * All rights reserved.
- * 
+ *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
  * are met:
@@ -12,7 +12,7 @@
  * 2. Redistributions in binary form must reproduce the above copyright
  *    notice, this list of conditions and the following disclaimer in the
  *    documentation and/or other materials provided with the distribution.
- * 
+ *
  * THIS SOFTWARE IS PROVIDED BY THE AUTHOR ``AS IS'' AND ANY EXPRESS OR
  * IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
  * OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED.
@@ -23,12 +23,12 @@
  * THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
  * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
  * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- * 
+ *
  */
 
 #include <sys/cdefs.h>
 #ifndef lint
-__KERNEL_RCSID(0, "$NetBSD: udf_strat_sequential.c,v 1.14 2015/10/06 08:57:34 hannken Exp $");
+__KERNEL_RCSID(0, "$NetBSD: udf_strat_sequential.c,v 1.19 2022/08/27 05:32:41 skrll Exp $");
 #endif /* not lint */
 
 
@@ -86,6 +86,7 @@ struct strat_private {
 	kmutex_t		 discstrat_mutex;	/* disc strategy    */
 
 	int			 run_thread;		/* thread control */
+	int			 sync_req;		/* thread control */
 	int			 cur_queue;
 
 	struct disk_strategy	 old_strategy_setting;
@@ -117,7 +118,7 @@ udf_wr_nodedscr_callback(struct buf *buf)
 	/* XXX right flags to mark dirty again on error? */
 	if (buf->b_error) {
 		udf_node->i_flags |= IN_MODIFIED | IN_ACCESSED;
-		/* XXX TODO reshedule on error */
+		/* XXX TODO reschedule on error */
 	}
 
 	/* decrement outstanding_nodedscr */
@@ -204,7 +205,7 @@ udf_write_logvol_dscr_seq(struct udf_strat_args *args)
 	int error, vpart;
 
 	/*
-	 * we have to decide if we write it out sequential or at its fixed 
+	 * we have to decide if we write it out sequential or at its fixed
 	 * position by examining the partition its (to be) written on.
 	 */
 	vpart       = udf_rw16(udf_node->loc.loc.part_num);
@@ -242,13 +243,13 @@ out:
 /* --------------------------------------------------------------------- */
 
 /*
- * Main file-system specific sheduler. Due to the nature of optical media
- * sheduling can't be performed in the traditional way. Most OS
+ * Main file-system specific scheduler. Due to the nature of optical media
+ * scheduling can't be performed in the traditional way. Most OS
  * implementations i've seen thus read or write a file atomically giving all
  * kinds of side effects.
  *
- * This implementation uses a kernel thread to shedule the queued requests in
- * such a way that is semi-optimal for optical media; this means aproximately
+ * This implementation uses a kernel thread to schedule the queued requests in
+ * such a way that is semi-optimal for optical media; this means approximately
  * (R*|(Wr*|Ws*))* since switching between reading and writing is expensive in
  * time.
  */
@@ -275,7 +276,7 @@ udf_queuebuf_seq(struct udf_strat_args *args)
 			queue = UDF_SHED_WRITING;
 	}
 
-	/* use our own sheduler lists for more complex sheduling */
+	/* use our own scheduler lists for more complex scheduling */
 	mutex_enter(&priv->discstrat_mutex);
 		bufq_put(priv->queues[queue], nestbuf);
 		vfs_timestamp(&priv->last_queued[queue]);
@@ -283,6 +284,30 @@ udf_queuebuf_seq(struct udf_strat_args *args)
 
 	/* signal our thread that there might be something to do */
 	cv_signal(&priv->discstrat_cv);
+}
+
+/* --------------------------------------------------------------------- */
+
+static void
+udf_sync_caches_seq(struct udf_strat_args *args)
+{
+	struct udf_mount *ump = args->ump;
+	struct strat_private *priv = PRIV(ump);
+
+	/* we might be called during unmount inadvertedly, be on safe side */
+	if (!priv)
+		return;
+
+	/* signal our thread that there might be something to do */
+	priv->sync_req = 1;
+	cv_signal(&priv->discstrat_cv);
+
+	mutex_enter(&priv->discstrat_mutex);
+		while (priv->sync_req) {
+			cv_timedwait(&priv->discstrat_cv,
+				&priv->discstrat_mutex, hz/8);
+		}
+	mutex_exit(&priv->discstrat_mutex);
 }
 
 /* --------------------------------------------------------------------- */
@@ -524,6 +549,8 @@ udf_doshedule(struct udf_mount *ump)
 	if (new_queue != priv->cur_queue) {
 		DPRINTF(SHEDULE, ("switching from %d to %d\n",
 			priv->cur_queue, new_queue));
+		if (new_queue == UDF_SHED_READING)
+			udf_mmc_synchronise_caches(ump);
 	}
 
 	priv->cur_queue = new_queue;
@@ -539,7 +566,7 @@ udf_discstrat_thread(void *arg)
 
 	empty = 1;
 	mutex_enter(&priv->discstrat_mutex);
-	while (priv->run_thread || !empty) {
+	while (priv->run_thread || !empty || priv->sync_req) {
 		/* process the current selected queue */
 		udf_doshedule(ump);
 		empty  = (bufq_peek(priv->queues[UDF_SHED_READING]) == NULL);
@@ -547,9 +574,16 @@ udf_discstrat_thread(void *arg)
 		empty &= (bufq_peek(priv->queues[UDF_SHED_SEQWRITING]) == NULL);
 
 		/* wait for more if needed */
-		if (empty)
+		if (empty) {
+			if (priv->sync_req) {
+				/* on sync, we need to simulate a read->write transition */
+				udf_mmc_synchronise_caches(ump);
+				priv->cur_queue = UDF_SHED_READING;
+				priv->sync_req = 0;
+			}
 			cv_timedwait(&priv->discstrat_cv,
 				&priv->discstrat_mutex, hz/8);
+		}
 	}
 	mutex_exit(&priv->discstrat_mutex);
 
@@ -608,7 +642,7 @@ udf_discstrat_init_seq(struct udf_strat_args *args)
 	VOP_IOCTL(ump->devvp, DIOCSSTRATEGY, &dkstrat, FWRITE | FKIOCTL,
 		NOCRED);
 
-	/* initialise our internal sheduler */
+	/* initialise our internal scheduler */
 	priv->cur_queue = UDF_SHED_READING;
 	bufq_alloc(&priv->queues[UDF_SHED_READING], "disksort",
 		BUFQ_SORT_RAWBLOCK);
@@ -621,6 +655,7 @@ udf_discstrat_init_seq(struct udf_strat_args *args)
 
 	/* create our disk strategy thread */
 	priv->run_thread = 1;
+	priv->sync_req   = 0;
 	if (kthread_create(PRI_NONE, 0 /* KTHREAD_MPSAFE*/, NULL /* cpu_info*/,
 		udf_discstrat_thread, ump, &priv->queue_lwp,
 		"%s", "udf_rw")) {
@@ -639,7 +674,7 @@ udf_discstrat_finish_seq(struct udf_strat_args *args)
 	if (ump == NULL)
 		return;
 
-	/* stop our sheduling thread */
+	/* stop our scheduling thread */
 	KASSERT(priv->run_thread == 1);
 	priv->run_thread = 0;
 	wakeup(priv->queue_lwp);
@@ -673,8 +708,9 @@ struct udf_strategy udf_strat_sequential =
 	udf_read_logvol_dscr_seq,
 	udf_write_logvol_dscr_seq,
 	udf_queuebuf_seq,
+	udf_sync_caches_seq,
 	udf_discstrat_init_seq,
 	udf_discstrat_finish_seq
 };
-	
+
 

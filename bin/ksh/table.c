@@ -1,4 +1,4 @@
-/*	$NetBSD: table.c,v 1.4 2003/06/23 11:39:04 agc Exp $	*/
+/*	$NetBSD: table.c,v 1.8 2018/06/03 12:18:29 kamil Exp $	*/
 
 /*
  * dynamic hashed associative table for commands and variables
@@ -6,7 +6,7 @@
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: table.c,v 1.4 2003/06/23 11:39:04 agc Exp $");
+__RCSID("$NetBSD: table.c,v 1.8 2018/06/03 12:18:29 kamil Exp $");
 #endif
 
 
@@ -19,9 +19,10 @@ static int      tnamecmp    ARGS((void *p1, void *p2));
 
 
 unsigned int
-hash(register const char *n)
+hash(n)
+	const char * n;
 {
-	register unsigned int h = 0;
+	unsigned int h = 0;
 
 	while (*n != '\0')
 		h = 2*h + *n++;
@@ -29,7 +30,10 @@ hash(register const char *n)
 }
 
 void
-tinit(register struct table *tp, register Area *ap, int tsize)
+tinit(tp, ap, tsize)
+	struct table *tp;
+	Area *ap;
+	int tsize;
 {
 	tp->areap = ap;
 	tp->tbls = NULL;
@@ -39,11 +43,13 @@ tinit(register struct table *tp, register Area *ap, int tsize)
 }
 
 static void
-texpand(register struct table *tp, int nsize)
+texpand(tp, nsize)
+	struct table *tp;
+	int nsize;
 {
-	register int i;
-	register struct tbl *tblp, **p;
-	register struct tbl **ntblp, **otblp = tp->tbls;
+	int i;
+	struct tbl *tblp, **p;
+	struct tbl **ntblp, **otblp = tp->tbls;
 	int osize = tp->size;
 
 	ntblp = (struct tbl**) alloc(sizeofN(struct tbl *, nsize), tp->areap);
@@ -73,10 +79,12 @@ texpand(register struct table *tp, int nsize)
 }
 
 struct tbl *
-tsearch(register struct table *tp, register const char *n,
-        unsigned int h)
+mytsearch(tp, n, h)
+	struct table *tp;	/* table */
+	const char *n;		/* name to enter */
+	unsigned int h;			/* hash(n) */
 {
-	register struct tbl **pp, *p;
+	struct tbl **pp, *p;
 
 	if (tp->size == 0)
 		return NULL;
@@ -94,11 +102,13 @@ tsearch(register struct table *tp, register const char *n,
 }
 
 struct tbl *
-tenter(register struct table *tp, register const char *n,
-        unsigned int h)
+tenter(tp, n, h)
+	struct table *tp;	/* table */
+	const char *n;		/* name to enter */
+	unsigned int h;			/* hash(n) */
 {
-	register struct tbl **pp, *p;
-	register int len;
+	struct tbl **pp, *p;
+	int len;
 
 	if (tp->size == 0)
 		texpand(tp, INIT_TBLS);
@@ -134,20 +144,24 @@ tenter(register struct table *tp, register const char *n,
 }
 
 void
-tdelete(register struct tbl *p)
+mytdelete(p)
+	struct tbl *p;
 {
 	p->flag = 0;
 }
 
 void
-twalk(struct tstate *ts, struct table *tp)
+ksh_twalk(ts, tp)
+	struct tstate *ts;
+	struct table *tp;
 {
 	ts->left = tp->size;
 	ts->next = tp->tbls;
 }
 
 struct tbl *
-tnext(struct tstate *ts)
+tnext(ts)
+	struct tstate *ts;
 {
 	while (--ts->left >= 0) {
 		struct tbl *p = *ts->next++;
@@ -158,16 +172,18 @@ tnext(struct tstate *ts)
 }
 
 static int
-tnamecmp(void *p1, void *p2)
+tnamecmp(p1, p2)
+	void *p1, *p2;
 {
 	return strcmp(((struct tbl *)p1)->name, ((struct tbl *)p2)->name);
 }
 
 struct tbl **
-tsort(register struct table *tp)
+tsort(tp)
+	struct table *tp;
 {
-	register int i;
-	register struct tbl **p, **sp, **dp;
+	int i;
+	struct tbl **p, **sp, **dp;
 
 	p = (struct tbl **)alloc(sizeofN(struct tbl *, tp->size+1), ATEMP);
 	sp = tp->tbls;		/* source */
@@ -187,7 +203,8 @@ tsort(register struct table *tp)
 void tprintinfo ARGS((struct table *tp));
 
 void
-tprintinfo(struct table *tp)
+tprintinfo(tp)
+	struct table *tp;
 {
 	struct tbl *te;
 	char *n;
@@ -199,14 +216,14 @@ tprintinfo(struct table *tp)
 
 	shellf("table size %d, nfree %d\n", tp->size, tp->nfree);
 	shellf("    Ncmp name\n");
-	twalk(&ts, tp);
+	ksh_twalk(&ts, tp);
 	while ((te = tnext(&ts))) {
-		register struct tbl **pp, *p;
+		struct tbl **pp, *p;
 
 		h = hash(n = te->name);
 		ncmp = 0;
 
-		/* taken from tsearch() and added counter */
+		/* taken from mytsearch() and added counter */
 		for (pp = &tp->tbls[h & (tp->size-1)]; (p = *pp); pp--) {
 			ncmp++;
 			if (*p->name == *n && strcmp(p->name, n) == 0

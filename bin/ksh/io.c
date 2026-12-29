@@ -1,4 +1,4 @@
-/*	$NetBSD: io.c,v 1.9 2005/06/26 19:09:00 christos Exp $	*/
+/*	$NetBSD: io.c,v 1.18 2018/05/08 16:37:59 kamil Exp $	*/
 
 /*
  * shell buffered IO and formatted output
@@ -6,13 +6,12 @@
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: io.c,v 1.9 2005/06/26 19:09:00 christos Exp $");
+__RCSID("$NetBSD: io.c,v 1.18 2018/05/08 16:37:59 kamil Exp $");
 #endif
 
-
+#include <sys/stat.h>
 #include <ctype.h>
 #include "sh.h"
-#include "ksh_stat.h"
 
 static int initio_done;
 
@@ -23,21 +22,15 @@ static int initio_done;
 
 /* A shell error occurred (eg, syntax error, etc.) */
 void
-#ifdef HAVE_PROTOTYPES
 errorf(const char *fmt, ...)
-#else
-errorf(fmt, va_alist)
-	const char *fmt;
-	va_dcl
-#endif
 {
 	va_list va;
 
 	shl_stdout_ok = 0;	/* debugging: note that stdout not valid */
 	exstat = 1;
 	if (*fmt) {
-		error_prefix(TRUE);
-		SH_VA_START(va, fmt);
+		error_prefix(true);
+		va_start(va, fmt);
 		shf_vfprintf(shl_out, fmt, va);
 		va_end(va);
 		shf_putchar('\n', shl_out);
@@ -48,19 +41,12 @@ errorf(fmt, va_alist)
 
 /* like errorf(), but no unwind is done */
 void
-#ifdef HAVE_PROTOTYPES
 warningf(int fileline, const char *fmt, ...)
-#else
-warningf(fileline, fmt, va_alist)
-	int fileline;
-	const char *fmt;
-	va_dcl
-#endif
 {
 	va_list va;
 
 	error_prefix(fileline);
-	SH_VA_START(va, fmt);
+	va_start(va, fmt);
 	shf_vfprintf(shl_out, fmt, va);
 	va_end(va);
 	shf_putchar('\n', shl_out);
@@ -71,24 +57,18 @@ warningf(fileline, fmt, va_alist)
  * (also unwinds environments for special builtins).
  */
 void
-#ifdef HAVE_PROTOTYPES
 bi_errorf(const char *fmt, ...)
-#else
-bi_errorf(fmt, va_alist)
-	const char *fmt;
-	va_dcl
-#endif
 {
 	va_list va;
 
 	shl_stdout_ok = 0;	/* debugging: note that stdout not valid */
 	exstat = 1;
 	if (*fmt) {
-		error_prefix(TRUE);
+		error_prefix(true);
 		/* not set when main() calls parse_args() */
 		if (builtin_argv0)
 			shf_fprintf(shl_out, "%s: ", builtin_argv0);
-		SH_VA_START(va, fmt);
+		va_start(va, fmt);
 		shf_vfprintf(shl_out, fmt, va);
 		va_end(va);
 		shf_putchar('\n', shl_out);
@@ -108,20 +88,13 @@ bi_errorf(fmt, va_alist)
 
 /* Called when something that shouldn't happen does */
 void
-#ifdef HAVE_PROTOTYPES
 internal_errorf(int jump, const char *fmt, ...)
-#else
-internal_errorf(jump, fmt, va_alist)
-	int jump;
-	const char *fmt;
-	va_dcl
-#endif
 {
 	va_list va;
 
-	error_prefix(TRUE);
+	error_prefix(true);
 	shf_fprintf(shl_out, "internal error: ");
-	SH_VA_START(va, fmt);
+	va_start(va, fmt);
 	shf_vfprintf(shl_out, fmt, va);
 	va_end(va);
 	shf_putchar('\n', shl_out);
@@ -132,7 +105,8 @@ internal_errorf(jump, fmt, va_alist)
 
 /* used by error reporting functions to print "ksh: .kshrc[25]: " */
 void
-error_prefix(int fileline)
+error_prefix(fileline)
+	int fileline;
 {
 	/* Avoid foo: foo[2]: ... */
 	if (!fileline || !source || !source->file
@@ -147,19 +121,13 @@ error_prefix(int fileline)
 
 /* printf to shl_out (stderr) with flush */
 void
-#ifdef HAVE_PROTOTYPES
 shellf(const char *fmt, ...)
-#else
-shellf(fmt, va_alist)
-	const char *fmt;
-	va_dcl
-#endif
 {
 	va_list va;
 
 	if (!initio_done) /* shl_out may not be set up yet... */
 		return;
-	SH_VA_START(va, fmt);
+	va_start(va, fmt);
 	shf_vfprintf(shl_out, fmt, va);
 	va_end(va);
 	shf_flush(shl_out);
@@ -167,19 +135,13 @@ shellf(fmt, va_alist)
 
 /* printf to shl_stdout (stdout) */
 void
-#ifdef HAVE_PROTOTYPES
 shprintf(const char *fmt, ...)
-#else
-shprintf(fmt, va_alist)
-	const char *fmt;
-	va_dcl
-#endif
 {
 	va_list va;
 
 	if (!shl_stdout_ok)
 		internal_errorf(1, "shl_stdout not valid");
-	SH_VA_START(va, fmt);
+	va_start(va, fmt);
 	shf_vfprintf(shl_stdout, fmt, va);
 	va_end(va);
 }
@@ -188,7 +150,7 @@ shprintf(fmt, va_alist)
 static struct shf *kshdebug_shf;
 
 void
-kshdebug_init_(void)
+kshdebug_init_()
 {
 	if (kshdebug_shf)
 		shf_close(kshdebug_shf);
@@ -203,19 +165,13 @@ kshdebug_init_(void)
 
 /* print to debugging log */
 void
-# ifdef HAVE_PROTOTYPES
 kshdebug_printf_(const char *fmt, ...)
-# else
-kshdebug_printf_(fmt, va_alist)
-	const char *fmt;
-	va_dcl
-# endif
 {
 	va_list va;
 
 	if (!kshdebug_shf)
 		return;
-	SH_VA_START(va, fmt);
+	va_start(va, fmt);
 	shf_fprintf(kshdebug_shf, "[%d] ", getpid());
 	shf_vfprintf(kshdebug_shf, fmt, va);
 	va_end(va);
@@ -223,7 +179,10 @@ kshdebug_printf_(fmt, va_alist)
 }
 
 void
-kshdebug_dump_(const char *str, const void *mem, int nbytes)
+kshdebug_dump_(str, mem, nbytes)
+	const char *str;
+	const void *mem;
+	int nbytes;
 {
 	int i, j;
 	int nprow = 16;
@@ -246,7 +205,8 @@ kshdebug_dump_(const char *str, const void *mem, int nbytes)
 
 /* test if we can seek backwards fd (returns 0 or SHF_UNBUF) */
 int
-can_seek(int fd)
+can_seek(fd)
+	int fd;
 {
 	struct stat statb;
 
@@ -257,7 +217,7 @@ can_seek(int fd)
 struct shf	shf_iob[3];
 
 void
-initio(void)
+initio()
 {
 	shf_fdopen(1, SHF_WR, shl_stdout);	/* force buffer allocation */
 	shf_fdopen(2, SHF_WR, shl_out);
@@ -268,18 +228,15 @@ initio(void)
 
 /* A dup2() with error checking */
 int
-ksh_dup2(int ofd, int nfd, int errok)
+ksh_dup2(ofd, nfd, errok)
+	int ofd;
+	int nfd;
+	int errok;
 {
 	int ret = dup2(ofd, nfd);
 
 	if (ret < 0 && errno != EBADF && !errok)
 		errorf("too many files open in shell");
-
-#ifdef DUP2_BROKEN
-	/* Ultrix systems like to preserve the close-on-exec flag */
-	if (ret >= 0)
-		(void) fcntl(nfd, F_SETFD, 0);
-#endif /* DUP2_BROKEN */
 
 	return ret;
 }
@@ -289,7 +246,9 @@ ksh_dup2(int ofd, int nfd, int errok)
  * set close-on-exec flag.
  */
 int
-savefd(int fd, int noclose)
+savefd(fd, noclose)
+	int fd;
+	int noclose;
 {
 	int nfd;
 
@@ -310,20 +269,22 @@ savefd(int fd, int noclose)
 }
 
 void
-restfd(int fd, int ofd)
+restfd(fd, ofd)
+	int fd, ofd;
 {
 	if (fd == 2)
 		shf_flush(&shf_iob[fd]);
 	if (ofd < 0)		/* original fd closed */
 		close(fd);
 	else if (fd != ofd) {
-		ksh_dup2(ofd, fd, TRUE); /* XXX: what to do if this fails? */
+		ksh_dup2(ofd, fd, true); /* XXX: what to do if this fails? */
 		close(ofd);
 	}
 }
 
 void
-openpipe(register int *pv)
+openpipe(pv)
+	int *pv;
 {
 	if (pipe(pv) < 0)
 		errorf("can't create pipe - try again");
@@ -332,7 +293,8 @@ openpipe(register int *pv)
 }
 
 void
-closepipe(register int *pv)
+closepipe(pv)
+	int *pv;
 {
 	close(pv[0]);
 	close(pv[1]);
@@ -342,7 +304,10 @@ closepipe(register int *pv)
  * a string (the X in 2>&X, read -uX, print -uX) into a file descriptor.
  */
 int
-check_fd(char *name, int mode, const char **emsgp)
+check_fd(name, mode, emsgp)
+	char *name;
+	int mode;
+	const char **emsgp;
 {
 	int fd, fl;
 
@@ -354,20 +319,7 @@ check_fd(char *name, int mode, const char **emsgp)
 			return -1;
 		}
 		fl &= O_ACCMODE;
-#ifdef OS2
-		if (mode == W_OK ) {
-		       if (setmode(fd, O_TEXT) == -1) {
-				if (emsgp)
-					*emsgp = "couldn't set write mode";
-				return -1;
-			}
-		 } else if (mode == R_OK)
-	      		if (setmode(fd, O_BINARY) == -1) {
-				if (emsgp)
-					*emsgp = "couldn't set read mode";
-				return -1;
-			}
-#else /* OS2 */
+
 		/* X_OK is a kludge to disable this check for dups (x<&1):
 		 * historical shells never did this check (XXX don't know what
 		 * posix has to say).
@@ -382,7 +334,6 @@ check_fd(char *name, int mode, const char **emsgp)
 					      : "fd not open for writing";
 			return -1;
 		}
-#endif /* OS2 */
 		return fd;
 	}
 #ifdef KSH
@@ -397,7 +348,7 @@ check_fd(char *name, int mode, const char **emsgp)
 #ifdef KSH
 /* Called once from main */
 void
-coproc_init(void)
+coproc_init()
 {
 	coproc.read = coproc.readw = coproc.write = -1;
 	coproc.njobs = 0;
@@ -406,7 +357,8 @@ coproc_init(void)
 
 /* Called by c_read() when eof is read - close fd if it is the co-process fd */
 void
-coproc_read_close(int fd)
+coproc_read_close(fd)
+	int fd;
 {
 	if (coproc.read >= 0 && fd == coproc.read) {
 		coproc_readw_close(fd);
@@ -419,7 +371,8 @@ coproc_read_close(int fd)
  * read pipe, so reads will actually terminate.
  */
 void
-coproc_readw_close(int fd)
+coproc_readw_close(fd)
+	int fd;
 {
 	if (coproc.readw >= 0 && coproc.read >= 0 && fd == coproc.read) {
 		close(coproc.readw);
@@ -431,7 +384,8 @@ coproc_readw_close(int fd)
  * when co-process input is dup'd
  */
 void
-coproc_write_close(int fd)
+coproc_write_close(fd)
+	int fd;
 {
 	if (coproc.write >= 0 && fd == coproc.write) {
 		close(coproc.write);
@@ -443,7 +397,9 @@ coproc_write_close(int fd)
  * (Used by check_fd() and by c_read/c_print to deal with -p option).
  */
 int
-coproc_getfd(int mode, const char **emsgp)
+coproc_getfd(mode, emsgp)
+	int mode;
+	const char **emsgp;
 {
 	int fd = (mode & R_OK) ? coproc.read : coproc.write;
 
@@ -458,7 +414,8 @@ coproc_getfd(int mode, const char **emsgp)
  * Should be called with SIGCHLD blocked.
  */
 void
-coproc_cleanup(int reuse)
+coproc_cleanup(reuse)
+	int reuse;
 {
 	/* This to allow co-processes to share output pipe */
 	if (!reuse || coproc.readw < 0 || coproc.read < 0) {
@@ -484,7 +441,10 @@ coproc_cleanup(int reuse)
  */
 
 struct temp *
-maketemp(Area *ap, Temp_type type, struct temp **tlist)
+maketemp(ap, type, tlist)
+	Area *ap;
+	Temp_type type;
+	struct temp **tlist;
 {
 #ifndef __NetBSD__
 	static unsigned int inc;

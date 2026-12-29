@@ -90,6 +90,9 @@ int	sigpending(sigset_t *) __RENAME(__sigpending14);
 int	sigprocmask(int, const sigset_t * __restrict, sigset_t * __restrict)
     __RENAME(__sigprocmask14);
 int	sigsuspend(const sigset_t *) __RENAME(__sigsuspend14);
+const char *signalname(int);
+int signalnumber(const char *);
+int signalnext(int);
 
 #if defined(__c99inline) || defined(__SIGSETOPS_BODY)
 

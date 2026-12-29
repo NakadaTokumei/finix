@@ -1,4 +1,4 @@
-/*	$NetBSD: misc.c,v 1.15 2011/10/16 17:12:11 joerg Exp $	*/
+/*	$NetBSD: misc.c,v 1.25 2019/10/29 16:19:59 joerg Exp $	*/
 
 /*
  * Miscellaneous functions
@@ -6,15 +6,13 @@
 #include <sys/cdefs.h>
 
 #ifndef lint
-__RCSID("$NetBSD: misc.c,v 1.15 2011/10/16 17:12:11 joerg Exp $");
+__RCSID("$NetBSD: misc.c,v 1.25 2019/10/29 16:19:59 joerg Exp $");
 #endif
 
 
 #include "sh.h"
 #include <ctype.h>	/* for FILECHCONV */
-#ifdef HAVE_LIMITS_H
-# include <limits.h>
-#endif
+#include <limits.h>
 
 #ifndef UCHAR_MAX
 # define UCHAR_MAX	0xFF
@@ -31,9 +29,11 @@ static const unsigned char *cclass ARGS((const unsigned char *p, int sub));
  * Fast character classes
  */
 void
-setctypes(register const char *s, register int t)
+setctypes(s, t)
+	const char *s;
+	int t;
 {
-	register int i;
+	int i;
 
 	if (t & C_IFS) {
 		for (i = 0; i < UCHAR_MAX+1; i++)
@@ -45,9 +45,9 @@ setctypes(register const char *s, register int t)
 }
 
 void
-initctypes(void)
+initctypes()
 {
-	register int c;
+	int c;
 
 	for (c = 'a'; c <= 'z'; c++)
 		ctypes[c] |= C_ALPHA;
@@ -66,9 +66,11 @@ initctypes(void)
 /* convert unsigned long to base N string */
 
 char *
-ulton(register unsigned long n, int base)
+ulton(n, base)
+	unsigned long n;
+	int base;
 {
-	register char *p;
+	char *p;
 	static char buf [20];
 
 	p = &buf[sizeof(buf)];
@@ -81,7 +83,9 @@ ulton(register unsigned long n, int base)
 }
 
 char *
-str_save(register const char *s, Area *ap)
+str_save(s, ap)
+	const char *s;
+	Area *ap;
 {
 	size_t len;
 	char *p;
@@ -99,7 +103,10 @@ str_save(register const char *s, Area *ap)
  * (unless n < 0).
  */
 char *
-str_nsave(register const char *s, int n, Area *ap)
+str_nsave(s, n, ap)
+	const char *s;
+	int n;
+	Area *ap;
 {
 	char *ns;
 
@@ -112,7 +119,10 @@ str_nsave(register const char *s, int n, Area *ap)
 
 /* called from expand.h:XcheckN() to grow buffer */
 char *
-Xcheck_grow_(XString *xsp, char *xp, int more)
+Xcheck_grow_(xsp, xp, more)
+	XString *xsp;
+	char *xp;
+	int more;
 {
 	char *old_beg = xsp->beg;
 
@@ -185,7 +195,8 @@ const struct option goptions[] = {
  * translate -o option into F* constant (also used for test -o option)
  */
 int
-option(const char *n)
+option(n)
+	const char *n;
 {
 	int i;
 
@@ -209,7 +220,11 @@ static void printoptions ARGS((int verbose));
 
 /* format a single select menu item */
 static char *
-options_fmt_entry(void *arg, int i, char *buf, int buflen)
+options_fmt_entry(arg, i, buf, buflen)
+	void *arg;
+	int i;
+	char *buf;
+	int buflen;
 {
 	struct options_info *oi = (struct options_info *) arg;
 
@@ -220,7 +235,8 @@ options_fmt_entry(void *arg, int i, char *buf, int buflen)
 }
 
 static void
-printoptions(int verbose)
+printoptions(verbose)
+	int verbose;
 {
 	int i;
 
@@ -252,11 +268,11 @@ printoptions(int verbose)
 }
 
 char *
-getoptions(void)
+getoptions()
 {
 	size_t i;
 	char m[(int) FNFLAGS + 1];
-	register char *cp = m;
+	char *cp = m;
 
 	for (i = 0; i < NELEM(goptions); i++)
 		if (goptions[i].c && Flag(i))
@@ -267,7 +283,10 @@ getoptions(void)
 
 /* change a Flag(*) value; takes care of special actions */
 void
-change_flag(enum sh_flag f, int what, int newval)
+change_flag(f, what, newval)
+	enum sh_flag f;	/* flag to change */
+	int what;	/* what is changing the flag (command line vs set) */
+	int newval;
 {
 	int oldval;
 
@@ -302,14 +321,10 @@ change_flag(enum sh_flag f, int what, int newval)
 #endif /* EDIT */
 	/* Turning off -p? */
 	if (f == FPRIVILEGED && oldval && !newval) {
-#ifdef OS2
-		;
-#else /* OS2 */
 		seteuid(ksheuid = getuid());
 		setuid(ksheuid);
 		setegid(getgid());
 		setgid(getgid());
-#endif /* OS2 */
 	} else if (f == FPOSIX && newval) {
 #ifdef BRACE_EXPAND
 		Flag(FBRACEEXPAND) = 0
@@ -327,7 +342,10 @@ change_flag(enum sh_flag f, int what, int newval)
  * non-option arguments, -1 if there is an error.
  */
 int
-parse_args(char **argv, int what, int *setargsp)
+parse_args(argv, what, setargsp)
+	char **argv;
+	int	what;		/* OF_CMDLINE or OF_SET */
+	int	*setargsp;
 {
 	static char cmd_opts[NELEM(goptions) + 3]; /* o:\0 */
 	static char set_opts[NELEM(goptions) + 5]; /* Ao;s\0 */
@@ -443,7 +461,7 @@ parse_args(char **argv, int what, int *setargsp)
 		*setargsp = !arrayset && ((go.info & GI_MINUSMINUS)
 					  || argv[go.optind]);
 
-	if (arrayset && (!*array || *skip_varname(array, FALSE))) {
+	if (arrayset && (!*array || *skip_varname(array, false))) {
 		bi_errorf("%s: is not an identifier", array);
 		return -1;
 	}
@@ -464,7 +482,9 @@ parse_args(char **argv, int what, int *setargsp)
 
 /* parse a decimal number: returns 0 if string isn't a number, 1 otherwise */
 int
-getn(const char *as, int *ai)
+getn(as, ai)
+	const char *as;
+	int *ai;
 {
 	char *p;
 	long n;
@@ -480,7 +500,9 @@ getn(const char *as, int *ai)
 
 /* getn() that prints error */
 int
-bi_getn(const char *as, int *ai)
+bi_getn(as, ai)
+	const char *as;
+	int *ai;
 {
 	int rv = getn(as, ai);
 
@@ -500,7 +522,9 @@ bi_getn(const char *as, int *ai)
  */
 
 int
-gmatch(const char *s, const char *p, int isfile)
+gmatch(s, p, isfile)
+	const char *s, *p;
+	int isfile;
 {
 	const char *se, *pe;
 
@@ -541,7 +565,8 @@ gmatch(const char *s, const char *p, int isfile)
 - return ?
 */
 int
-has_globbing(const char *xp, const char *xpe)
+has_globbing(xp, xpe)
+	const char *xp, *xpe;
 {
 	const unsigned char *p = (const unsigned char *) xp;
 	const unsigned char *pe = (const unsigned char *) xpe;
@@ -595,49 +620,55 @@ has_globbing(const char *xp, const char *xpe)
 
 /* Function must return either 0 or 1 (assumed by code for 0x80|'!') */
 static int
-do_gmatch(const unsigned char *s, const unsigned char *se,
-        const unsigned char *p, const unsigned char *pe, int isfile)
+do_gmatch(s, se, p, pe, isfile)
+	const unsigned char *s, *p;
+	const unsigned char *se, *pe;
+	int isfile;
 {
-	register int sc, pc;
+	int sc, pc;
 	const unsigned char *prest, *psub, *pnext;
 	const unsigned char *srest;
+	const unsigned char *sNext, *pNext, *sStart;
 
 	if (s == NULL || p == NULL)
 		return 0;
-	while (p < pe) {
-		pc = *p++;
+	sNext = sStart = s;
+	pNext = p;
+	while (p < pe || s < se) {
+		pc = *p;
 		sc = s < se ? *s : '\0';
-		s++;
 		if (isfile) {
 			sc = FILECHCONV((unsigned char)sc);
 			pc = FILECHCONV((unsigned char)pc);
 		}
 		if (!ISMAGIC(pc)) {
 			if (sc != pc)
-				return 0;
+				goto backtrack;
+			p++;
+			s++;
 			continue;
-		}
-		switch (*p++) {
+		} else
+			pc = *++p;
+		switch (pc) {
 		  case '[':
+			p++;
+			s++;
 			if (sc == 0 || (p = cclass(p, sc)) == NULL)
-				return 0;
-			break;
+				break;
+			continue;
 
 		  case '?':
 			if (sc == 0)
-				return 0;
-			break;
+				break;
+			p++;
+			s++;
+			continue;
 
 		  case '*':
-			if (p == pe)
-				return 1;
-			s--;
-			do {
-				if (do_gmatch(s, se, p, pe, isfile))
-					return 1;
-			} while (s++ < se);
-			return 0;
-
+			pNext = p - 1;
+			sNext = s + 1;
+			p++;
+			continue;
 		  /*
 		   * [*+?@!](pattern|pattern|..)
 		   *
@@ -645,9 +676,8 @@ do_gmatch(const unsigned char *s, const unsigned char *se,
 		   */
 		  case 0x80|'+': /* matches one or more times */
 		  case 0x80|'*': /* matches zero or more times */
-			if (!(prest = pat_scan(p, pe, 0)))
+			if (!(prest = pat_scan(++p, pe, 0)))
 				return 0;
-			s--;
 			/* take care of zero matches */
 			if (p[-1] == (0x80 | '*')
 			    && do_gmatch(s, se, prest, pe, isfile))
@@ -672,9 +702,8 @@ do_gmatch(const unsigned char *s, const unsigned char *se,
 		  case 0x80|'?': /* matches zero or once */
 		  case 0x80|'@': /* matches one of the patterns */
 		  case 0x80|' ': /* simile for @ */
-			if (!(prest = pat_scan(p, pe, 0)))
+			if (!(prest = pat_scan(++p, pe, 0)))
 				return 0;
-			s--;
 			/* Take care of zero matches */
 			if (p[-1] == (0x80 | '?')
 			    && do_gmatch(s, se, prest, pe, isfile))
@@ -695,9 +724,8 @@ do_gmatch(const unsigned char *s, const unsigned char *se,
 			return 0;
 
 		  case 0x80|'!': /* matches none of the patterns */
-			if (!(prest = pat_scan(p, pe, 0)))
+			if (!(prest = pat_scan(++p, pe, 0)))
 				return 0;
-			s--;
 			for (srest = s; srest <= se; srest++) {
 				int matched = 0;
 
@@ -719,18 +747,28 @@ do_gmatch(const unsigned char *s, const unsigned char *se,
 			return 0;
 
 		  default:
-			if (sc != p[-1])
-				return 0;
-			break;
+			if (sc != pc)
+				break;
+			p++;
+			s++;
+			continue;
 		}
+backtrack:	if (sNext != sStart && sNext <= se) {
+			p = pNext;
+			s = sNext;
+			continue;
+		}
+		return 0;
 	}
-	return s == se;
+	return 1;
 }
 
 static const unsigned char *
-cclass(const unsigned char *p, register int sub)
+cclass(p, sub)
+	const unsigned char *p;
+	int sub;
 {
-	register int c, d, not, found = 0;
+	int c, d, not, found = 0;
 	const unsigned char *orig_p = p;
 
 	if ((not = (ISMAGIC(*p) && *++p == NOT)))
@@ -773,8 +811,10 @@ cclass(const unsigned char *p, register int sub)
 
 /* Look for next ) or | (if match_sep) in *(foo|bar) pattern */
 const unsigned char *
-pat_scan(const unsigned char *p, const unsigned char *pe,
-        int match_sep)
+pat_scan(p, pe, match_sep)
+	const unsigned char *p;
+	const unsigned char *pe;
+	int match_sep;
 {
 	int nest = 0;
 
@@ -799,23 +839,28 @@ pat_scan(const unsigned char *p, const unsigned char *pe,
 static void qsort1 ARGS((void **base, void **lim, int (*f)(void *, void *)));
 
 void
-qsortp(void **base, size_t n, int (*f) ARGS((void *, void *)))
+qsortp(base, n, f)
+	void **base;				/* base address */
+	size_t n;				/* elements */
+	int (*f) ARGS((void *, void *));	/* compare function */
 {
 	qsort1(base, base + n, f);
 }
 
 #define	swap2(a, b)	{\
-	register void *t; t = *(a); *(a) = *(b); *(b) = t;\
+	void *t; t = *(a); *(a) = *(b); *(b) = t;\
 }
 #define	swap3(a, b, c)	{\
-	register void *t; t = *(a); *(a) = *(c); *(c) = *(b); *(b) = t;\
+	void *t; t = *(a); *(a) = *(c); *(c) = *(b); *(b) = t;\
 }
 
 static void
-qsort1(void **base, void **lim, int (*f) ARGS((void *, void *)))
+qsort1(base, lim, f)
+	void **base, **lim;
+	int (*f) ARGS((void *, void *));
 {
-	register void **i, **j;
-	register void **lptr, **hptr;
+	void **i, **j;
+	void **lptr, **hptr;
 	size_t n;
 	int c;
 
@@ -881,14 +926,17 @@ qsort1(void **base, void **lim, int (*f) ARGS((void *, void *)))
 }
 
 int
-xstrcmp(void *p1, void *p2)
+xstrcmp(p1, p2)
+	void *p1, *p2;
 {
 	return (strcmp((char *)p1, (char *)p2));
 }
 
 /* Initialize a Getopt structure */
 void
-ksh_getopt_reset(Getopt *go, int flags)
+ksh_getopt_reset(go, flags)
+	Getopt *go;
+	int flags;
 {
 	go->optind = 1;
 	go->optarg = (char *) 0;
@@ -924,7 +972,10 @@ ksh_getopt_reset(Getopt *go, int flags)
  *	  in go->info.
  */
 int
-ksh_getopt(char **argv, Getopt *go, const char *options)
+ksh_getopt(argv, go, options)
+	char **argv;
+	Getopt *go;
+	const char *options;
 {
 	char c;
 	char *o;
@@ -959,7 +1010,7 @@ ksh_getopt(char **argv, Getopt *go, const char *options)
 			go->buf[0] = c;
 			go->optarg = go->buf;
 		} else {
-			warningf(TRUE, "%s%s-%c: unknown option",
+			warningf(true, "%s%s-%c: unknown option",
 				(go->flags & GF_NONAME) ? "" : argv[0],
 				(go->flags & GF_NONAME) ? "" : ": ", c);
 			if (go->flags & GF_ERROR)
@@ -985,7 +1036,7 @@ ksh_getopt(char **argv, Getopt *go, const char *options)
 				go->optarg = go->buf;
 				return ':';
 			}
-			warningf(TRUE, "%s%s-`%c' requires argument",
+			warningf(true, "%s%s-`%c' requires argument",
 				(go->flags & GF_NONAME) ? "" : argv[0],
 				(go->flags & GF_NONAME) ? "" : ": ", c);
 			if (go->flags & GF_ERROR)
@@ -1024,7 +1075,8 @@ ksh_getopt(char **argv, Getopt *go, const char *options)
  * No trailing newline is printed.
  */
 void
-print_value_quoted(const char *s)
+print_value_quoted(s)
+	const char *s;
 {
 	const char *p;
 	int inquote = 0;
@@ -1057,9 +1109,13 @@ print_value_quoted(const char *s)
  * element
  */
 void
-print_columns(struct shf *shf, int n,
-        char *(*func) ARGS((void *, int, char *, int)), void *arg,
-        int max_width, int prefcol)
+print_columns(shf, n, func, arg, max_width, prefcol)
+	struct shf *shf;
+	int n;
+	char *(*func) ARGS((void *, int, char *, int));
+	void *arg;
+	int max_width;
+	int prefcol;
 {
 	char *str = (char *) alloc(max_width + 1, ATEMP);
 	int i;
@@ -1105,7 +1161,9 @@ print_columns(struct shf *shf, int n,
 
 /* Strip any nul bytes from buf - returns new length (nbytes - # of nuls) */
 int
-strip_nuls(char *buf, int nbytes)
+strip_nuls(buf, nbytes)
+	char *buf;
+	int nbytes;
 {
 	char *dst;
 
@@ -1136,7 +1194,10 @@ strip_nuls(char *buf, int nbytes)
  * Returns dst.
  */
 char *
-str_zcpy(char *dst, const char *src, int dsize)
+str_zcpy(dst, src, dsize)
+	char *dst;
+	const char *src;
+	int dsize;
 {
 	if (dsize > 0) {
 		int len = strlen(src);
@@ -1153,7 +1214,10 @@ str_zcpy(char *dst, const char *src, int dsize)
  * and restarts read.
  */
 int
-blocking_read(int fd, char *buf, int nbytes)
+blocking_read(fd, buf, nbytes)
+	int fd;
+	char *buf;
+	int nbytes;
 {
 	int ret;
 	int tried_reset = 0;
@@ -1182,7 +1246,8 @@ blocking_read(int fd, char *buf, int nbytes)
  * 1 if it was.
  */
 int
-reset_nonblock(int fd)
+reset_nonblock(fd)
+	int fd;
 {
 	int flags;
 	int blocking_flags;
@@ -1217,35 +1282,15 @@ reset_nonblock(int fd)
 # define MAXPATHLEN PATH
 #endif /* MAXPATHLEN */
 
-#ifdef HPUX_GETWD_BUG
-# include "ksh_dir.h"
-
-/*
- * Work around bug in hpux 10.x C library - getwd/getcwd dump core
- * if current directory is not readable.  Done in macro 'cause code
- * is needed in GETWD and GETCWD cases.
- */
-# define HPUX_GETWD_BUG_CODE \
-	{ \
-	    DIR *d = ksh_opendir("."); \
-	    if (!d) \
-		return (char *) 0; \
-	    closedir(d); \
-	}
-#else /* HPUX_GETWD_BUG */
-# define HPUX_GETWD_BUG_CODE
-#endif /* HPUX_GETWD_BUG */
-
 /* Like getcwd(), except bsize is ignored if buf is 0 (MAXPATHLEN is used) */
 char *
-ksh_get_wd(char *buf, int bsize)
+ksh_get_wd(buf, bsize)
+	char *buf;
+	int bsize;
 {
 #ifdef HAVE_GETCWD
 	char *b;
 	char *ret;
-
-	/* Before memory allocated */
-	HPUX_GETWD_BUG_CODE
 
 	/* Assume getcwd() available */
 	if (!buf) {
@@ -1268,9 +1313,6 @@ ksh_get_wd(char *buf, int bsize)
 	extern char *getwd ARGS((char *));
 	char *b;
 	int len;
-
-	/* Before memory allocated */
-	HPUX_GETWD_BUG_CODE
 
 	if (buf && bsize > MAXPATHLEN)
 		b = buf;
