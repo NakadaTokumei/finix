@@ -1,4 +1,4 @@
-/*	$NetBSD: sysctl.c,v 1.156 2015/08/17 06:42:46 knakahara Exp $ */
+/*	$NetBSD: sysctl.c,v 1.163 2021/12/28 16:06:57 christos Exp $ */
 
 /*-
  * Copyright (c) 2003 The NetBSD Foundation, Inc.
@@ -68,7 +68,7 @@ __COPYRIGHT("@(#) Copyright (c) 1993\
 #if 0
 static char sccsid[] = "@(#)sysctl.c	8.1 (Berkeley) 6/6/93";
 #else
-__RCSID("$NetBSD: sysctl.c,v 1.156 2015/08/17 06:42:46 knakahara Exp $");
+__RCSID("$NetBSD: sysctl.c,v 1.163 2021/12/28 16:06:57 christos Exp $");
 #endif
 #endif /* not lint */
 
@@ -130,8 +130,8 @@ static void canonicalize(const char *, char *);
 static void purge_tree(struct sysctlnode *);
 static void print_tree(int *, u_int, struct sysctlnode *, u_int, int, regex_t *,
     size_t *);
-static void write_number(int *, u_int, struct sysctlnode *, char *);
-static void write_string(int *, u_int, struct sysctlnode *, char *);
+static void write_number(int *, u_int, struct sysctlnode *, char *, bool);
+static void write_string(int *, u_int, struct sysctlnode *, char *, bool);
 static void display_number(const struct sysctlnode *, const char *,
 			   const void *, size_t, int);
 static void display_string(const struct sysctlnode *, const char *,
@@ -193,6 +193,7 @@ static const struct handlespec {
 	{ "/kern/boottime",			kern_boottime, NULL, NULL },
 	{ "/kern/consdev",			kern_consdev, NULL, NULL },
 	{ "/kern/cp_time(/[0-9]+)?",		kern_cp_time, NULL, NULL },
+	{ "/kern/hashstat",			printother, NULL, "vmstat -H" },
 	{ "/kern/sysvipc_info",			printother, NULL, "ipcs" },
 	{ "/kern/cp_id(/[0-9]+)?",		kern_cp_id, NULL, NULL },
 
@@ -214,10 +215,15 @@ static const struct handlespec {
 
 	{ "/net/inet6?/tcp6?/ident",		printother, NULL, "identd" },
 	{ "/net/inet6/icmp6/nd6_[dp]rlist",	printother, NULL, "ndp" },
+	{ "/net/inet6/ip6/addctlpolicy",	printother, NULL,
+						"ip6addrctl" },
 	{ "/net/key/dumps[ap]",			printother, NULL, "setkey" },
 	{ "/net/[^/]+/[^/]+/pcblist",		printother, NULL,
 						"netstat' or 'sockstat" },
 	{ "/net/(inet|inet6)/[^/]+/stats",	printother, NULL, "netstat"},
+	{ "/net/inet/(ipip|esp|ah|ipcomp)/.*_stats",
+						printother, NULL, "netstat"},
+	{ "/net/inet/ipsec/ipsecstats",		printother, NULL, "netstat"},
 	{ "/net/bpf/(stats|peers)",		printother, NULL, "netstat"},
 
 	{ "/net/inet.*/tcp.*/deb.*",		printother, NULL, "trpt" },
@@ -893,7 +899,7 @@ parse(char *l, regex_t *re, size_t *lastcompiled)
 	namelen = CTL_MAXNAME;
 	sz = sizeof(gsname);
 
-	if (sysctlgetmibinfo(key, &name[0], &namelen, gsname, &sz, &node,
+	if (prog_sysctlgetmibinfo(key, &name[0], &namelen, gsname, &sz, &node,
 			     SYSCTL_VERSION) == -1) {
 		if (optional)
 			return;
@@ -946,10 +952,10 @@ parse(char *l, regex_t *re, size_t *lastcompiled)
 	case CTLTYPE_INT:
 	case CTLTYPE_BOOL:
 	case CTLTYPE_QUAD:
-		write_number(&name[0], namelen, node, value);
+		write_number(&name[0], namelen, node, value, optional);
 		break;
 	case CTLTYPE_STRING:
-		write_string(&name[0], namelen, node, value);
+		write_string(&name[0], namelen, node, value, optional);
 		break;
 	case CTLTYPE_STRUCT:
 		/*
@@ -1438,7 +1444,7 @@ parse_create(char *l)
 		namelen = sizeof(name) / sizeof(name[0]);
 		sz = sizeof(gsname);
 		*t = '\0';
-		rc = sysctlgetmibinfo(nname, &name[0], &namelen,
+		rc = prog_sysctlgetmibinfo(nname, &name[0], &namelen,
 				      gsname, &sz, NULL, SYSCTL_VERSION);
 		*t = sep[0];
 		if (rc == -1) {
@@ -1486,7 +1492,7 @@ parse_destroy(char *l)
 	memset(name, 0, sizeof(name));
 	namelen = sizeof(name) / sizeof(name[0]);
 	sz = sizeof(gsname);
-	rc = sysctlgetmibinfo(l, &name[0], &namelen, gsname, &sz, NULL,
+	rc = prog_sysctlgetmibinfo(l, &name[0], &namelen, gsname, &sz, NULL,
 			      SYSCTL_VERSION);
 	if (rc == -1) {
 		sysctlparseerror(namelen, l);
@@ -1535,7 +1541,7 @@ parse_describe(char *l)
 	memset(name, 0, sizeof(name));
 	namelen = sizeof(name) / sizeof(name[0]);
 	sz = sizeof(gsname);
-	rc = sysctlgetmibinfo(l, &name[0], &namelen, gsname, &sz, NULL,
+	rc = prog_sysctlgetmibinfo(l, &name[0], &namelen, gsname, &sz, NULL,
 			      SYSCTL_VERSION);
 	if (rc == -1) {
 		sysctlparseerror(namelen, l);
@@ -1754,7 +1760,8 @@ sysctlperror(const char *fmt, ...)
  * ********************************************************************
  */
 static void
-write_number(int *name, u_int namelen, struct sysctlnode *node, char *value)
+write_number(int *name, u_int namelen, struct sysctlnode *node, char *value,
+	bool optional)
 {
 	u_int ii, io;
 	u_quad_t qi, qo;
@@ -1811,7 +1818,9 @@ write_number(int *name, u_int namelen, struct sysctlnode *node, char *value)
 
 	rc = prog_sysctl(name, namelen, o, &so, i, si);
 	if (rc == -1) {
-		sysctlerror(0);
+		if (!optional || errno != EPERM) {
+			sysctlerror(0);
+		}
 		return;
 	}
 
@@ -1832,7 +1841,8 @@ write_number(int *name, u_int namelen, struct sysctlnode *node, char *value)
 }
 
 static void
-write_string(int *name, u_int namelen, struct sysctlnode *node, char *value)
+write_string(int *name, u_int namelen, struct sysctlnode *node, char *value,
+	bool optional)
 {
 	char *i, *o;
 	size_t si, so;
@@ -1853,7 +1863,10 @@ write_string(int *name, u_int namelen, struct sysctlnode *node, char *value)
 
 	rc = prog_sysctl(name, namelen, o, &so, i, si);
 	if (rc == -1) {
-		sysctlerror(0);
+		if (!optional || errno != EPERM) {
+			sysctlerror(0);
+		}
+		free(o);
 		return;
 	}
 
@@ -2179,32 +2192,32 @@ kern_clockrate(HANDLER_ARGS)
 static void
 kern_boottime(HANDLER_ARGS)
 {
-	struct timeval timeval;
+	struct timespec timespec;
 	time_t boottime;
 	size_t sz;
 	int rc;
 
-	sz = sizeof(timeval);
-	rc = prog_sysctl(name, namelen, &timeval, &sz, NULL, 0);
+	sz = sizeof(timespec);
+	rc = prog_sysctl(name, namelen, &timespec, &sz, NULL, 0);
 	if (rc == -1) {
 		sysctlerror(1);
 		return;
 	}
-	if (sz != sizeof(timeval))
+	if (sz != sizeof(timespec))
 		errx(EXIT_FAILURE, "%s: !returned size wrong!", sname);
 
-	boottime = timeval.tv_sec;
+	boottime = timespec.tv_sec;
 	if (xflag || rflag)
-		display_struct(pnode, sname, &timeval, sz,
+		display_struct(pnode, sname, &timespec, sz,
 			       DISPLAY_VALUE);
 	else if (!nflag)
 		/* ctime() provides the \n */
 		printf("%s%s%s", sname, eq, ctime(&boottime));
 	else if (nflag == 1)
-		printf("%ld\n", (long)boottime);
+		printf("%lld\n", (long long)boottime);
 	else
-		printf("%ld.%06ld\n", (long)timeval.tv_sec,
-		       (long)timeval.tv_usec);
+		printf("%lld.%9.9ld\n", (long long)timespec.tv_sec,
+		       timespec.tv_nsec);
 }
 
 /*ARGSUSED*/
@@ -2256,7 +2269,7 @@ kern_cp_time(HANDLER_ARGS)
 
 	if (namelen == 2 && Aflag) {
 		sz = sizeof(n);
-		rc = sysctlbyname("hw.ncpu", &n, &sz, NULL, 0);
+		rc = prog_sysctlbyname("hw.ncpu", &n, &sz, NULL, 0);
 		if (rc != 0)
 			return; /* XXX print an error, eh? */
 		n++; /* Add on space for the sum. */
@@ -2404,7 +2417,7 @@ kern_cp_id(HANDLER_ARGS)
 
 	if (namelen == 2) {
 		sz = sizeof(n);
-		rc = sysctlbyname("hw.ncpu", &n, &sz, NULL, 0);
+		rc = prog_sysctlbyname("hw.ncpu", &n, &sz, NULL, 0);
 		if (rc != 0)
 			return; /* XXX print an error, eh? */
 		sz = n * sizeof(u_int64_t);

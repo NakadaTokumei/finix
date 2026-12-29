@@ -1,4 +1,4 @@
-/*	$NetBSD: init.c,v 1.106 2015/06/16 23:18:55 christos Exp $	*/
+/*	$NetBSD: init.c,v 1.109 2021/10/11 20:23:25 jmcneill Exp $	*/
 
 /*-
  * Copyright (c) 1991, 1993
@@ -42,7 +42,7 @@ __COPYRIGHT("@(#) Copyright (c) 1991, 1993\
 #if 0
 static char sccsid[] = "@(#)init.c	8.2 (Berkeley) 4/28/95";
 #else
-__RCSID("$NetBSD: init.c,v 1.106 2015/06/16 23:18:55 christos Exp $");
+__RCSID("$NetBSD: init.c,v 1.109 2021/10/11 20:23:25 jmcneill Exp $");
 #endif
 #endif /* not lint */
 
@@ -91,6 +91,7 @@ __RCSID("$NetBSD: init.c,v 1.106 2015/06/16 23:18:55 christos Exp $");
  */
 #define	GETTY_SPACING		 5	/* N secs minimum getty spacing */
 #define	GETTY_SLEEP		30	/* sleep N secs after spacing problem */
+#define	GETTY_NSPACE		 5	/* N retries before spacing problem */
 #define	WINDOW_WAIT		 3	/* wait N secs after starting window */
 #define	STALL_TIMEOUT		30	/* wait N secs after warning */
 #define	DEATH_WATCH		10	/* wait N secs for procs to die */
@@ -110,9 +111,9 @@ static const struct timespec dtrtime = {.tv_sec = 0, .tv_nsec = 250000};
 static void handle(sig_t, ...);
 static void delset(sigset_t *, ...);
 
-static void stall(const char *, ...) __printflike(1, 2);
-static void warning(const char *, ...) __printflike(1, 2);
-static void emergency(const char *, ...) __printflike(1, 2);
+static void stall(const char *, ...) __sysloglike(1, 2);
+static void warning(const char *, ...) __sysloglike(1, 2);
+static void emergency(const char *, ...) __sysloglike(1, 2);
 __dead static void disaster(int);
 
 #if defined(__minix)
@@ -157,6 +158,7 @@ typedef struct init_session {
 	int	se_index;		/* index of entry in ttys file */
 	pid_t	se_process;		/* controlling process */
 	struct timeval	se_started;	/* used to avoid thrashing */
+	int	se_nspace;		/* spacing count */
 	int	se_flags;		/* status of session */
 #define	SE_SHUTDOWN	0x1		/* session won't be restarted */
 #define	SE_PRESENT	0x2		/* session is in /etc/ttys */
@@ -999,7 +1001,7 @@ runcom(void)
 #endif /* CHROOT */
 
 	/*
-	 * Regardless of whether in chroot or not, we booted successfuly.
+	 * Regardless of whether in chroot or not, we booted successfully.
 	 * It's time to spawn gettys (ie. next_step's value at this point).
 	 */
 	runcom_mode = AUTOBOOT;		/* the default */
@@ -1324,6 +1326,17 @@ start_getty(session_t *sp)
 	pid_t pid;
 	sigset_t mask;
 	time_t current_time = time(NULL);
+	bool do_sleep = false;
+
+	if (current_time >= sp->se_started.tv_sec &&
+	    current_time - sp->se_started.tv_sec < GETTY_SPACING) {
+		if (++sp->se_nspace > GETTY_NSPACE) {
+			sp->se_nspace = 0;
+			do_sleep = true;
+		}
+	} else {
+		sp->se_nspace = 0;
+	}
 
 	/*
 	 * fork(), not vfork() -- we can't afford to block.
@@ -1347,8 +1360,7 @@ start_getty(session_t *sp)
 		}
 #endif /* CHROOT */
 
-	if (current_time > sp->se_started.tv_sec &&
-	    current_time - sp->se_started.tv_sec < GETTY_SPACING) {
+	if (do_sleep) {
 		warning("getty repeating too quickly on port `%s', sleeping",
 		    sp->se_device);
 		(void)sleep(GETTY_SLEEP);
@@ -1609,6 +1621,8 @@ clean_ttys(void)
 				sp->se_flags |= SE_SHUTDOWN;
 				if (sp->se_process != 0)
 					(void)kill(sp->se_process, SIGHUP);
+			} else {
+				sp->se_nspace = 0;
 			}
 			continue;
 		}
