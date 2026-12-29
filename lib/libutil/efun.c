@@ -1,4 +1,4 @@
-/*	$NetBSD: efun.c,v 1.10 2015/07/26 02:20:30 kamil Exp $	*/
+/*	$NetBSD: efun.c,v 1.12 2019/10/03 20:29:19 tnn Exp $	*/
 
 /*-
  * Copyright (c) 2006 The NetBSD Foundation, Inc.
@@ -35,7 +35,7 @@
 
 #include <sys/cdefs.h>
 #ifdef __RCSID
-__RCSID("$NetBSD: efun.c,v 1.10 2015/07/26 02:20:30 kamil Exp $");
+__RCSID("$NetBSD: efun.c,v 1.12 2019/10/03 20:29:19 tnn Exp $");
 #endif
 
 #include <err.h>
@@ -47,13 +47,13 @@ __RCSID("$NetBSD: efun.c,v 1.10 2015/07/26 02:20:30 kamil Exp $");
 #include <stdarg.h>
 #include <util.h>
 
-static void __dead
-eexit(int eval, const char *fmt __unused, ...)
-{
-	exit(eval);
-}
-
 static void (*efunc)(int, const char *, ...) = err;
+
+static void __dead
+eexit(int e, const char *fmt __unused, ...)
+{
+	exit(e);
+}
 
 void (*
 esetfunc(void (*ef)(int, const char *, ...)))(int, const char *, ...)

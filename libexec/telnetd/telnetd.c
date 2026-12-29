@@ -1,4 +1,4 @@
-/*	$NetBSD: telnetd.c,v 1.55 2014/02/27 18:20:21 joerg Exp $	*/
+/*	$NetBSD: telnetd.c,v 1.58.2.1 2024/11/18 19:42:41 martin Exp $	*/
 
 /*
  * Copyright (C) 1997 and 1998 WIDE Project.
@@ -65,7 +65,7 @@ __COPYRIGHT("@(#) Copyright (c) 1989, 1993\
 #if 0
 static char sccsid[] = "@(#)telnetd.c	8.4 (Berkeley) 5/30/95";
 #else
-__RCSID("$NetBSD: telnetd.c,v 1.55 2014/02/27 18:20:21 joerg Exp $");
+__RCSID("$NetBSD: telnetd.c,v 1.58.2.1 2024/11/18 19:42:41 martin Exp $");
 #endif
 #endif /* not lint */
 
@@ -86,16 +86,8 @@ __RCSID("$NetBSD: telnetd.c,v 1.55 2014/02/27 18:20:21 joerg Exp $");
 #include <krb5/com_err.h>
 #endif
 
-#ifdef AUTHENTICATION
-int	auth_level = 0;
-#endif
-
 #if	defined(AUTHENTICATION) || defined(ENCRYPTION)
 #include <libtelnet/misc.h>
-#endif
-
-#ifdef SECURELOGIN
-int	require_secure_login = 0;
 #endif
 
 extern int require_hwpreauth;
@@ -164,12 +156,16 @@ struct sockaddr_storage from;
 int
 main(int argc, char *argv[])
 {
+	static char Xline[] = NULL16STR;
+
 	socklen_t fromlen;
 	int on = 1;
 	int ch;
 #if	defined(IPPROTO_IP) && defined(IP_TOS)
 	int tos = -1;
 #endif
+
+	line = Xline;
 
 	pfrontp = pbackp = ptyobuf;
 	netip = netibuf;
@@ -246,7 +242,7 @@ main(int argc, char *argv[])
 #ifdef	ENCRYPTION
 		case 'e':
 			if (strcmp(optarg, "debug") == 0) {
-				encrypt_debug_mode = 1;
+				EncryptDebug(1);
 				break;
 			}
 			usage();
@@ -404,6 +400,7 @@ main(int argc, char *argv[])
 	    (void) dup2(ns, 0);
 	    (void) close(ns);
 	    (void) close(s);
+	    freeaddrinfo(res);
 	} else if (argc > 0) {
 		usage();
 		/* NOT REACHED */
@@ -496,11 +493,13 @@ getterminaltype(char *name, size_t l)
     /*
      * Handle the Authentication option before we do anything else.
      */
-    send_do(TELOPT_AUTHENTICATION, 1);
-    while (his_will_wont_is_changing(TELOPT_AUTHENTICATION))
-	ttloop();
-    if (his_state_is_will(TELOPT_AUTHENTICATION)) {
-	retval = auth_wait(name, l);
+    if (auth_level >= 0) {
+        send_do(TELOPT_AUTHENTICATION, 1);
+        while (his_will_wont_is_changing(TELOPT_AUTHENTICATION))
+    	    ttloop();
+        if (his_state_is_will(TELOPT_AUTHENTICATION)) {
+    	    retval = auth_wait(name, l);
+        }
     }
 #endif
 
@@ -682,6 +681,11 @@ doit(struct sockaddr *who)
 	char user_name[256];
 
 	/*
+	 * Initialize the slc mapping table.
+	 */
+	get_slc_defaults();
+
+	/*
 	 * Find an available pty to use.
 	 */
 	pty = getpty(&ptynum);
@@ -748,12 +752,7 @@ telnet(int f, int p)
 	struct pollfd set[2];
 
 	/*
-	 * Initialize the slc mapping table.
-	 */
-	get_slc_defaults();
-
-	/*
-	 * Do some tests where it is desireable to wait for a response.
+	 * Do some tests where it is desirable to wait for a response.
 	 * Rather than doing them slowly, one at a time, do them all
 	 * at once.
 	 */

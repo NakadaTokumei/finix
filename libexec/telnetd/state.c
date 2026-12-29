@@ -1,4 +1,4 @@
-/*	$NetBSD: state.c,v 1.29 2012/01/09 16:36:48 christos Exp $	*/
+/*	$NetBSD: state.c,v 1.32.2.1 2024/11/18 19:42:41 martin Exp $	*/
 
 /*
  * Copyright (c) 1989, 1993
@@ -34,7 +34,7 @@
 #if 0
 static char sccsid[] = "@(#)state.c	8.5 (Berkeley) 5/30/95";
 #else
-__RCSID("$NetBSD: state.c,v 1.29 2012/01/09 16:36:48 christos Exp $");
+__RCSID("$NetBSD: state.c,v 1.32.2.1 2024/11/18 19:42:41 martin Exp $");
 #endif
 #endif /* not lint */
 
@@ -100,9 +100,33 @@ telrcv(void)
 
 		case TS_CR:
 			state = TS_DATA;
-			/* Strip off \n or \0 after a \r */
-			if ((c == 0) || (c == '\n')) {
-				break;
+
+#ifdef	LINEMODE
+			/*
+			 * If we are operating in linemode,
+			 * convert to local end-of-line.
+			 */
+			if (linemode && (ncc > 0) && ((c == '\n') ||
+				 ((c == 0) && tty_iscrnl())) )
+				c = '\n';
+			else
+#endif
+			{
+				/*
+				 * We now map \r\n ==> \r for pragmatic reasons.
+				 * Many client implementations send \r\n when
+				 * the user hits the CarriageReturn key.
+				 *
+				 * We USED to map \r\n ==> \n, since \r\n says
+				 * that we want to be in column 1 of the next
+				 * printable line, and \n is the standard
+				 * unix way of saying that (\r is only good
+				 * if CRMOD is set, which it normally is).
+				 */
+
+				/* Strip off \n or \0 after a \r */
+				if ((c == 0) || (c == '\n'))
+					break;
 			}
 			/* FALL THROUGH */
 
@@ -111,44 +135,10 @@ telrcv(void)
 				state = TS_IAC;
 				break;
 			}
-			/*
-			 * We now map \r\n ==> \r for pragmatic reasons.
-			 * Many client implementations send \r\n when
-			 * the user hits the CarriageReturn key.
-			 *
-			 * We USED to map \r\n ==> \n, since \r\n says
-			 * that we want to be in column 1 of the next
-			 * printable line, and \n is the standard
-			 * unix way of saying that (\r is only good
-			 * if CRMOD is set, which it normally is).
-			 */
-			if ((c == '\r') && his_state_is_wont(TELOPT_BINARY)) {
-#ifndef __minix
-				int nc = *netip;
-#endif /* !__minix */
-#ifdef	ENCRYPTION
-				if (decrypt_input)
-					nc = (*decrypt_input)(nc & 0xff);
-#endif	/* ENCRYPTION */
-#ifdef	LINEMODE
-				/*
-				 * If we are operating in linemode,
-				 * convert to local end-of-line.
-				 */
-				if (linemode && (ncc > 0) && (('\n' == nc) ||
-					 ((0 == nc) && tty_iscrnl())) ) {
-					netip++; ncc--;
-					c = '\n';
-				} else
-#endif
-				{
-#ifdef	ENCRYPTION
-					if (decrypt_input)
-						(void)(*decrypt_input)(-1);
-#endif	/* ENCRYPTION */
-					state = TS_CR;
-				}
-			}
+
+			if ((c == '\r') && his_state_is_wont(TELOPT_BINARY))
+				state = TS_CR;
+
 			*pfrontp++ = c;
 			break;
 
@@ -403,14 +393,14 @@ gotiac:			switch (c) {
  * Finally, there is one catch.  If we send a negative response to a
  * positive request, my_state will be the positive while want_state will
  * remain negative.  my_state will revert to negative when the negative
- * acknowlegment arrives from the peer.  Thus, my_state generally tells
+ * acknowledgment arrives from the peer.  Thus, my_state generally tells
  * us not only the last negotiated state, but also tells us what the peer
  * wants to be doing as well.  It is important to understand this difference
  * as we may wish to be processing data streams based on our desired state
  * (want_state) or based on what the peer thinks the state is (my_state).
  *
  * This all works fine because if the peer sends a positive request, the data
- * that we receive prior to negative acknowlegment will probably be affected
+ * that we receive prior to negative acknowledgment will probably be affected
  * by the positive state, and we can process it as such (if we can; if we
  * can't then it really doesn't matter).  If it is that important, then the
  * peer probably should be buffering until this option state negotiation
@@ -533,6 +523,7 @@ willoption(int option)
 			slctab[SLC_XON].defset.flag |= SLC_DEFAULT;
 			slctab[SLC_XOFF].defset.flag &= ~SLC_LEVELBITS;
 			slctab[SLC_XOFF].defset.flag |= SLC_DEFAULT;
+			/* FALLTHROUGH */
 		case TELOPT_TTYPE:
 		case TELOPT_SGA:
 		case TELOPT_NAWS:
@@ -558,8 +549,10 @@ willoption(int option)
 
 #ifdef	AUTHENTICATION
 		case TELOPT_AUTHENTICATION:
-			func = auth_request;
-			changeok++;
+			if (auth_level >= 0) {
+				func = auth_request;
+				changeok++;
+			}
 			break;
 #endif
 
@@ -1308,7 +1301,7 @@ suboption(void)
 		 * reversed.  To be interoperable, we need to determine
 		 * which way it is.  If the first recognized character
 		 * is a VAR or VALUE, then that will tell us what
-		 * type of client it is.  If the fist recognized
+		 * type of client it is.  If the first recognized
 		 * character is a USERVAR, then we continue scanning
 		 * the suboption looking for two consecutive
 		 * VAR or VALUE fields.  We should not get two

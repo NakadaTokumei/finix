@@ -9092,3 +9092,11 @@
 ./usr/share/man/man9lua/systm.9lua		man-sys-man		.man
 ./usr/share/man/style.css			man-mdocml-htmlman	html
 ./var/db/obsolete/man				base-sys-root
+./usr/man/man3/freemntopts.3		man-util-man		.man
+./usr/man/man3/getmntoptnum.3		man-util-man		.man
+./usr/man/man3/getmntoptstr.3		man-util-man		.man
+./usr/man/man3/opendisk1.3		man-util-man		.man
+./usr/man/man3/pidfile_clean.3		man-util-man		.man
+./usr/man/man3/pidfile_lock.3		man-util-man		.man
+./usr/man/man3/pidfile_read.3		man-util-man		.man
+./usr/man/man3/pw_gensalt.3		man-util-man		.man

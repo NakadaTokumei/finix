@@ -1779,6 +1779,7 @@
 ./usr/man/man3/freeaddrinfo.3                           minix-man
 ./usr/man/man3/freeifaddrs.3                            minix-man
 ./usr/man/man3/freelocale.3                             minix-man
+./usr/man/man3/freemntopts.3                            minix-man
 ./usr/man/man3/freopen.3                                minix-man
 ./usr/man/man3/frexp.3                                  minix-man
 ./usr/man/man3/fropen.3                                 minix-man
@@ -1897,7 +1898,9 @@
 ./usr/man/man3/getmaxy.3                                minix-man
 ./usr/man/man3/getmaxyx.3                               minix-man
 ./usr/man/man3/getmntinfo.3                             minix-man
+./usr/man/man3/getmntoptnum.3                           minix-man
 ./usr/man/man3/getmntopts.3                             minix-man
+./usr/man/man3/getmntoptstr.3                           minix-man
 ./usr/man/man3/getmode.3                                minix-man
 ./usr/man/man3/getmouse.3                               minix-man
 ./usr/man/man3/getnameinfo.3                            minix-man
@@ -2420,6 +2423,7 @@
 ./usr/man/man3/open_wmemstream.3                        minix-man
 ./usr/man/man3/opendir.3                                minix-man
 ./usr/man/man3/opendisk.3                               minix-man
+./usr/man/man3/opendisk1.3                              minix-man
 ./usr/man/man3/openlog.3                                minix-man
 ./usr/man/man3/openlog_r.3                              minix-man
 ./usr/man/man3/openpty.3                                minix-man
@@ -2524,6 +2528,9 @@
 ./usr/man/man3/pechochar.3                              minix-man
 ./usr/man/man3/perror.3                                 minix-man
 ./usr/man/man3/pidfile.3                                minix-man
+./usr/man/man3/pidfile_clean.3                          minix-man
+./usr/man/man3/pidfile_lock.3                           minix-man
+./usr/man/man3/pidfile_read.3                           minix-man
 ./usr/man/man3/pidlock.3                                minix-man
 ./usr/man/man3/pnoutrefresh.3                           minix-man
 ./usr/man/man3/popcount.3                               minix-man
@@ -2763,6 +2770,7 @@
 ./usr/man/man3/pw_copyx.3                               minix-man
 ./usr/man/man3/pw_edit.3                                minix-man
 ./usr/man/man3/pw_error.3                               minix-man
+./usr/man/man3/pw_gensalt.3                             minix-man
 ./usr/man/man3/pw_getconf.3                             minix-man
 ./usr/man/man3/pw_getprefix.3                           minix-man
 ./usr/man/man3/pw_getpwconf.3                           minix-man
