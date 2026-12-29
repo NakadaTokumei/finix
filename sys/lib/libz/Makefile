@@ -33,3 +33,7 @@ lib${LIB}.o:: ${OBJS:O}
 .if defined(HAVE_GCC) && ${MACHINE_ARCH} == "vax"
 COPTS.inftrees.c+=	-O0
 .endif
+
+.for f in ${LIBZSRCS}
+COPTS.${f}+=	${${ACTIVE_CC} == "clang":? -Wno-deprecated-non-prototype -Wno-strict-prototypes :}
+.endfor

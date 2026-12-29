@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.8 2014/10/24 22:42:16 joerg Exp $
+# $NetBSD: Makefile,v 1.10 2022/06/25 06:51:37 skrll Exp $
 
 .include <bsd.own.mk>
 
@@ -7,10 +7,6 @@ USE_UNWIND=yes
 WARNS?=4
 INCSDIR=/usr/include
 INCS=execinfo.h
-
-.if ${HAVE_LIBGCC_EH} == "yes"
-INCS+=	unwind.h
-.endif
 
 #CPPFLAGS+='-D__RCSID(a)=' -D_GNU_SOURCE '-D__printflike(a,b)='
 #CPPFLAGS+=-I/usr/include/libelf
@@ -29,6 +25,10 @@ SRCS+=unwind_arm_ehabi_stub.c
 .endif
 .else
 SRCS+=builtin.c
+.endif
+
+.if exists(${.CURDIR}/symbol_${LIBEXECINFO_MACHINE_ARCH}.c)
+SRCS+=symbol_${LIBEXECINFO_MACHINE_ARCH}.c
 .endif
 
 MLINKS+= backtrace.3 backtrace_symbols.3
