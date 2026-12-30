@@ -1490,8 +1490,12 @@
 ./usr/include/pcap                                      minix-comp
 ./usr/include/pcap.h                                    minix-comp
 ./usr/include/pcap/bpf.h                                minix-comp
+./usr/include/pcap/compiler-tests.h                     minix-comp
+./usr/include/pcap/funcattrs.h                          minix-comp
 ./usr/include/pcap/namedb.h                             minix-comp
+./usr/include/pcap/pcap-inttypes.h                      minix-comp
 ./usr/include/pcap/pcap.h                               minix-comp
+./usr/include/pcap/socket.h                             minix-comp
 ./usr/include/pci.h                                     minix-comp
 ./usr/include/poll.h                                    minix-comp
 ./usr/include/ppath                                     minix-comp

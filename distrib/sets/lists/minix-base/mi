@@ -227,7 +227,12 @@
 ./libexec/resolvconf                                    minix-base
 ./libexec/resolvconf/dnsmasq                            minix-base
 ./libexec/resolvconf/libc                               minix-base
+./libexec/resolvconf/libc.d                             minix-base
+./libexec/resolvconf/libc.d/avahi-daemon                minix-base
+./libexec/resolvconf/libc.d/mdnsd                       minix-base
 ./libexec/resolvconf/named                              minix-base
+./libexec/resolvconf/pdns_recursor                      minix-base
+./libexec/resolvconf/pdnsd                              minix-base
 ./libexec/resolvconf/unbound                            minix-base
 ./mnt                                                   minix-base
 ./proc                                                  minix-base
@@ -984,6 +989,8 @@
 ./usr/lib/libpcap.so                                    minix-base
 ./usr/lib/libpcap.so.5                                  minix-base
 ./usr/lib/libpcap.so.5.1                                minix-base
+./usr/lib/libpcap.so.8                                  minix-base
+./usr/lib/libpcap.so.8.1                                minix-base
 ./usr/lib/libpci.so                                     minix-base
 ./usr/lib/libpci.so.2                                   minix-base
 ./usr/lib/libpci.so.2.0                                 minix-base      obsolete

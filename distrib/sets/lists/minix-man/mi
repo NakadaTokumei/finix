@@ -2665,6 +2665,7 @@
 ./usr/man/man3/pcap_fileno.3                            minix-man
 ./usr/man/man3/pcap_findalldevs.3                       minix-man
 ./usr/man/man3/pcap_freecode.3                          minix-man
+./usr/man/man3/pcap_get_required_select_timeout.3       minix-man
 ./usr/man/man3/pcap_get_selectable_fd.3                 minix-man
 ./usr/man/man3/pcap_get_tstamp_precision.3              minix-man
 ./usr/man/man3/pcap_geterr.3                            minix-man
