@@ -1,4 +1,4 @@
-/*	$NetBSD: w.c,v 1.82 2014/12/22 15:24:14 dennis Exp $	*/
+/*	$NetBSD: w.c,v 1.93 2022/05/26 06:48:36 wiz Exp $	*/
 
 /*-
  * Copyright (c) 1980, 1991, 1993, 1994
@@ -39,7 +39,7 @@ __COPYRIGHT("@(#) Copyright (c) 1980, 1991, 1993, 1994\
 #if 0
 static char sccsid[] = "@(#)w.c	8.6 (Berkeley) 6/30/94";
 #else
-__RCSID("$NetBSD: w.c,v 1.82 2014/12/22 15:24:14 dennis Exp $");
+__RCSID("$NetBSD: w.c,v 1.93 2022/05/26 06:48:36 wiz Exp $");
 #endif
 #endif /* not lint */
 
@@ -86,7 +86,7 @@ __RCSID("$NetBSD: w.c,v 1.82 2014/12/22 15:24:14 dennis Exp $");
 
 #include "extern.h"
 
-struct timeval	boottime;
+struct timespec	boottime;
 struct winsize	ws;
 kvm_t	       *kd;
 time_t		now;		/* the current time of day */
@@ -95,7 +95,8 @@ int		argwidth;	/* width of tty left to print process args */
 int		header = 1;	/* true if -h flag: don't print heading */
 int		nflag;		/* true if -n flag: don't convert addrs */
 int		wflag;		/* true if -w flag: wide printout */
-int		sortidle;	/* sort bu idle time */
+int		sortidle;	/* sort by idle time */
+int		alphasort;	/* sort by tty alphabeta, not numeric */
 char	       *sel_user;	/* login of particular user selected */
 char		domain[MAXHOSTNAMELEN + 1];
 int maxname = 8, maxline = 3, maxhost = 16;
@@ -158,12 +159,15 @@ main(int argc, char **argv)
 		options = "";
 	} else {
 		wcmd = 1;
-		options = "hiM:N:nw";
+		options = "AhiM:N:nw";
 	}
 
 	memf = nlistf = NULL;
 	while ((ch = getopt(argc, argv, options)) != -1)
 		switch (ch) {
+		case 'A':
+			alphasort = 1;
+			break;
 		case 'h':
 			header = 0;
 			break;
@@ -203,6 +207,18 @@ main(int argc, char **argv)
 		if (sysctlbyname("security.curtain", &curtain, &len, 
 		    NULL, 0) == -1)
 			curtain = 0;
+	}
+
+	if (!nflag) {
+		int	rv;
+		char	*p;
+
+		rv = gethostname(domain, sizeof(domain));
+		domain[sizeof(domain) - 1] = '\0';
+		if (rv < 0 || (p = strchr(domain, '.')) == 0)
+			domain[0] = '\0';
+		else
+			memmove(domain, p, strlen(p) + 1);
 	}
 
 #ifdef SUPPORT_UTMPX
@@ -370,8 +386,8 @@ main(int argc, char **argv)
 			*nextp = save;
 		}
 	}
-#if defined(SUPPORT_UTMP) && defined(SUPPORT_UTMPX)
-	else if (ehead != NULL) {
+#if defined(SUPPORT_UTMP) || defined(SUPPORT_UTMPX)
+	else if (ehead != NULL && alphasort) {
 		struct entry *from = ehead, *save;
 
 		ehead = NULL;
@@ -387,18 +403,6 @@ main(int argc, char **argv)
 		}
 	}
 #endif
-
-	if (!nflag) {
-		int	rv;
-		char	*p;
-
-		rv = gethostname(domain, sizeof(domain));
-		domain[sizeof(domain) - 1] = '\0';
-		if (rv < 0 || (p = strchr(domain, '.')) == 0)
-			domain[0] = '\0';
-		else
-			memmove(domain, p, strlen(p) + 1);
-	}
 
 	for (ep = ehead; ep != NULL; ep = ep->next) {
 		if (ep->tp != NULL)
@@ -469,11 +473,8 @@ pr_header(time_t *nowp, int nusers)
 
 	/*
 	 * Print time of day.
-	 *
-	 * SCCS forces the string manipulation below, as it replaces
-	 * %, M, and % in a character string with the file name.
 	 */
-	(void)strftime(buf, sizeof(buf), "%l:%" "M%p", localtime(nowp));
+	(void)strftime(buf, sizeof(buf), "%l:%M%p", localtime(nowp));
 	buf[sizeof(buf) - 1] = '\0';
 	(void)printf("%s ", buf);
 
@@ -625,43 +626,78 @@ static void
 fixhost(struct entry *ep)
 {
 	char host_buf[sizeof(ep->host)];
-	char *p, *x;
+	char *b, *m, *p, *r, *x;
 	struct hostent *hp;
-	struct in_addr l;
+	union {
+		struct in_addr l4;
+		struct in6_addr l6;
+	} l;
 
 	strlcpy(host_buf, *ep->host ? ep->host : "-", sizeof(host_buf));
 	p = host_buf;
 
 	/*
-	 * XXX: Historical behavior, ':' in hostname means X display number,
-	 * IPv6 not handled.
+	 * One ':' in hostname means X display number, more is IPv6.
 	 */
 	for (x = p; x < &host_buf[sizeof(host_buf)]; x++)
 		if (*x == '\0' || *x == ':')
 			break;
 	if (x == p + sizeof(host_buf) || *x != ':')
-		x = NULL;
-	else
-		*x++ = '\0';
+		m = x = NULL;
+	else {
+		for (m = x + 1; m < &host_buf[sizeof(host_buf)]; m++)
+			if (*m == '\0' || *m == ':')
+				break;
+		if (m == p + sizeof(host_buf) || *m != ':') {
+			*x++ = '\0';
+			m = NULL;
+		} else
+			x = NULL;
+	}
 
-	if (!nflag && inet_aton(p, &l) &&
-	    (hp = gethostbyaddr((char *)&l, sizeof(l), AF_INET))) {
-		if (domain[0] != '\0') {
-			p = hp->h_name;
-			p += strlen(hp->h_name);
-			p -= strlen(domain);
-			if (p > hp->h_name &&
-			    strcasecmp(p, domain) == 0)
-				*p = '\0';
-		}
-		p = hp->h_name;
+	/*
+	 * Leading '[' indicates an IP address inside brackets.
+	 */
+	b = NULL;
+	if (!nflag && (*p == '[')) {
+		for (b = p++; b < &host_buf[sizeof(host_buf)]; b++)
+			if (*b == '\0' || *b == ']')
+				break;
+		if (b < &host_buf[sizeof(host_buf)] && *b == ']') {
+			*b = '\0';
+			for (x = b + 1; x < &host_buf[sizeof(host_buf)]; x++)
+				if (*x == '\0' || *x == ':')
+					break;
+			if (x < &host_buf[sizeof(host_buf)] && *x == ':')
+				*x++ = '\0';
+		} else
+			b = NULL;
+	}
+
+	int af = m ? AF_INET6 : AF_INET;
+	size_t alen = m ? sizeof(l.l6) : sizeof(l.l4);
+	if (!nflag && inet_pton(af, p, &l) &&
+	    (hp = gethostbyaddr((char *)&l, alen, af)))
+		r = hp->h_name;
+	else {
+		if (b)
+			*b = ']';
+		r = host_buf;
+	}
+
+	if (domain[0] != '\0') {
+		p = r;
+		p += strlen(r);
+		p -= strlen(domain);
+		if (p > r &&
+		    strcasecmp(p, domain) == 0)
+			*p = '\0';
 	}
 
 	if (x)
-		(void)snprintf(ep->host, sizeof(ep->host), "%s:%s", p, x);
+		(void)snprintf(ep->host, sizeof(ep->host), "%s:%s", r, x);
 	else
-
-		strlcpy(ep->host, p, sizeof(ep->host));
+		strlcpy(ep->host, r, sizeof(ep->host));
 }
 
 static void
@@ -670,7 +706,7 @@ usage(int wcmd)
 
 	if (wcmd)
 		(void)fprintf(stderr,
-		    "Usage: %s [-hinw] [-M core] [-N system] [user]\n",
+		    "Usage: %s [-Ahinw] [-M core] [-N system] [user]\n",
 		    getprogname());
 	else
 		(void)fprintf(stderr, "Usage: %s\n", getprogname());

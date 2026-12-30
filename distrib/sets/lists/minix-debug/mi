@@ -542,7 +542,8 @@
 ./usr/libdata/debug/usr/lib/i18n/libmapper_serial.so.5.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/i18n/libmapper_std.so.5.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/i18n/libmapper_zone.so.5.0.debug minix-debug     debug
-./usr/libdata/debug/usr/lib/libarchive.so.3.1.debug     minix-debug     debug
+./usr/libdata/debug/usr/lib/libarchive.so.3.1.debug          minix-debug	obsolete
+./usr/libdata/debug/usr/lib/libarchive.so.5.1.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/libatf-c++.so.1.0.debug     minix-debug     debug
 ./usr/libdata/debug/usr/lib/libatf-c.so.0.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libbfd.so.13.0.debug        minix-debug     debug

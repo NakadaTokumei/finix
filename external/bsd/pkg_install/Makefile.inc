@@ -17,3 +17,4 @@ CPPFLAGS+=-DOPSYS_NAME='"Minix"'
 
 WARNS=	4
 CWARNFLAGS+=	-Wno-missing-noreturn
+CWARNFLAGS+=	-Wno-deprecated-declarations
