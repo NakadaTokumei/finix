@@ -562,7 +562,8 @@
 ./usr/libdata/debug/usr/lib/libevent.so.4.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libevent_openssl.so.4.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/libexecinfo.so.0.0.debug    minix-debug     debug
-./usr/libdata/debug/usr/lib/libexpat.so.2.1.debug       minix-debug     debug
+./usr/libdata/debug/usr/lib/libexpat.so.2.1.debug            minix-debug	obsolete
+./usr/libdata/debug/usr/lib/libexpat.so.2.3.debug           minix-debug     debug
 ./usr/libdata/debug/usr/lib/libfetch.so.3.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libform.so.6.0.debug        minix-debug     debug
 ./usr/libdata/debug/usr/lib/libgcc_s.so.1.0.debug       minix-debug     debug
@@ -591,7 +592,8 @@
 ./usr/libdata/debug/usr/lib/libpuffs.so.2.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/librefuse.so.2.0.debug      minix-debug     debug
 ./usr/libdata/debug/usr/lib/libsaslc.so.0.0.debug       minix-debug     debug
-./usr/libdata/debug/usr/lib/libsqlite3.so.1.2.debug     minix-debug     debug
+./usr/libdata/debug/usr/lib/libsqlite3.so.1.2.debug          minix-debug	obsolete
+./usr/libdata/debug/usr/lib/libsqlite3.so.1.4.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/libssl.so.10.5.debug        minix-debug     debug
 ./usr/libdata/debug/usr/lib/libstdc++.so.6.3.debug      minix-debug     libstdcxx,debug
 ./usr/libdata/debug/usr/lib/libsys.so.0.0.debug         minix-debug     debug
