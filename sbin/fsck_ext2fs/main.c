@@ -1,4 +1,4 @@
-/*	$NetBSD: main.c,v 1.37 2011/06/09 19:57:51 christos Exp $	*/
+/*	$NetBSD: main.c,v 1.41 2020/04/05 15:25:39 joerg Exp $	*/
 
 /*
  * Copyright (c) 1980, 1986, 1993
@@ -63,7 +63,7 @@ __COPYRIGHT("@(#) Copyright (c) 1980, 1986, 1993\
 #if 0
 static char sccsid[] = "@(#)main.c	8.2 (Berkeley) 1/23/94";
 #else
-__RCSID("$NetBSD: main.c,v 1.37 2011/06/09 19:57:51 christos Exp $");
+__RCSID("$NetBSD: main.c,v 1.41 2020/04/05 15:25:39 joerg Exp $");
 #endif
 #endif /* not lint */
 
@@ -92,6 +92,7 @@ struct bufarea sblk;
 struct bufarea asblk;
 struct bufarea *pdirbp;
 struct bufarea *pbp;
+struct bufarea *getdatablk(daddr_t, long);
 struct m_ext2fs sblock;
 struct dups *duplist;
 struct dups *muldup;
@@ -123,9 +124,6 @@ ino_t	lfdir;
 daddr_t	n_blks;
 daddr_t	n_files;
 struct	ext2fs_dinode zino;
-
-volatile sig_atomic_t	returntosingle = 0;
-
 
 static int	argtoi(int, const char *, const char *, int);
 static int	checkfilesys(const char *, char *, long, int);
@@ -248,6 +246,7 @@ checkfilesys(const char *filesys, char *mntpt, long auxdata, int child)
 	case 0:
 		if (preen)
 			pfatal("CAN'T CHECK FILE SYSTEM.");
+		/* FALLTHROUGH */
 	case -1:
 		return FSCK_EXIT_OK;
 	}
@@ -388,8 +387,7 @@ usage(void)
 {
 
 	(void) fprintf(stderr,
-	    "usage: %s [-dfnpUy] [-b block] [-c level] [-m mode] filesystem ...\n",
+	    "usage: %s [-dfnpUy] [-b block] [-m mode] filesystem ...\n",
 	    getprogname());
 	exit(FSCK_EXIT_USAGE);
 }
-

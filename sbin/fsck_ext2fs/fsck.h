@@ -1,4 +1,4 @@
-/*	$NetBSD: fsck.h,v 1.15 2009/10/19 18:41:08 bouyer Exp $	*/
+/*	$NetBSD: fsck.h,v 1.17 2020/04/05 15:25:39 joerg Exp $	*/
 
 /*
  * Copyright (c) 1980, 1986, 1993
@@ -97,12 +97,12 @@ struct bufarea {
 #define	B_INUSE 1
 
 #define	MINBUFS		5	/* minimum number of buffers required */
-extern struct bufarea bufhead;	/* head of list of other blks in filesys */
-extern struct bufarea sblk;	/* file system superblock */
-extern struct bufarea asblk;	/* first alternate superblock */
-extern struct bufarea *pdirbp;	/* current directory contents */
-extern struct bufarea *pbp;	/* current inode block */
-struct bufarea *getdatablk(daddr_t, long);
+extern struct bufarea bufhead;		/* head of list of other blks in filesys */
+extern struct bufarea sblk;		/* file system superblock */
+extern struct bufarea asblk;		/* first alternate superblock */
+extern struct bufarea *pdirbp;		/* current directory contents */
+extern struct bufarea *pbp;		/* current inode block */
+extern struct bufarea *getdatablk(daddr_t, long);
 extern struct m_ext2fs sblock;
 
 #define	dirty(bp)	(bp)->b_dirty = 1
@@ -174,7 +174,7 @@ extern struct zlncnt *zlnhead;	/* head of zero link count list */
 /*
  * Inode cache data structures.
  */
-struct inoinfo {
+extern struct inoinfo {
 	struct	inoinfo *i_nexthash;	/* next entry in hash chain */
 	struct	inoinfo	*i_child, *i_sibling, *i_parentp;
 	ino_t	i_number;		/* inode number of this entry */
@@ -184,8 +184,7 @@ struct inoinfo {
 	u_int	i_numblks;		/* size of block array in bytes */
 	/* XXX ondisk32 */
 	int32_t	i_blks[1];		/* actually longer */
-};
-extern struct inoinfo **inphead, **inpsort;
+} **inphead, **inpsort;
 extern long numdirs, listmax, inplast;
 
 extern long	dev_bsize;	/* computed value of DEV_BSIZE */
@@ -230,6 +229,17 @@ extern struct	ext2fs_dinode zino;
 #define	KEEPON	0x04
 #define	ALTERED	0x08
 #define	FOUND	0x10
+
+/*
+ * Kernel support for features doesn't imply fsck support
+ */
+#define EXT2F_COMPAT_SUPP_FSCK		0x00
+#define EXT2F_ROCOMPAT_SUPP_FSCK	(EXT2F_ROCOMPAT_SPARSESUPER \
+                                         | EXT2F_ROCOMPAT_LARGEFILE \
+                                         | EXT2F_ROCOMPAT_HUGE_FILE \
+					)
+#define EXT2F_INCOMPAT_SUPP_FSCK	(EXT2F_INCOMPAT_FTYPE \
+					)
 
 struct ext2fs_dinode *ginode(ino_t);
 struct inoinfo *getinoinfo(ino_t);
