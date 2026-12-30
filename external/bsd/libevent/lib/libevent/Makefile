@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.2 2013/11/09 00:26:06 christos Exp $
+# $NetBSD: Makefile,v 1.5 2019/02/04 04:05:16 mrg Exp $
 
 USE_SHLIBDIR=yes
 .include <bsd.own.mk>
@@ -21,6 +21,7 @@ evrpc.c \
 evthread.c \
 evutil.c \
 evutil_rand.c \
+evutil_time.c \
 http.c \
 listener.c \
 log.c \
@@ -28,10 +29,12 @@ poll.c \
 select.c \
 signal.c
 
-.if defined(HAVE_GCC) && ${HAVE_GCC} == 48
-.if ${MACHINE_ARCH} == "sh3el"
-COPTS.evdns.c=	-O0
+.if defined(HAVE_GCC) && ${HAVE_GCC} >= 7 && ${ACTIVE_CC} == "gcc"
+COPTS.bufferevent_filter.c += -Wno-error=implicit-fallthrough
+COPTS.evdns.c += -Wno-error=implicit-fallthrough
+COPTS.event.c += -Wno-error=implicit-fallthrough
 .endif
-.endif
+
+CWARNFLAGS.clang+=	-Wno-array-parameter -Wno-tautological-compare -Wno-strict-prototypes
 
 .include <bsd.lib.mk>

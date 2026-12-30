@@ -147,7 +147,9 @@ int sigwait(const unsigned int *set, int *sig);
 #define HAVE_STRERROR 1
 
 /* Define if OpenSSL includes DSA support */
+#if !defined(__minix)
 #define HAVE_OPENSSL_DSA 1
+#endif
 
 /* Define if you have getpassphrase in the C library. */
 /* #undef HAVE_GETPASSPHRASE */
@@ -162,7 +164,11 @@ int sigwait(const unsigned int *set, int *sig);
 /* #undef AC_APPLE_UNIVERSAL_BUILD */
 
 /* Use AES for Source Identity Token generation */
+#if !defined(__minix)
 #define AES_SIT 1
+#else
+#define HMAC_SHA1_SIT 1
+#endif
 
 /* Define to enable the "filter-aaaa-on-v4" and "filter-aaaa-on-v6" options.
    */
@@ -349,6 +355,7 @@ int sigwait(const unsigned int *set, int *sig);
 /* Define to 1 if you have the <net/if6.h> header file. */
 /* #undef HAVE_NET_IF6_H */
 
+#if !defined(__minix)
 /* Define to 1 if you have the <net/route.h> header file. */
 #define HAVE_NET_ROUTE_H 1
 
@@ -363,6 +370,7 @@ int sigwait(const unsigned int *set, int *sig);
 
 /* Define if your OpenSSL version supports GOST. */
 #define HAVE_OPENSSL_GOST 1
+#endif
 
 /* Define if your PKCS11 provider supports ECDSA. */
 /* #undef HAVE_PKCS11_ECDSA */

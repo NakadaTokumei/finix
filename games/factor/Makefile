@@ -9,6 +9,7 @@ PRIMES=	${NETBSDSRCDIR}/games/primes
 PROG=	factor
 SRCS=	factor.c pr_tbl.c
 CPPFLAGS+=-I${PRIMES}
+CWARNFLAGS+=	-Wno-deprecated-declarations
 
 .if (${MKCRYPTO} != "no")
 CPPFLAGS+=-DHAVE_OPENSSL

@@ -845,6 +845,8 @@
 ./usr/lib/libcrypt.so.1                                 minix-base
 ./usr/lib/libcrypt.so.1.0                               minix-base
 ./usr/lib/libcrypto.a                                   minix-base      crypto
+./usr/lib/libcrypto.so.15                               minix-base
+./usr/lib/libcrypto.so.15.0                             minix-base
 ./usr/lib/libcrypto.so.8.1                              minix-base      crypto,obsolete
 ./usr/lib/libcrypto.so.8.4                              minix-base      crypto
 ./usr/lib/libcrypto.so.8                                minix-base      crypto
@@ -854,6 +856,8 @@
 ./usr/lib/libcurses.so.9                                minix-base
 ./usr/lib/libcurses.so.9.1                              minix-base
 ./usr/lib/libdes.a                                      minix-base      crypto
+./usr/lib/libdes.so.15                                  minix-base
+./usr/lib/libdes.so.15.0                                minix-base
 ./usr/lib/libdes.so.8.1                                 minix-base      crypto,obsolete
 ./usr/lib/libdes.so.8.2                                 minix-base      crypto
 ./usr/lib/libdes.so.8                                   minix-base      crypto
@@ -875,9 +879,13 @@
 ./usr/lib/libevent.so                                   minix-base
 ./usr/lib/libevent.so.4                                 minix-base
 ./usr/lib/libevent.so.4.0                               minix-base
+./usr/lib/libevent.so.5                                 minix-base
+./usr/lib/libevent.so.5.0                               minix-base
 ./usr/lib/libevent_openssl.a                            minix-base      crypto
 ./usr/lib/libevent_openssl.so.4.0                       minix-base      crypto
 ./usr/lib/libevent_openssl.so.4                         minix-base      crypto
+./usr/lib/libevent_openssl.so.5                         minix-base
+./usr/lib/libevent_openssl.so.5.0                       minix-base
 ./usr/lib/libevent_openssl.so                           minix-base      crypto
 ./usr/lib/libevent_openssl_pic.a                        minix-base      crypto
 ./usr/lib/libexecinfo.so                                minix-base
@@ -890,6 +898,8 @@
 ./usr/lib/libfetch.so                                   minix-base
 ./usr/lib/libfetch.so.3                                 minix-base
 ./usr/lib/libfetch.so.3.0                               minix-base
+./usr/lib/libfetch.so.4                                 minix-base
+./usr/lib/libfetch.so.4.0                               minix-base
 ./usr/lib/libform.so                                    minix-base
 ./usr/lib/libform.so.8                                  minix-base
 ./usr/lib/libform.so.8.0                                minix-base
@@ -968,6 +978,8 @@
 ./usr/lib/libnetpgp.a                                   minix-base      crypto
 ./usr/lib/libnetpgp.so.3.0                              minix-base      crypto
 ./usr/lib/libnetpgp.so.3                                minix-base      crypto
+./usr/lib/libnetpgp.so.4                                minix-base
+./usr/lib/libnetpgp.so.4.0                              minix-base
 ./usr/lib/libnetpgp.so                                  minix-base      crypto
 ./usr/lib/libnetpgp_pic.a                               minix-base      crypto
 ./usr/lib/libnetpgpverify.a                             minix-base      crypto
@@ -1007,6 +1019,8 @@
 ./usr/lib/libsaslc.a                                    minix-base      crypto
 ./usr/lib/libsaslc.so.0.0                               minix-base      crypto
 ./usr/lib/libsaslc.so.0                                 minix-base      crypto
+./usr/lib/libsaslc.so.1                                 minix-base
+./usr/lib/libsaslc.so.1.0                               minix-base
 ./usr/lib/libsaslc.so                                   minix-base      crypto
 ./usr/lib/libsaslc_pic.a                                minix-base      crypto
 ./usr/lib/libsqlite3.so                                 minix-base
@@ -1018,6 +1032,8 @@
 ./usr/lib/libssl.so.10.1                                minix-base      crypto,obsolete
 ./usr/lib/libssl.so.10.5                                minix-base      crypto
 ./usr/lib/libssl.so.10                                  minix-base      crypto
+./usr/lib/libssl.so.15                                  minix-base
+./usr/lib/libssl.so.15.0                                minix-base
 ./usr/lib/libssl.so                                     minix-base      crypto
 ./usr/lib/libssl_pic.a                                  minix-base      crypto
 ./usr/lib/libstdc++.so.6.1                              minix-base      libstdcxx,obsolete
@@ -1058,6 +1074,14 @@
 ./usr/lib/lua/5.3/sqlite.so                             minix-base
 ./usr/lib/lua/5.3/syslog.so                             minix-base
 ./usr/lib/minlib.pc                                     minix-base      obsolete
+./usr/lib/openssl                                       minix-base
+./usr/lib/openssl/engines                               minix-base
+./usr/lib/openssl/engines/dasync.so                     minix-base
+./usr/lib/openssl/engines/loader_attic.so               minix-base
+./usr/lib/openssl/engines/ossltest.so                   minix-base
+./usr/lib/openssl/engines/padlock.so                    minix-base
+./usr/lib/openssl/modules                               minix-base
+./usr/lib/openssl/modules/legacy.so                     minix-base
 ./usr/lib/pkgconfig                                     minix-base
 ./usr/lib/pkgconfig/atf-c++.pc                          minix-base      atf
 ./usr/lib/pkgconfig/atf-c.pc                            minix-base      atf
@@ -3985,6 +4009,77 @@
 ./usr/spool/lpd                                         minix-base
 ./usr/src                                               minix-base
 ./usr/src/src.tar.gz                                    minix-base      src
+./usr/tests/crypto/libcrypto/evpciph_aes_ccm_cavs.txt   minix-base
+./usr/tests/crypto/libcrypto/evpciph_aes_common.txt     minix-base
+./usr/tests/crypto/libcrypto/evpciph_aes_cts.txt        minix-base
+./usr/tests/crypto/libcrypto/evpciph_aes_ocb.txt        minix-base
+./usr/tests/crypto/libcrypto/evpciph_aes_siv.txt        minix-base
+./usr/tests/crypto/libcrypto/evpciph_aes_stitched.txt   minix-base
+./usr/tests/crypto/libcrypto/evpciph_aes_wrap.txt       minix-base
+./usr/tests/crypto/libcrypto/evpciph_aria.txt           minix-base
+./usr/tests/crypto/libcrypto/evpciph_bf.txt             minix-base
+./usr/tests/crypto/libcrypto/evpciph_camellia.txt       minix-base
+./usr/tests/crypto/libcrypto/evpciph_camellia_cts.txt   minix-base
+./usr/tests/crypto/libcrypto/evpciph_cast5.txt          minix-base
+./usr/tests/crypto/libcrypto/evpciph_chacha.txt         minix-base
+./usr/tests/crypto/libcrypto/evpciph_des.txt            minix-base
+./usr/tests/crypto/libcrypto/evpciph_des3_common.txt    minix-base
+./usr/tests/crypto/libcrypto/evpciph_idea.txt           minix-base
+./usr/tests/crypto/libcrypto/evpciph_rc2.txt            minix-base
+./usr/tests/crypto/libcrypto/evpciph_rc4.txt            minix-base
+./usr/tests/crypto/libcrypto/evpciph_rc4_stitched.txt   minix-base
+./usr/tests/crypto/libcrypto/evpciph_rc5.txt            minix-base
+./usr/tests/crypto/libcrypto/evpciph_seed.txt           minix-base
+./usr/tests/crypto/libcrypto/evpciph_sm4.txt            minix-base
+./usr/tests/crypto/libcrypto/evpencod.txt               minix-base
+./usr/tests/crypto/libcrypto/evpkdf_hkdf.txt            minix-base
+./usr/tests/crypto/libcrypto/evpkdf_krb5.txt            minix-base
+./usr/tests/crypto/libcrypto/evpkdf_pbkdf1.txt          minix-base
+./usr/tests/crypto/libcrypto/evpkdf_pbkdf2.txt          minix-base
+./usr/tests/crypto/libcrypto/evpkdf_scrypt.txt          minix-base
+./usr/tests/crypto/libcrypto/evpkdf_ss.txt              minix-base
+./usr/tests/crypto/libcrypto/evpkdf_ssh.txt             minix-base
+./usr/tests/crypto/libcrypto/evpkdf_tls11_prf.txt       minix-base
+./usr/tests/crypto/libcrypto/evpkdf_tls12_prf.txt       minix-base
+./usr/tests/crypto/libcrypto/evpkdf_tls13_kdf.txt       minix-base
+./usr/tests/crypto/libcrypto/evpkdf_x942.txt            minix-base
+./usr/tests/crypto/libcrypto/evpkdf_x942_des.txt        minix-base
+./usr/tests/crypto/libcrypto/evpkdf_x963.txt            minix-base
+./usr/tests/crypto/libcrypto/evpmac_blake.txt           minix-base
+./usr/tests/crypto/libcrypto/evpmac_cmac_des.txt        minix-base
+./usr/tests/crypto/libcrypto/evpmac_common.txt          minix-base
+./usr/tests/crypto/libcrypto/evpmac_poly1305.txt        minix-base
+./usr/tests/crypto/libcrypto/evpmac_siphash.txt         minix-base
+./usr/tests/crypto/libcrypto/evpmac_sm3.txt             minix-base
+./usr/tests/crypto/libcrypto/evpmd_blake.txt            minix-base
+./usr/tests/crypto/libcrypto/evpmd_md.txt               minix-base
+./usr/tests/crypto/libcrypto/evpmd_mdc2.txt             minix-base
+./usr/tests/crypto/libcrypto/evpmd_ripemd.txt           minix-base
+./usr/tests/crypto/libcrypto/evpmd_sha.txt              minix-base
+./usr/tests/crypto/libcrypto/evpmd_sm3.txt              minix-base
+./usr/tests/crypto/libcrypto/evpmd_whirlpool.txt        minix-base
+./usr/tests/crypto/libcrypto/evppbe_pbkdf2.txt          minix-base
+./usr/tests/crypto/libcrypto/evppbe_pkcs12.txt          minix-base
+./usr/tests/crypto/libcrypto/evppbe_scrypt.txt          minix-base
+./usr/tests/crypto/libcrypto/evppkey_brainpool.txt      minix-base
+./usr/tests/crypto/libcrypto/evppkey_dh.txt             minix-base
+./usr/tests/crypto/libcrypto/evppkey_dsa.txt            minix-base
+./usr/tests/crypto/libcrypto/evppkey_ecc.txt            minix-base
+./usr/tests/crypto/libcrypto/evppkey_ecdh.txt           minix-base
+./usr/tests/crypto/libcrypto/evppkey_ecdsa.txt          minix-base
+./usr/tests/crypto/libcrypto/evppkey_ecx.txt            minix-base
+./usr/tests/crypto/libcrypto/evppkey_ffdhe.txt          minix-base
+./usr/tests/crypto/libcrypto/evppkey_kas.txt            minix-base
+./usr/tests/crypto/libcrypto/evppkey_kdf_hkdf.txt       minix-base
+./usr/tests/crypto/libcrypto/evppkey_kdf_scrypt.txt     minix-base
+./usr/tests/crypto/libcrypto/evppkey_kdf_tls1_prf.txt   minix-base
+./usr/tests/crypto/libcrypto/evppkey_mismatch.txt       minix-base
+./usr/tests/crypto/libcrypto/evppkey_rsa.txt            minix-base
+./usr/tests/crypto/libcrypto/evppkey_rsa_common.txt     minix-base
+./usr/tests/crypto/libcrypto/evppkey_sm2.txt            minix-base
+./usr/tests/crypto/libcrypto/evprand.txt                minix-base
+./usr/tests/crypto/libcrypto/h_rc5test                  minix-base
+./usr/tests/crypto/libcrypto/t_sha512trunc              minix-base
 ./usr/tmp                                               minix-base
 ./usr/var                                               minix-base
 ./usr/var/db                                            minix-base

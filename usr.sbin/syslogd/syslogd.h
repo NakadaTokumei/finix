@@ -1,4 +1,4 @@
-/*	$NetBSD: syslogd.h,v 1.7 2015/09/08 18:33:12 plunky Exp $	*/
+/*	$NetBSD: syslogd.h,v 1.9.2.1 2026/07/07 14:49:16 sborrill Exp $	*/
 
 /*-
  * Copyright (c) 2008 The NetBSD Foundation, Inc.
@@ -45,7 +45,6 @@
 
 #include <sys/cdefs.h>
 #define MAXLINE		1024		/* maximum line length */
-#define MAXSVLINE	120		/* maximum saved line length */
 #define DEFUPRI		(LOG_USER|LOG_NOTICE)
 #define DEFSPRI		(LOG_KERN|LOG_NOTICE)
 #define TIMERINTVL	30		/* interval for checking flush, mark */
@@ -168,7 +167,7 @@ void dbprintf(const char *, const char *, size_t, const char *, ...)
 	if (event_add(x, NULL) == -1) {					\
 		DPRINTF(D_EVENT, "Failure in event_add()\n");		\
 	}								\
-} while (/*CONSTCOND*/0)
+} while (0)
 #define RETRYEVENT_ADD(x) do {						\
 	struct timeval _tv;						\
 	_tv.tv_sec = 0;							\
@@ -177,13 +176,13 @@ void dbprintf(const char *, const char *, size_t, const char *, ...)
 	if (event_add(x, &_tv) == -1) {					\
 		DPRINTF(D_EVENT, "Failure in event_add()\n");		\
 	}								\
-} while (/*CONSTCOND*/0)
+} while (0)
 #define DEL_EVENT(x) do {						\
 	DPRINTF(D_MEM2, "DEL_EVENT(%s@%p)\n", #x, x);			\
 	if ((x) && (event_del(x) == -1)) {				\
 		DPRINTF(D_EVENT, "Failure in event_del()\n");		\
 	}								\
-} while (/*CONSTCOND*/0)
+} while (0)
 
 /* safe calls to free() */
 #define FREEPTR(x)	if (x) {					\
@@ -197,14 +196,15 @@ void dbprintf(const char *, const char *, size_t, const char *, ...)
 		SSL_CTX_free(x); x = NULL; }
 
 /* reference counting macros for buffers */
-#define NEWREF(x) ((x) ? (DPRINTF(D_BUFFER, "inc refcount of " #x \
-			" @ %p: %zu --> %zu\n", (x), (x)->refcount, \
-			(x)->refcount + 1), (x)->refcount++, (x))\
-		       : (DPRINTF(D_BUFFER, "inc refcount of NULL!\n"), NULL))
-#define DELREF(x) /*LINTED null effect*/(void)((x) ? (DPRINTF(D_BUFFER, "dec refcount of " #x \
-			" @ %p: %zu --> %zu\n", (x), (x)->refcount, \
-			(x)->refcount - 1), buf_msg_free(x), NULL) \
-		       : (DPRINTF(D_BUFFER, "dec refcount of NULL!\n"), NULL))
+#define NEWREF(x) ((x) ? (DPRINTF(D_BUFFER, "inc refcount of " #x	\
+			" @ %p: %zu --> %zu\n", (x), (x)->refcount,	\
+			(x)->refcount + 1), (x)->refcount++, (x))	\
+			: (DPRINTF(D_BUFFER, "inc refcount of NULL!\n"), NULL))
+#define DELREF(x) /*LINTED null effect*/				\
+			(void)((x) ? (DPRINTF(D_BUFFER, "dec refcount of " #x \
+			" @ %p: %zu --> %zu\n", (x), (x)->refcount,	\
+			(x)->refcount - 1), buf_msg_free(x), NULL)	\
+			: (DPRINTF(D_BUFFER, "dec refcount of NULL!\n"), NULL))
 
 /* assumption:
  * - malloc()/calloc() only fails if not enough memory available
@@ -213,20 +213,20 @@ void dbprintf(const char *, const char *, size_t, const char *, ...)
  *   and can be freed if necessary
  */
 #define MALLOC(ptr, size) do {						\
-	while(!(ptr = malloc(size))) {					\
+	while (!(ptr = malloc(size))) {					\
 		DPRINTF(D_MEM, "Unable to allocate memory");		\
 		message_allqueues_purge();				\
 	}								\
 	DPRINTF(D_MEM2, "MALLOC(%s@%p, %zu)\n", #ptr, ptr, size);	\
-} while (/*CONSTCOND*/0)
+} while (0)
 
 #define CALLOC(ptr, size) do {						\
-	while(!(ptr = calloc(1, size))) {				\
+	while (!(ptr = calloc(1, size))) {				\
 		DPRINTF(D_MEM, "Unable to allocate memory");		\
 		message_allqueues_purge();				\
 	}								\
 	DPRINTF(D_MEM2, "CALLOC(%s@%p, %zu)\n", #ptr, ptr, size);	\
-} while (/*CONSTCOND*/0)
+} while (0)
 
 /* define strlen(NULL) to be 0 */
 #define SAFEstrlen(x) ((x) ? strlen(x) : 0)
@@ -237,19 +237,19 @@ void dbprintf(const char *, const char *, size_t, const char *, ...)
 	sigaddset(&newmask, SIGHUP);					\
 	sigaddset(&newmask, SIGALRM);					\
 	sigprocmask(SIG_BLOCK, &newmask, &omask);			\
-} while (/*CONSTCOND*/0)
+} while (0)
 
 #define RESTORE_SIGNALS(omask) sigprocmask(SIG_SETMASK, &omask, NULL)
 
 /* small optimization to call send_queue() only if queue has elements */
 #define SEND_QUEUE(f) do {						\
 	if ((f)->f_qelements)						\
-		send_queue(0, 0, f);	      				\
-} while (/*CONSTCOND*/0)
+		send_queue(0, 0, f);					\
+} while (0)
 
 #define MAXUNAMES		20	/* maximum number of user names */
-#define BSD_TIMESTAMPLEN	14+1
-#define MAX_TIMESTAMPLEN	31+1
+#define BSD_TIMESTAMPLEN	(14+1)
+#define MAX_TIMESTAMPLEN	(31+1)
 
 /* maximum field lengths in syslog-protocol */
 #define PRI_MAX	      5
@@ -368,7 +368,7 @@ struct filed {
 	struct signature_group_t *f_sg;	     /* one signature group */
 #endif /* !DISABLE_SIGN */
 	struct buf_queue_head f_qhead;	     /* undelivered msgs queue */
-	size_t	      	      f_qelements;   /* elements in queue */
+	size_t		      f_qelements;   /* elements in queue */
 	size_t		      f_qsize;	     /* size of queue in bytes */
 	struct buf_msg	     *f_prevmsg;     /* last message logged */
 	struct event	     *f_sq_event;    /* timer for send_queue() */

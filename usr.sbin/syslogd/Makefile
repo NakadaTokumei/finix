@@ -1,4 +1,4 @@
-#	$NetBSD: Makefile,v 1.24 2012/06/06 00:33:45 christos Exp $
+#	$NetBSD: Makefile,v 1.31.6.1 2023/08/11 13:43:43 martin Exp $
 #	from: @(#)Makefile	8.1 (Berkeley) 6/6/93
 .include <bsd.own.mk>
 
@@ -24,13 +24,17 @@ CPPFLAGS+=-DINET6
 .endif
 
 CPPFLAGS+=-DLIBWRAP
-LDADD+=	-lwrap
+.if ${HAVE_OPENSSL} < 11
+CPPFLAGS+=-DOPENSSL_API_COMPAT=0x10100000L
+.endif
+LDADD+=	-lwrap 
 DPADD+=	${LIBWRAP}
 
-.if ${MKCRYPTO} != "no"
 LDADD+=	-lssl -lcrypto
-.else
-CPPFLAGS+=-DDISABLE_TLS -DDISABLE_SIGN
-.endif
+
+# Overflow that appears impossible
+COPTS.syslogd.c+=        ${GCC_NO_FORMAT_TRUNCATION} ${GCC_NO_STRINGOP_TRUNCATION}
+COPTS.tls.c+= -Wno-error=deprecated-declarations
+COPTS.sign.c+= -Wno-error=deprecated-declarations
 
 .include <bsd.prog.mk>

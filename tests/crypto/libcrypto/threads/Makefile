@@ -1,8 +1,9 @@
-# $NetBSD: Makefile,v 1.2 2009/02/14 05:07:54 cube Exp $
+# $NetBSD: Makefile,v 1.5.14.2 2026/09/11 16:22:32 martin Exp $
 
+.include <bsd.own.mk>
+PROGDPLIBSSTATIC=yes
 HELPER_NAME=	threadstest
 HELPER_DIR=	threads
-HELPER_SRCS=	mttest.c
 
 CPPFLAGS+=	-DPTHREADS
 CFLAGS+=	-pthread
@@ -15,7 +16,18 @@ FILES=			server.pem
 FILESNAME_server.pem=	d_server.pem
 FILES+=			client.pem
 FILESNAME_client.pem=	d_client.pem
+.if ${HAVE_OPENSSL} > 11
+FILES+=rsakey.pem
+FILES+=default.cnf
+.endif
+
+FILES+=8489a545.0
+FILESDIR_8489a545.0=	${TESTSDIR}/store
+
+HELPER_SRCS=	${${HAVE_OPENSSL} == 10 :? mttest.c : threadstest.c}
 
 .include <bsd.init.mk>
 
 .PATH:		${OPENSSLSRC}/apps
+.PATH:		${OPENSSLSRC}/test/recipes/90-test_threads_data
+.PATH:		${OPENSSLSRC}/test/recipes/90-test_threads_data/store

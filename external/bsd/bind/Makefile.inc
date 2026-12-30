@@ -13,7 +13,7 @@ CWARNFLAGS.clang+=	-Wno-unused-value -Wno-parentheses
 
 .include <bsd.own.mk>
 
-.if ${MKCRYPTO} == "no"
+.if ${MKCRYPTO} == "no" || defined(__MINIX)
 NAMED_USE_OPENSSL?=no
 .else
 NAMED_USE_OPENSSL?=yes

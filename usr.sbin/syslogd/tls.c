@@ -1,11 +1,11 @@
-/*	$NetBSD: tls.c,v 1.11 2013/05/27 23:15:51 christos Exp $	*/
+/*	$NetBSD: tls.c,v 1.21.2.2 2026/07/07 14:49:16 sborrill Exp $	*/
 
 /*-
  * Copyright (c) 2008 The NetBSD Foundation, Inc.
  * All rights reserved.
  *
  * This code is derived from software contributed to The NetBSD Foundation
- * by Martin Schütte.
+ * by Martin Schï¿½tte.
  *
  * Redistribution and use in source and binary forms, with or without
  * modification, are permitted provided that the following conditions
@@ -41,13 +41,14 @@
  * implements the TLS init and handshake callbacks with all required
  * checks from http://tools.ietf.org/html/draft-ietf-syslog-transport-tls-13
  *
- * Martin Schütte
+ * Martin Schï¿½tte
  */
 
 #include <sys/cdefs.h>
-__RCSID("$NetBSD: tls.c,v 1.11 2013/05/27 23:15:51 christos Exp $");
+__RCSID("$NetBSD: tls.c,v 1.21.2.2 2026/07/07 14:49:16 sborrill Exp $");
 
 #ifndef DISABLE_TLS
+#include <sys/stat.h>
 #include "syslogd.h"
 #include "tls.h"
 #include <netinet/in.h>
@@ -85,9 +86,6 @@ static const char *TLS_CONN_STATES[] = {
 
 DH *get_dh1024(void);
 /* DH parameter precomputed with "openssl dhparam -C -2 1024" */
-#ifndef HEADER_DH_H
-#include <openssl/dh.h>
-#endif
 DH *
 get_dh1024(void)
 {
@@ -105,25 +103,29 @@ get_dh1024(void)
 		0x88,0xEC,0xA6,0xBA,0x9F,0x4F,0x85,0x43 };
 	static const unsigned char dh1024_g[]={ 0x02 };
 	DH *dh;
+	BIGNUM *p, *g;
 
-	if ((dh=DH_new()) == NULL)
+	if ((dh = DH_new()) == NULL)
 		return NULL;
-	dh->p = BN_bin2bn(dh1024_p, sizeof(dh1024_p), NULL);
-	dh->g = BN_bin2bn(dh1024_g, sizeof(dh1024_g), NULL);
-	if ((dh->p == NULL) || (dh->g == NULL)) {
-		DH_free(dh);
-		return NULL;
-	}
+	p = BN_bin2bn(dh1024_p, sizeof(dh1024_p), NULL);
+	g = BN_bin2bn(dh1024_g, sizeof(dh1024_g), NULL);
+	if (p == NULL || g == NULL)
+		goto out;
+	if (!DH_set0_pqg(dh, p, NULL, g))
+		goto out;
 	return dh;
+out:
+	DH_free(dh);
+	return NULL;
 }
 
 #define ST_CHANGE(x, y) do {					\
-	if ((x) != (y)) { 					\
+	if ((x) != (y)) {					\
 		DPRINTF(D_TLS, "Change state: %s --> %s\n",	\
 		    TLS_CONN_STATES[x], TLS_CONN_STATES[y]);	\
 		(x) = (y);					\
 	}							\
-} while (/*CONSTCOND*/0)
+} while (0)
 
 static unsigned
 getVerifySetting(const char *x509verifystring)
@@ -141,7 +143,7 @@ getVerifySetting(const char *x509verifystring)
 /*
  * init OpenSSL lib and one context.
  * returns NULL if global context already exists.
- * returns a status message on successfull init (to be free()d by caller).
+ * returns a status message on successful init (to be free()d by caller).
  * calls die() on serious error.
  */
 char*
@@ -302,8 +304,10 @@ init_global_TLS_CTX(void)
 	    "Use certificate from file \"%s\" with CN \"%s\" "
 	    "and fingerprint \"%s\"", SSLeay_version(SSLEAY_VERSION),
 	    certfilename, cn, fp);
-	free(cn);
-	free(fp);
+	FREEPTR(cn);
+	FREEPTR(fp);
+	if (cert)
+		X509_free(cert);
 
 	tls_opt.global_TLS_CTX = ctx;
 	return strdup(statusmsg);
@@ -336,7 +340,7 @@ get_fingerprint(const X509 *cert, char **returnstring, const char *alg_name)
 	 *
 	 * Intended behaviour is to prefer the IANA names,
 	 * but allow the user to use OpenSSL names as well
-	 * (e.g. for "RIPEMD160" wich has no IANA name)
+	 * (e.g. for "RIPEMD160" which has no IANA name)
 	 */
 	static const struct hash_alg_namemap {
 		const char *iana;
@@ -436,14 +440,14 @@ bool
 match_hostnames(X509 *cert, const char *hostname, const char *subject)
 {
 	int i, len, num;
-	char *buf;
 	unsigned char *ubuf;
 	GENERAL_NAMES *gennames;
 	GENERAL_NAME *gn;
 	X509_NAME *x509name;
 	X509_NAME_ENTRY *entry;
-	ASN1_OCTET_STRING *asn1_ip, *asn1_cn_ip;
+	ASN1_OCTET_STRING *asn1_ip = NULL, *asn1_cn_ip = NULL;
 	int crit, idx;
+	bool match = false;
 
 	DPRINTF((D_TLS|D_CALL), "match_hostnames(%p, \"%s\", \"%s\")\n",
 	    cert, hostname, subject);
@@ -467,19 +471,24 @@ match_hostnames(X509 *cert, const char *hostname, const char *subject)
 				gn = sk_GENERAL_NAME_value(gennames, i);
 				if (gn->type == GEN_IPADD
 				    && !ASN1_OCTET_STRING_cmp(asn1_ip,
-					gn->d.iPAddress))
-					return true;
+					gn->d.iPAddress)) {
+					match = true;
+					goto matched;
+				}
 			}
 		}
 		/* second loop: check DNS names */
 		for (i = 0; i < num; ++i) {
 			gn = sk_GENERAL_NAME_value(gennames, i);
 			if (gn->type == GEN_DNS) {
-				buf = (char *)ASN1_STRING_data(gn->d.ia5);
+				const char *str = (const char *)
+				    ASN1_STRING_get0_data(gn->d.ia5);
 				len = ASN1_STRING_length(gn->d.ia5);
-				if (!strncasecmp(subject, buf, len)
-				    || !strncasecmp(hostname, buf, len))
-					return true;
+				if (!strncasecmp(subject, str, len)
+				    || !strncasecmp(hostname, str, len)) {
+					match = true;
+					goto matched;
+				}
 			}
 		}
 	}
@@ -500,7 +509,8 @@ match_hostnames(X509 *cert, const char *hostname, const char *subject)
 			    || (hostname && !strncasecmp(hostname,
 			    (const char*)ubuf, len))) {
 				OPENSSL_free(ubuf);
-				return true;
+				match = true;
+				goto matched;
 			}
 			OPENSSL_free(ubuf);
 			/* IP -- convert to ASN1_OCTET_STRING and compare then
@@ -509,12 +519,16 @@ match_hostnames(X509 *cert, const char *hostname, const char *subject)
 			    && subject
 			    && (asn1_cn_ip = a2i_IPADDRESS(subject))
 			    && !ASN1_OCTET_STRING_cmp(asn1_ip, asn1_cn_ip)) {
-				return true;
+				match = true;
+				goto matched;
 			}
 		}
 		i = X509_NAME_get_index_by_NID(x509name, NID_commonName, i);
 	}
-	return false;
+matched:
+	ASN1_OCTET_STRING_free(asn1_ip);
+	ASN1_OCTET_STRING_free(asn1_cn_ip);
+	return match;
 }
 
 /*
@@ -547,11 +561,11 @@ match_fingerprint(const X509 *cert, const char *fingerprint)
 	}
 	if (strncmp(certfingerprint, fingerprint, strlen(certfingerprint))) {
 		DPRINTF(D_TLS, "fail: fingerprints do not match\n");
-		free(certfingerprint);
+		FREEPTR(certfingerprint);
 		return false;
 	}
 	DPRINTF(D_TLS, "accepted: fingerprints match\n");
-	free(certfingerprint);
+	FREEPTR(certfingerprint);
 	return true;
 }
 
@@ -561,8 +575,8 @@ match_fingerprint(const X509 *cert, const char *fingerprint)
 bool
 match_certfile(const X509 *cert1, const char *certfilename)
 {
-	X509 *cert2;
-	char *fp1, *fp2;
+	X509 *cert2 = NULL;
+	char *fp1 = NULL, *fp2 = NULL;
 	bool rc = false;
 	errno = 0;
 
@@ -571,11 +585,13 @@ match_certfile(const X509 *cert1, const char *certfilename)
 	    && get_fingerprint(cert2, &fp2, NULL)) {
 		if (!strcmp(fp1, fp2))
 			rc = true;
-		FREEPTR(fp1);
-		FREEPTR(fp2);
 	 }
 	DPRINTF((D_TLS|D_CALL), "match_certfile(cert@%p, file \"%s\") "
 	    "returns %d\n", cert1, certfilename, rc);
+	FREEPTR(fp1);
+	FREEPTR(fp2);
+	if (cert2)
+		X509_free(cert2);
 	return rc;
 }
 
@@ -704,8 +720,10 @@ check_peer_cert(int preverify_ok, X509_STORE_CTX *ctx)
 		    X509_verify_cert_error_string(cur_err),
 		    cur_depth, cur_subjectline);
 		if (cur_err == X509_V_ERR_UNABLE_TO_GET_ISSUER_CERT) {
+			X509 *current_cert =
+			    X509_STORE_CTX_get_current_cert(ctx);
 			X509_NAME_oneline(
-			    X509_get_issuer_name(ctx->current_cert),
+			    X509_get_issuer_name(current_cert),
 			    cur_issuerline, sizeof(cur_issuerline));
 			DPRINTF(D_TLS, "openssl verify error:missing "
 			    "cert for issuer=%s\n", cur_issuerline);
@@ -819,7 +837,7 @@ socksetup_tls(const int af, const char *bindhostname, const char *port)
 	const int on = 1;
 	struct socketEvent *s, *socks;
 
-	if(!tls_opt.server
+	if (!tls_opt.server
 	|| !tls_opt.global_TLS_CTX)
 		return NULL;
 
@@ -890,8 +908,8 @@ socksetup_tls(const int af, const char *bindhostname, const char *port)
 	}
 
 	if (socks->fd == 0) {
-		free (socks);
-		if(Debug)
+		FREEPTR(socks);
+		if (Debug)
 			return NULL;
 		else
 			die(0, 0, NULL);
@@ -983,7 +1001,7 @@ tls_connect(struct tls_conn_settings *conn_info)
 	DPRINTF((D_TLS|D_CALL), "tls_connect(conn_info@%p)\n", conn_info);
 	assert(conn_info->state == ST_NONE);
 
-	if(!tls_opt.global_TLS_CTX)
+	if (!tls_opt.global_TLS_CTX)
 		return false;
 
 	memset(&hints, 0, sizeof(hints));
@@ -1044,7 +1062,7 @@ tls_connect(struct tls_conn_settings *conn_info)
 			ERR_error_string_n(rc, buf, sizeof(buf));
 			DPRINTF(D_TLS, "Found SSL error in queue: %s\n", buf);
 		}
-		errno = 0;  /* reset to be sure we get the right one later on */
+		errno = 0; /* reset to be sure we get the right one later on */
 
 		if ((fcntl(sock, F_SETFL, O_NONBLOCK)) == -1) {
 			DPRINTF(D_NET, "Unable to fcntl(sock, O_NONBLOCK): "
@@ -1145,8 +1163,8 @@ parse_tls_destination(const char *p, struct filed *f, size_t linenum)
 	 || !(f->f_un.f_tls.tls_conn->event = allocev())
 	 || !(f->f_un.f_tls.tls_conn->retryevent = allocev())) {
 		if (f->f_un.f_tls.tls_conn)
-			free(f->f_un.f_tls.tls_conn->event);
-		free(f->f_un.f_tls.tls_conn);
+			FREEPTR(f->f_un.f_tls.tls_conn->event);
+		FREEPTR(f->f_un.f_tls.tls_conn);
 		logerror("Couldn't allocate memory for TLS config");
 		return false;
 	}
@@ -1416,8 +1434,8 @@ dispatch_socket_accept(int fd, short event, void *ev)
 	    || !(conn_info->event = allocev())
 	    || !(conn_info->retryevent = allocev())) {
 		if (conn_info)
-			free(conn_info->event);
-		free(conn_info);
+			FREEPTR(conn_info->event);
+		FREEPTR(conn_info);
 		SSL_free(ssl);
 		close(newsock);
 		logerror("Unable to allocate memory to accept incoming "
@@ -1450,7 +1468,7 @@ dispatch_socket_accept(int fd, short event, void *ev)
  *
  * I do not know if libevent can tell us the difference
  * between available data and an EOF. But it does not matter
- * because there should not be any incoming data.
+ * because there should not be any incoming data beside metadata.
  * So we close the connection either because the peer closed its
  * side or because the peer broke the protocol by sending us stuff  ;-)
  */
@@ -1460,11 +1478,26 @@ dispatch_tls_eof(int fd, short event, void *arg)
 	struct tls_conn_settings *conn_info = (struct tls_conn_settings *) arg;
 	sigset_t newmask, omask;
 	struct timeval tv;
+	int rc;
+	char buf[1];
 
 	BLOCK_SIGNALS(omask, newmask);
 	DPRINTF((D_TLS|D_EVENT|D_CALL), "dispatch_eof_tls(%d, %d, %p)\n",
 	    fd, event, arg);
 	assert(conn_info->state == ST_TLS_EST);
+
+	/* First check for incoming metadata. */
+	ST_CHANGE(conn_info->state, ST_READING);
+	rc = SSL_read(conn_info->sslptr, buf, sizeof(buf));
+	ST_CHANGE(conn_info->state, ST_TLS_EST);
+	if (rc <= 0 && tls_examine_error("SSL_read()", conn_info->sslptr,
+	    conn_info, rc) == TLS_RETRY_READ) {
+		/* Connection is still alive, rearm and return. */
+		EVENT_ADD(conn_info->event);
+		RESTORE_SIGNALS(omask);
+		return;
+	}
+
 	ST_CHANGE(conn_info->state, ST_EOF);
 	DEL_EVENT(conn_info->event);
 
@@ -1542,7 +1575,7 @@ dispatch_tls_read(int fd_lib, short event, void *arg)
 		free_tls_conn(c->tls_conn);
 		FREEPTR(c->inbuf);
 		SLIST_REMOVE(&TLS_Incoming_Head, c, TLS_Incoming_Conn, entries);
-		free(c);
+		FREEPTR(c);
 	} else
 		ST_CHANGE(c->tls_conn->state, ST_TLS_EST);
 	RESTORE_SIGNALS(omask);
@@ -1594,8 +1627,8 @@ tls_split_messages(struct TLS_Incoming_Conn *c)
 	}
 
 	/* read length prefix, always at start of buffer */
-	while (isdigit((unsigned char)c->inbuf[offset])
-	    && offset < c->read_pos) {
+	while (offset < c->read_pos && isdigit((unsigned char)c->inbuf[offset]))
+	{
 		msglen *= 10;
 		msglen += c->inbuf[offset] - '0';
 		offset++;
@@ -1706,10 +1739,11 @@ tls_send(struct filed *f, char *line, size_t len, struct buf_queue *qentry)
 	    line, (len > DEBUG_LINELENGTH ? "..." : ""),
 	    len, f->f_un.f_tls.tls_conn->sslptr ? "" : "un");
 
-	if(f->f_un.f_tls.tls_conn->state == ST_TLS_EST) {
+	if (f->f_un.f_tls.tls_conn->state == ST_TLS_EST) {
 		/* send now */
 		if (!(smsg = calloc(1, sizeof(*smsg)))) {
 			logerror("Unable to allocate memory, drop message");
+			FREEPTR(line);
 			return false;
 		}
 		smsg->f = f;
@@ -1725,6 +1759,7 @@ tls_send(struct filed *f, char *line, size_t len, struct buf_queue *qentry)
 		/* other socket operation active, send later  */
 		DPRINTF(D_DATA, "connection not ready to send: \"%.*s\"\n",
 		    (int)len, line);
+		FREEPTR(line);
 		return false;
 	}
 }
@@ -2024,7 +2059,7 @@ x509_cert_add_subjectAltName(X509 *cert, X509V3_CTX *ctx)
 	    "DNS:%s", LocalFQDN);
 
 	for (ifa = ifp; ifa; ifa = ifa->ifa_next) {
-		if(!ifa->ifa_addr)
+		if (!ifa->ifa_addr)
 			continue;
 
 		/* only IP4 and IP6 addresses, but filter loopbacks */
@@ -2092,8 +2127,16 @@ mk_x509_cert(X509 **x509p, EVP_PKEY **pkeyp, int bits, int serial, int days)
 		return false;
 	}
 
-	dsa = DSA_generate_parameters(bits, NULL, 0,
-			    NULL, NULL, NULL, NULL);
+	dsa = DSA_new();
+	if (dsa == NULL) {
+		DPRINTF(D_TLS, "DSA_new() failed\n");
+		return false;
+	}
+
+	if (!DSA_generate_parameters_ex(dsa, bits, NULL, 0, NULL, NULL, NULL)) {
+		DPRINTF(D_TLS, "DSA_generate_parameters_ex() failed\n");
+		return false;
+	}
 	if (!DSA_generate_key(dsa)) {
 		DPRINTF(D_TLS, "DSA_generate_key() failed\n");
 		return false;
@@ -2163,7 +2206,7 @@ mk_x509_cert(X509 **x509p, EVP_PKEY **pkeyp, int bits, int serial, int days)
 
 	(void)x509_cert_add_subjectAltName(cert, &ctx);
 
-	if (!X509_sign(cert, pk, EVP_dss1())) {
+	if (!X509_sign(cert, pk, EVP_sha1())) {
 		DPRINTF(D_TLS, "X509_sign() failed\n");
 		return false;
 	}

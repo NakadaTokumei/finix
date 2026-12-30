@@ -1,4 +1,4 @@
-/*	$NetBSD: syslogd.c,v 1.122 2015/09/05 20:19:43 dholland Exp $	*/
+/*	$NetBSD: syslogd.c,v 1.140.2.3 2026/08/17 15:44:49 martin Exp $	*/
 
 /*
  * Copyright (c) 1983, 1988, 1993, 1994
@@ -39,7 +39,7 @@ __COPYRIGHT("@(#) Copyright (c) 1983, 1988, 1993, 1994\
 #if 0
 static char sccsid[] = "@(#)syslogd.c	8.3 (Berkeley) 4/4/94";
 #else
-__RCSID("$NetBSD: syslogd.c,v 1.122 2015/09/05 20:19:43 dholland Exp $");
+__RCSID("$NetBSD: syslogd.c,v 1.140.2.3 2026/08/17 15:44:49 martin Exp $");
 #endif
 #endif /* not lint */
 
@@ -113,6 +113,8 @@ typedef struct deadq_entry {
  */
 #define DQ_TIMO_INIT	2
 
+#define	RCVBUFLEN	16384
+int	buflen = RCVBUFLEN;
 /*
  * Intervals at which we flush out "message repeated" messages,
  * in seconds after previous message is logged.	 After each flush,
@@ -191,6 +193,7 @@ int	SyncKernel = 0;		/* write kernel messages synchronously */
 int	UniquePriority = 0;	/* only log specified priority */
 int	LogFacPri = 0;		/* put facility and priority in log messages: */
 				/* 0=no, 1=numeric, 2=names */
+int	LogOverflow = 1;	/* 0=no, any other value = yes */
 bool	BSDOutputFormat = true;	/* if true emit traditional BSD Syslog lines,
 				 * otherwise new syslog-protocol lines
 				 *
@@ -203,11 +206,13 @@ bool	BSDOutputFormat = true;	/* if true emit traditional BSD Syslog lines,
 				 * configurations (e.g. with SG="0").
 				 */
 char	appname[]   = "syslogd";/* the APPNAME for own messages */
-char   *include_pid = NULL;	/* include PID in own messages */
+char   *include_pid;		/* include PID in own messages */
+char	include_pid_buf[11];
 
 
 /* init and setup */
 void		usage(void) __attribute__((__noreturn__));
+void		set_debug(const char *);
 void		logpath_add(char ***, int *, int *, const char *);
 void		logpath_fileadd(char ***, int *, int *, const char *);
 void		init(int fd, short event, void *ev);  /* SIGHUP kevent dispatch routine */
@@ -272,6 +277,8 @@ static inline void
 #endif /* !DISABLE_TLS */
 static int writev1(int, struct iovec *, size_t);
 
+static void setsockbuf(int, const char *);
+
 /* for make_timestamp() */
 char	timestamp[MAX_TIMESTAMPLEN + 1];
 /*
@@ -279,8 +286,8 @@ char	timestamp[MAX_TIMESTAMPLEN + 1];
  * a global one will do.  But for klog, we use own buffer so that
  * partial line at the end of buffer can be deferred.
  */
-char *linebuf, *klog_linebuf;
-size_t linebufsize, klog_linebufoff;
+static char *linebuf, *klog_linebuf;
+static size_t linebufsize, klog_linebufoff;
 
 static const char *bindhostname = NULL;
 
@@ -312,15 +319,38 @@ main(int argc, char *argv[])
 	/* should we set LC_TIME="C" to ensure correct timestamps&parsing? */
 	(void)setlocale(LC_ALL, "");
 
-	while ((ch = getopt(argc, argv, "b:dnsSf:m:o:p:P:ru:g:t:TUv")) != -1)
-		switch(ch) {
+	while ((ch = getopt(argc, argv, "b:B:d::nsSf:m:o:p:P:ru:g:t:TUvX")) != -1)
+		switch (ch) {
 		case 'b':
 			bindhostname = optarg;
 			break;
+		case 'B':
+			buflen = atoi(optarg);
+			if (buflen < RCVBUFLEN)
+				buflen = RCVBUFLEN;
+			break;
 		case 'd':		/* debug */
-			Debug = D_DEFAULT;
-			/* is there a way to read the integer value
-			 * for Debug as an optional argument? */
+			if (optarg != NULL) {
+				/*
+				 * getopt passes as optarg everything
+				 * after 'd' in -darg, manually accept
+				 * -d=arg too.
+				 */
+				if (optarg[0] == '=')
+					++optarg;
+			} else if (optind < argc) {
+				/*
+				 * :: treats "-d ..." as missing
+				 * optarg, so look ahead manually and
+				 * pick up the next arg if it looks
+				 * like one.
+				 */
+				if (argv[optind][0] != '-') {
+					optarg = argv[optind];
+					++optind;
+				}
+			}
+			set_debug(optarg);
 			break;
 		case 'f':		/* configuration file */
 			ConfFile = optarg;
@@ -385,6 +415,9 @@ main(int argc, char *argv[])
 		case 'v':		/* log facility and priority */
 			if (LogFacPri < 2)
 				LogFacPri++;
+			break;
+		case 'X':
+			LogOverflow = 0;
 			break;
 		default:
 			usage();
@@ -492,6 +525,7 @@ getgroup:
 			logerror("Cannot create `%s'", *pp);
 			die(0, 0, NULL);
 		}
+		setsockbuf(funix[j], *pp);
 		DPRINTF(D_NET, "Listening on unix dgram socket `%s'\n", *pp);
 	}
 
@@ -527,7 +561,7 @@ getgroup:
 #endif
 
 	/*
-	 * All files are open, we can drop privileges and chroot
+	 * All files are open, we can drop privileges and chroot.
 	 */
 	DPRINTF(D_MISC, "Attempt to chroot to `%s'\n", root);
 	if (chroot(root) == -1) {
@@ -548,25 +582,24 @@ getgroup:
 	 * We cannot detach from the terminal before we are sure we won't
 	 * have a fatal error, because error message would not go to the
 	 * terminal and would not be logged because syslogd dies.
-	 * All die() calls are behind us, we can call daemon()
+	 * All die() calls are behind us, we can call daemon().
 	 */
 	if (!Debug) {
 		(void)daemon(0, 0);
 		daemonized = 1;
-		/* tuck my process id away, if i'm not in debug mode */
+		/* Tuck my process id away, if I'm not in debug mode. */
 #ifdef __NetBSD_Version__
 		pidfile(NULL);
 #endif /* __NetBSD_Version__ */
 	}
 
-#define MAX_PID_LEN 5
-	include_pid = malloc(MAX_PID_LEN+1);
-	snprintf(include_pid, MAX_PID_LEN+1, "%d", getpid());
+	include_pid = include_pid_buf;
+	snprintf(include_pid_buf, sizeof(include_pid_buf), "%d", getpid());
 
 	/*
 	 * Create the global kernel event descriptor.
 	 *
-	 * NOTE: We MUST do this after daemon(), bacause the kqueue()
+	 * NOTE: We MUST do this after daemon(), because the kqueue()
 	 * API dictates that kqueue descriptors are not inherited
 	 * across forks (lame!).
 	 */
@@ -621,6 +654,8 @@ getgroup:
 	ev = allocev();
 	signal_set(ev, SIGUSR1, dispatch_force_tls_reconnect, ev);
 	EVENT_ADD(ev);
+	SLIST_INIT(&tls_opt.fprint_head);
+	SLIST_INIT(&tls_opt.cert_head);
 #endif /* !DISABLE_TLS */
 
 	if (fklog >= 0) {
@@ -653,11 +688,30 @@ usage(void)
 {
 
 	(void)fprintf(stderr,
-	    "usage: %s [-dnrSsTUv] [-b bind_address] [-f config_file] [-g group]\n"
+	    "usage: %s [-dnrSsTUvX] [-B buffer_length] [-b bind_address]\n"
+	    "\t[-f config_file] [-g group]\n"
 	    "\t[-m mark_interval] [-P file_list] [-p log_socket\n"
 	    "\t[-p log_socket2 ...]] [-t chroot_dir] [-u user]\n",
 	    getprogname());
 	exit(1);
+}
+
+static void
+setsockbuf(int fd, const char *name)
+{
+	int curbuflen;
+	socklen_t socklen = sizeof(buflen);
+
+	if (getsockopt(fd, SOL_SOCKET, SO_RCVBUF, &curbuflen, &socklen) == -1) {
+		logerror("getsockopt: SO_RCVBUF: `%s'", name);
+		return;
+	}
+	if (curbuflen >= buflen)
+		return;
+	if (setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &buflen, socklen) == -1) {
+		logerror("setsockopt: SO_RCVBUF: `%s'", name);
+		return;
+	}
 }
 
 /*
@@ -683,7 +737,10 @@ dispatch_read_klog(int fd, short event, void *ev)
 	if (rv > 0) {
 		klog_linebuf[klog_linebufoff + rv] = '\0';
 		printsys(klog_linebuf);
-	} else if (rv < 0 && errno != EINTR) {
+	} else if (rv < 0 &&
+	    errno != EINTR &&
+	    (errno != ENOBUFS || LogOverflow))
+	{
 		/*
 		 * /dev/klog has croaked.  Disable the event
 		 * so it won't bother us again.
@@ -727,7 +784,10 @@ dispatch_read_funix(int fd, short event, void *ev)
 	if (rv > 0) {
 		linebuf[rv] = '\0';
 		printline(LocalFQDN, linebuf, 0);
-	} else if (rv < 0 && errno != EINTR) {
+	} else if (rv < 0 &&
+	    errno != EINTR &&
+	    (errno != ENOBUFS || LogOverflow))
+	{
 		logerror("recvfrom() unix `%.*s'",
 			(int)SUN_PATHLEN(&myname), myname.sun_path);
 	}
@@ -762,7 +822,9 @@ dispatch_read_finet(int fd, short event, void *ev)
 	len = sizeof(frominet);
 	rv = recvfrom(fd, linebuf, linebufsize-1, 0,
 	    (struct sockaddr *)&frominet, &len);
-	if (rv == 0 || (rv < 0 && errno == EINTR))
+	if (rv == 0 ||
+	    (rv < 0 && (errno == EINTR ||
+			(errno == ENOBUFS && LogOverflow == 0))))
 		return;
 	else if (rv < 0) {
 		logerror("recvfrom inet");
@@ -969,7 +1031,7 @@ check_sd(char* p)
 	if (*q == '-' && (*(q+1) == ' ' || *(q+1) == '\0'))
 		return 1;
 
-	for(;;) { /* SD-ELEMENT */
+	for (;;) { /* SD-ELEMENT */
 		if (*q++ != '[') return 0;
 		/* SD-ID */
 		if (!sdname(*q)) return 0;
@@ -977,7 +1039,7 @@ check_sd(char* p)
 			*q = FORCE2ASCII(*q);
 			q++;
 		}
-		for(;;) { /* SD-PARAM */
+		for (;;) { /* SD-PARAM */
 			if (*q == ']') {
 				q++;
 				if (*q == ' ' || *q == '\0') return q - p;
@@ -994,7 +1056,7 @@ check_sd(char* p)
 			if (*q++ != '=') return 0;
 			if (*q++ != '"') return 0;
 
-			for(;;) { /* PARAM-VALUE */
+			for (;;) { /* PARAM-VALUE */
 				if (esc) {
 					esc = false;
 					if (*q == '\\' || *q == '"' ||
@@ -1277,7 +1339,7 @@ printline_bsdsyslog(const char *hname, char *msg,
 		} else if (*p == '[' || (*p == ':'
 			&& (*(p+1) == ' ' || *(p+1) == '\0'))) {
 			/* no host in message */
-			buffer->host = LocalFQDN;
+			buffer->host = strdup(hname);
 			buffer->prog = strndup(start, p - start);
 			break;
 		} else {
@@ -1518,6 +1580,7 @@ printsys(char *msg)
 	klog_linebufoff = 0;
 	for (p = msg; *p != '\0'; ) {
 		bool bsdsyslog = true;
+		char *line_start = p;
 
 		is_printf = 1;
 		flags = ISKERNEL | ADDDATE | BSDSYSLOG;
@@ -1548,7 +1611,7 @@ printsys(char *msg)
 		if (*q != '\0')
 			*q++ = '\0';
 		else {
-			memcpy(linebuf, p, klog_linebufoff = q - p);
+			memcpy(klog_linebuf, line_start, klog_linebufoff = q - line_start);
 			break;
 		}
 
@@ -1712,12 +1775,12 @@ check_timestamp(unsigned char *from_buf, char **to_buf,
 			/* NILVALUE */
 			if (to_iso) {
 				/* with ISO = syslog-protocol output leave
-			 	 * it as is, because it is better to have
-			 	 * no timestamp than a wrong one.
-			 	 */
+				 * it as is, because it is better to have
+				 * no timestamp than a wrong one.
+				 */
 				*to_buf = strdup("-");
 			} else {
-				/* with BSD Syslog the field is reqired
+				/* with BSD Syslog the field is required
 				 * so replace it with current time
 				 */
 				*to_buf = make_timestamp(NULL, false, 0);
@@ -1745,27 +1808,28 @@ check_timestamp(unsigned char *from_buf, char **to_buf,
 		struct tm parsed;
 		time_t timeval;
 		char tsbuf[MAX_TIMESTAMPLEN];
-		int i = 0;
+		int i = 0, j;
 
 		DPRINTF(D_CALL, "check_timestamp(): convert ISO->BSD\n");
-		for(i = 0; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
+		for (i = 0; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
 		    && from_buf[i] != '.' && from_buf[i] != ' '; i++)
 			tsbuf[i] = from_buf[i]; /* copy date & time */
-		for(; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
+		j = i;
+		for (; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
 		    && from_buf[i] != '+' && from_buf[i] != '-'
 		    && from_buf[i] != 'Z' && from_buf[i] != ' '; i++)
 			;			   /* skip fraction digits */
-		for(; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
-		    && from_buf[i] != ':' && from_buf[i] != ' ' ; i++)
-			tsbuf[i] = from_buf[i]; /* copy TZ */
+		for (; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
+		    && from_buf[i] != ':' && from_buf[i] != ' ' ; i++, j++)
+			tsbuf[j] = from_buf[i]; /* copy TZ */
 		if (from_buf[i] == ':') i++;	/* skip colon */
-		for(; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
-		    && from_buf[i] != ' ' ; i++)
-			tsbuf[i] = from_buf[i]; /* copy TZ */
+		for (; i < MAX_TIMESTAMPLEN && from_buf[i] != '\0'
+		    && from_buf[i] != ' ' ; i++, j++)
+			tsbuf[j] = from_buf[i]; /* copy TZ */
 
 		(void)memset(&parsed, 0, sizeof(parsed));
-		parsed.tm_isdst = -1;
 		(void)strptime(tsbuf, "%FT%T%z", &parsed);
+		parsed.tm_isdst = -1;
 		timeval = mktime(&parsed);
 
 		*to_buf = make_timestamp(&timeval, false, BSD_TIMESTAMPLEN);
@@ -1927,7 +1991,8 @@ logmsg(struct buf_msg *buffer)
 		    MSG_FIELD_EQ(msg)
 		    ) {
 			f->f_prevcount++;
-			DPRINTF(D_DATA, "Msg repeated %d times, %ld sec of %d\n",
+			DPRINTF(D_DATA,
+			    "Msg repeated %d times, %ld sec of %d\n",
 			    f->f_prevcount, (long)(now - f->f_time),
 			    repeatinterval[f->f_repeatcount]);
 			/*
@@ -1959,7 +2024,7 @@ logmsg(struct buf_msg *buffer)
  * format one buffer into output format given by flag BSDOutputFormat
  * line is allocated and has to be free()d by caller
  * size_t pointers are optional, if not NULL then they will return
- *   different lenghts used for formatting and output
+ *   different lengths used for formatting and output
  */
 #define OUT(x) ((x)?(x):"-")
 bool
@@ -2120,7 +2185,8 @@ format_buffer(struct buf_msg *buffer, char **line, size_t *ptr_linelen,
  *		    but after delivery be removed from the queue
  */
 void
-fprintlog(struct filed *f, struct buf_msg *passedbuffer, struct buf_queue *qentry)
+fprintlog(struct filed *f, struct buf_msg *passedbuffer,
+    struct buf_queue *qentry)
 {
 	static char crnl[] = "\r\n";
 	struct buf_msg *buffer = passedbuffer;
@@ -2291,6 +2357,7 @@ fprintlog(struct filed *f, struct buf_msg *passedbuffer, struct buf_queue *qentr
 		    (buffer->host ? buffer->host : buffer->recvhost),
 		    buffer->timestamp);
 		ADDEV();
+		/* FALLTHROUGH */
 	case F_USERS: /* fallthrough */
 		/* filter non-ASCII */
 		p = line;
@@ -2560,6 +2627,7 @@ sendagain:
 			    r->ai_addr, r->ai_addrlen);
 			if (lsent == -1) {
 				switch (errno) {
+				case EBUSY:
 				case ENOBUFS:
 					/* wait/retry/drop */
 					if (++retry < 5) {
@@ -2754,7 +2822,8 @@ domark(int fd, short event, void *ev)
 
 	for (f = Files; f; f = f->f_next) {
 		if (f->f_prevcount && now >= REPEATTIME(f)) {
-			DPRINTF(D_DATA, "Flush %s: repeated %d times, %d sec.\n",
+			DPRINTF(D_DATA,
+			    "Flush %s: repeated %d times, %d sec.\n",
 			    TypeInfo[f->f_type].name, f->f_prevcount,
 			    repeatinterval[f->f_repeatcount]);
 			fprintlog(f, NULL, NULL);
@@ -2838,7 +2907,7 @@ logerror(const char *fmt, ...)
 	if (!daemonized && Debug)
 		DPRINTF(D_MISC, "%s\n", outbuf);
 	if (!daemonized && !Debug)
-		printf("%s\n", outbuf);
+		printf("%s: %s\n", getprogname(), outbuf);
 
 	logerror_running = 0;
 }
@@ -2884,7 +2953,7 @@ free_incoming_tls_sockets(void)
 		SLIST_REMOVE_HEAD(&TLS_Incoming_Head, entries);
 		FREEPTR(tls_in->inbuf);
 		free_tls_conn(tls_in->tls_conn);
-		free(tls_in);
+		FREEPTR(tls_in);
 	}
 }
 #endif /* !DISABLE_TLS */
@@ -2961,7 +3030,7 @@ die(int fd, short event, void *ev)
 		FREEPTR(f->f_program);
 		FREEPTR(f->f_host);
 		DEL_EVENT(f->f_sq_event);
-		free((char *)f);
+		FREEPTR(f);
 	}
 
 	/*
@@ -2969,10 +3038,7 @@ die(int fd, short event, void *ev)
 	 */
 	if (finet) {
 		for (i = 0; i < finet->fd; i++) {
-			if (close(finet[i+1].fd) < 0) {
-				logerror("close() failed");
-				die(0, 0, NULL);
-			}
+			(void)close(finet[i+1].fd);
 			DEL_EVENT(finet[i+1].ev);
 			FREEPTR(finet[i+1].ev);
 		}
@@ -3015,7 +3081,7 @@ store_sign_delim_sg2(char *tmp_buf)
 {
 	struct string_queue *sqentry, *sqe1, *sqe2;
 
-	if(!(sqentry = malloc(sizeof(*sqentry)))) {
+	if (!(sqentry = malloc(sizeof(*sqentry)))) {
 		logerror("Unable to allocate memory");
 		return;
 	}
@@ -3024,7 +3090,7 @@ store_sign_delim_sg2(char *tmp_buf)
 	if (dehumanize_number(tmp_buf, (int64_t*) &(sqentry->key)) == -1
 	    || sqentry->key > (LOG_NFACILITIES<<3)) {
 		DPRINTF(D_PARSE, "invalid sign_delim_sg2: %s\n", tmp_buf);
-		free(sqentry);
+		FREEPTR(sqentry);
 		FREEPTR(tmp_buf);
 		return;
 	}
@@ -3093,8 +3159,8 @@ read_config_file(FILE *cf, struct filed **f_ptr)
 	} config_keywords[] = {
 #ifndef DISABLE_TLS
 		/* TLS settings */
-		{"tls_ca",		  &tls_opt.CAfile},
 		{"tls_cadir",		  &tls_opt.CAdir},
+		{"tls_ca",		  &tls_opt.CAfile},
 		{"tls_cert",		  &tls_opt.certfile},
 		{"tls_key",		  &tls_opt.keyfile},
 		{"tls_verify",		  &tls_opt.x509verify},
@@ -3182,7 +3248,7 @@ read_config_file(FILE *cf, struct filed **f_ptr)
 					credhead = &tls_opt.cert_head;
 
 				if (credhead) do {
-					if(!(cred = malloc(sizeof(*cred)))) {
+					if (!(cred = malloc(sizeof(*cred)))) {
 						logerror("Unable to "
 							"allocate memory");
 						break;
@@ -3478,7 +3544,7 @@ init(int fd, short event, void *ev)
 	}							\
 	src->f_qsize = 0;					\
 	src->f_qelements = 0;					\
-} while (/*CONSTCOND*/0)
+} while (0)
 
 	/*
 	 *  Free old log files.
@@ -3518,7 +3584,7 @@ init(int fd, short event, void *ev)
 		DEL_EVENT(f->f_sq_event);
 
 		ftmp = f->f_next;
-		free((char *)f);
+		FREEPTR(f);
 		f = ftmp;
 	}
 	Files = newf;
@@ -3574,7 +3640,9 @@ init(int fd, short event, void *ev)
 				}
 			}
 		} else
-			DPRINTF(D_NET, "Listening on inet and/or inet6 socket\n");
+			DPRINTF(D_NET,
+			    "Listening on inet and/or inet6 socket\n");
+
 		DPRINTF(D_NET, "Sending on inet and/or inet6 socket\n");
 	}
 
@@ -4037,7 +4105,7 @@ socksetup(int af, const char *hostname)
 #endif /* IPV6_V6ONLY */
 	struct socketEvent *s, *socks;
 
-	if(SecureMode && !NumForwards)
+	if (SecureMode && !NumForwards)
 		return NULL;
 
 	memset(&hints, 0, sizeof(hints));
@@ -4105,7 +4173,7 @@ socksetup(int af, const char *hostname)
 		freeaddrinfo(res);
 	if (socks->fd == 0) {
 		free (socks);
-		if(Debug)
+		if (Debug)
 			return NULL;
 		else
 			die(0, 0, NULL);
@@ -4289,7 +4357,7 @@ free_cred_SLIST(struct peer_cred_head *head)
 		cred = SLIST_FIRST(head);
 		SLIST_REMOVE_HEAD(head, entries);
 		FREEPTR(cred->data);
-		free(cred);
+		FREEPTR(cred);
 	}
 }
 #endif /* !DISABLE_TLS */
@@ -4365,7 +4433,7 @@ send_queue(int fd, short event, void *arg)
  * finds the next queue element to delete
  *
  * has stateful behaviour, before using it call once with reset = true
- * after that every call will return one next queue elemen to delete,
+ * after that every call will return one next queue element to delete,
  * depending on strategy either the oldest or the one with the lowest priority
  */
 static struct buf_queue *
@@ -4544,10 +4612,10 @@ buf_queue_obj_size(struct buf_queue *qentry)
 	    + SAFEstrlen(qentry->msg->timestamp)+1
 	    + SAFEstrlen(qentry->msg->msgid)+1;
 	if (qentry->msg->prog
-	    && qentry->msg->prog != include_pid)
+	    && qentry->msg->prog != appname)
 		sum += strlen(qentry->msg->prog)+1;
 	if (qentry->msg->pid
-	    && qentry->msg->pid != appname)
+	    && qentry->msg->pid != include_pid)
 		sum += strlen(qentry->msg->pid)+1;
 	if (qentry->msg->recvhost
 	    && qentry->msg->recvhost != LocalHostName
@@ -4696,8 +4764,8 @@ make_timestamp(time_t *in_now, bool iso, size_t tlen)
 		snprintf(&timestamp[len], frac_digits + 2, ".%.*jd",
 		    frac_digits, (intmax_t)tv.tv_usec);
 		len += frac_digits + 1;
-		tzlen = strftime(&timestamp[len], sizeof(timestamp) - len, "%z",
-		    &ltime);
+		tzlen = strftime(&timestamp[len], sizeof(timestamp) - len,
+		    "%z", &ltime);
 		len += tzlen;
 
 		if (tzlen == 5) {
@@ -4720,7 +4788,7 @@ make_timestamp(time_t *in_now, bool iso, size_t tlen)
 	}
 }
 
-/* auxillary code to allocate memory and copy a string */
+/* auxiliary code to allocate memory and copy a string */
 bool
 copy_string(char **mem, const char *p, const char *q)
 {
@@ -4838,6 +4906,67 @@ writev1(int fd, struct iovec *iov, size_t count)
 	}
 	return tot == 0 ? nw : tot;
 }
+
+
+#ifdef NDEBUG
+/*
+ * -d also controls daemoniziation, so it makes sense even with
+ * NDEBUG, but if the user also tries to specify the logging details
+ * with an argument, warn them it's not compiled into this binary.
+ */
+void
+set_debug(const char *level)
+{
+	Debug = D_DEFAULT;
+	if (level == NULL)
+		return;
+
+	/* don't bother parsing the argument */
+	fprintf(stderr,
+		"%s: debug logging is not compiled\n",
+		getprogname());
+}
+
+#else  /* !NDEBUG */
+void
+set_debug(const char *level)
+{
+	if (level == NULL) {
+		Debug = D_DEFAULT; /* compat */
+		return;
+	}
+
+	/* skip initial whitespace for consistency with strto*l */
+	while (isspace((unsigned char)*level))
+		++level;
+
+	/* accept ~num to mean "all except num" */
+	bool invert = level[0] == '~';
+	if (invert)
+		++level;
+
+	errno = 0;
+	char *endp = NULL;
+	unsigned long bits = strtoul(level, &endp, 0);
+	if (errno || endp == level || *endp != '\0') {
+		fprintf(stderr, "%s: bad argument to -d\n", getprogname());
+		usage();
+	}
+	if (invert)
+		bits = ~bits;
+
+	Debug = bits & D_ALL;
+
+	/*
+	 * make it possible to use -d to stay in the foreground but
+	 * suppress all dbprintf output (there better be free bits in
+	 * typeof(Debug) that are not in D_ALL).
+	 */
+	if (Debug == 0)
+		Debug = ~D_ALL;
+}
+#endif	/* !NDEBUG */
+
 
 #ifndef NDEBUG
 void

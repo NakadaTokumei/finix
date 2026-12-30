@@ -331,10 +331,13 @@
  */
 #define ISC_PLATFORM_OPENSSLAES 1
 
+
+#if !defined(__minix)
 /*
  * Define if AES support is wanted
  */
 #define ISC_PLATFORM_WANTAES 1
+#endif
 
 /*
  * Defines for the noreturn attribute.
