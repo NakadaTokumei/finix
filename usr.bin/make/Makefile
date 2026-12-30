@@ -84,10 +84,7 @@ COPTS.filemon_dev.c+= \
 .  endif
 .endif
 
-.if !defined(__MINIX)
 SUBDIR.roff+=	PSD.doc
-.endif #!defined(__MINIX)
-
 .if make(obj) || make(clean)
 SUBDIR+=	unit-tests
 .endif

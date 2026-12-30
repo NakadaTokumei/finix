@@ -2089,7 +2089,7 @@ Job_CatchOutput(void)
 	if (nready > 0 && readyfd(&childExitJob)) {
 		char token = 0;
 		ssize_t count;
-#if defined(__minix)
+		#if defined(__minix)
 		/*
 		 * Workaround: While the pipe is deemed ready to be read,
 		 * it can still return EAGAIN in the read below.
@@ -2113,7 +2113,7 @@ Job_CatchOutput(void)
 			Punt("token pipe read: %s", strerror(errno));
 		nready--;
 	}
-	
+
 	Job_CatchChildren();
 	if (nready == 0)
 		return;
