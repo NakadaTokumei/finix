@@ -45,10 +45,6 @@
 #include <util.h>
 #include <unistd.h>
 
-#if defined(__minix)
-#include <unistd.h>
-#endif
-
 #include "makefs.h"
 #include "chfs_makefs.h"
 

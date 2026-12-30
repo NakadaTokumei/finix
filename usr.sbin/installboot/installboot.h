@@ -190,7 +190,7 @@ int		raw_match(ib_params *);
 int		raw_findstage2(ib_params *, uint32_t *, ib_block *);
 
 	/* install_master.c */
-void		install_master(const char *device, char *masterboot, char **guide);
+void	install_master(const char *device, char *masterboot, char **guide);
 int		isoption(const char *option, const char *test);
 
 	/* minixfs3.c */
