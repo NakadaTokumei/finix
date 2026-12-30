@@ -1,4 +1,4 @@
-/*	$NetBSD: load.c,v 1.47 2013/11/27 18:01:33 christos Exp $	 */
+/*	$NetBSD: load.c,v 1.49 2020/09/21 16:08:57 kamil Exp $	 */
 
 /*
  * Copyright 1996 John D. Polstra.
@@ -40,8 +40,14 @@
 
 #include <sys/cdefs.h>
 #ifndef lint
-__RCSID("$NetBSD: load.c,v 1.47 2013/11/27 18:01:33 christos Exp $");
+__RCSID("$NetBSD: load.c,v 1.49 2020/09/21 16:08:57 kamil Exp $");
 #endif /* not lint */
+
+#include <sys/types.h>
+#include <sys/param.h>
+#include <sys/mman.h>
+#include <sys/sysctl.h>
+#include <sys/stat.h>
 
 #include <err.h>
 #include <errno.h>
@@ -51,10 +57,6 @@ __RCSID("$NetBSD: load.c,v 1.47 2013/11/27 18:01:33 christos Exp $");
 #include <stdlib.h>
 #include <string.h>
 #include <unistd.h>
-#include <sys/types.h>
-#include <sys/param.h>
-#include <sys/mman.h>
-#include <sys/sysctl.h>
 #include <dirent.h>
 
 #include "debug.h"
@@ -178,7 +180,7 @@ _rtld_load_object(const char *filepath, int flags)
 		_rtld_objcount++;
 		_rtld_objloads++;
 #ifdef RTLD_LOADER
-		_rtld_linkmap_add(obj);	/* for GDB */
+		_rtld_linkmap_add(obj);	/* for the debugger */
 #endif
 		dbg(("  %p .. %p: %s", obj->mapbase,
 		    obj->mapbase + obj->mapsize - 1, obj->path));

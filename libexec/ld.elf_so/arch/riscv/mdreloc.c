@@ -1,4 +1,4 @@
-/*	$NetBSD: mdreloc.c,v 1.2 2015/03/27 23:14:53 matt Exp $	*/
+/*	$NetBSD: mdreloc.c,v 1.7.2.2 2023/08/02 07:12:04 martin Exp $	*/
 
 /*-
  * Copyright (c) 2014 The NetBSD Foundation, Inc.
@@ -31,7 +31,7 @@
 
 #include <sys/cdefs.h>
 #ifndef lint
-__RCSID("$NetBSD: mdreloc.c,v 1.2 2015/03/27 23:14:53 matt Exp $");
+__RCSID("$NetBSD: mdreloc.c,v 1.7.2.2 2023/08/02 07:12:04 martin Exp $");
 #endif /* not lint */
 
 #include <sys/types.h>
@@ -99,21 +99,40 @@ int
 _rtld_relocate_nonplt_objects(Obj_Entry *obj)
 {
 	const Elf_Rela *rela;
-	const Elf_Sym *def;
-	const Obj_Entry *defobj;
+	const Elf_Sym *def = NULL;
+	const Obj_Entry *defobj = NULL;
+	unsigned long last_symnum = ULONG_MAX;
 
 	for (rela = obj->rela; rela < obj->relalim; rela++) {
 		Elf_Addr * const where =
 		    (Elf_Addr *)(obj->relocbase + rela->r_offset);
-		const Elf_Word r_symndx = ELF_R_SYM(rela->r_info);
 		const Elf_Word r_type = ELF_R_TYPE(rela->r_info);
+		unsigned long symnum;
+
+		switch (r_type) {
+		case R_TYPESZ(ADDR):
+		case R_TYPESZ(TLS_DTPMOD):
+		case R_TYPESZ(TLS_DTPREL):
+			symnum = ELF_R_SYM(rela->r_info);
+			if (last_symnum != symnum) {
+				last_symnum = symnum;
+				def = _rtld_find_symdef(symnum, obj, &defobj,
+				    false);
+				if (def == NULL)
+					return -1;
+			}
+			break;
+		default:
+			break;
+		}
 
 		switch (r_type) {
 		case R_TYPE(NONE):
 			break;
 
 		case R_TYPE(RELATIVE): {
-			def = obj->symtab + r_symndx;
+			symnum = ELF_R_SYM(rela->r_info);
+			def = obj->symtab + symnum;
 
 			Elf_Addr val = (Elf_Addr)obj->relocbase + rela->r_addend;
 
@@ -126,10 +145,6 @@ _rtld_relocate_nonplt_objects(Obj_Entry *obj)
 		}
 
 		case R_TYPESZ(ADDR): {
-			def = _rtld_find_symdef(r_symndx, obj, &defobj, false);
-			if (def == NULL)
-				return -1;
-
 			Elf_Addr val = (Elf_Addr)defobj->relocbase + rela->r_addend;
 
 			*where = val;
@@ -140,10 +155,6 @@ _rtld_relocate_nonplt_objects(Obj_Entry *obj)
 		}
 
 		case R_TYPESZ(TLS_DTPMOD): {
-			def = _rtld_find_symdef(r_symndx, obj, &defobj, false);
-			if (def == NULL)
-				return -1;
-
 			Elf_Addr val = (Elf_Addr)defobj->tlsindex + rela->r_addend;
 
 			*where = val;
@@ -157,11 +168,8 @@ _rtld_relocate_nonplt_objects(Obj_Entry *obj)
 			Elf_Addr old = *where;
 			Elf_Addr val = old;
 
-			def = _rtld_find_symdef(r_symndx, obj, &defobj, false);
-			if (def == NULL)
-				return -1;
-
-			if (!defobj->tls_done && _rtld_tls_offset_allocate(obj))
+			if (!defobj->tls_static &&
+			    _rtld_tls_offset_allocate(__UNCONST(defobj)))
 				return -1;
 
 			val = (Elf_Addr)def->st_value - TLS_DTV_OFFSET;
@@ -176,7 +184,8 @@ _rtld_relocate_nonplt_objects(Obj_Entry *obj)
 		default:
 			rdbg(("sym = %lu, type = %lu, offset = %p, "
 			    "addend = %p, contents = %p, symbol = %s",
-			    (u_long)r_symndx, (u_long)r_type,
+			    (u_long)ELF_R_SYM(rela->r_info),
+			    (u_long)ELF_R_TYPE(rela->r_info),
 			    (void *)rela->r_offset, (void *)rela->r_addend,
 			    (void *)load_ptr(where, sizeof(Elf_Addr)),
 			    obj->strtab + obj->symtab[r_symndx].st_name));
@@ -191,22 +200,22 @@ _rtld_relocate_nonplt_objects(Obj_Entry *obj)
 }
 
 int
-_rtld_relocate_plt_lazy(const Obj_Entry *obj)
+_rtld_relocate_plt_lazy(Obj_Entry *obj)
 {
 	/* PLT fixups were done above in the GOT relocation. */
 	return 0;
 }
 
 static int
-_rtld_relocate_plt_object(const Obj_Entry *obj, const Elf_Rel *rel,
+_rtld_relocate_plt_object(const Obj_Entry *obj, const Elf_Rela *rela,
     Elf_Addr *tp)
 {
 	const Obj_Entry *defobj;
 	Elf_Addr new_value;
 
-        assert(ELF_R_TYPE(rel->r_info) == R_TYPE(JMP_SLOT));
+        assert(ELF_R_TYPE(rela->r_info) == R_TYPE(JMP_SLOT));
 
-	const Elf_Sym *def = _rtld_find_plt_symdef(ELF_R_SYM(rel->r_info),
+	const Elf_Sym *def = _rtld_find_plt_symdef(ELF_R_SYM(rela->r_info),
 	    obj, &defobj, tp != NULL);
 	if (__predict_false(def == NULL))
 		return -1;
@@ -222,7 +231,7 @@ _rtld_relocate_plt_object(const Obj_Entry *obj, const Elf_Rel *rel,
 	}
 	rdbg(("bind now/fixup in %s --> new=%p",
 	    defobj->strtab + def->st_name, (void *)new_value));
-	*(Elf_Addr *)(obj->relocbase + rel->r_offset) = new_value;
+	*(Elf_Addr *)(obj->relocbase + rela->r_offset) = new_value;
 
 	if (tp)
 		*tp = new_value;
@@ -232,7 +241,7 @@ _rtld_relocate_plt_object(const Obj_Entry *obj, const Elf_Rel *rel,
 void *
 _rtld_bind(const Obj_Entry *obj, Elf_Word reloff)
 {
-	const Elf_Rel *pltrel = (const Elf_Rel *)(obj->pltrel + reloff);
+	const Elf_Rela *pltrel = (const Elf_Rela *)(obj->pltrel + reloff);
 	Elf_Addr new_value;
 	int err;
 
@@ -248,9 +257,9 @@ _rtld_bind(const Obj_Entry *obj, Elf_Word reloff)
 int
 _rtld_relocate_plt_objects(const Obj_Entry *obj)
 {
-	
-	for (const Elf_Rel *rel = obj->pltrel; rel < obj->pltrellim; rel++) {
-		if (_rtld_relocate_plt_object(obj, rel, NULL) < 0)
+
+	for (const Elf_Rela *rela = obj->pltrela; rela < obj->pltrelalim; rela++) {
+		if (_rtld_relocate_plt_object(obj, rela, NULL) < 0)
 			return -1;
 	}
 
