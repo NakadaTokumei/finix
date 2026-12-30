@@ -1,4 +1,4 @@
-#	$NetBSD: Makefile,v 1.64 2015/01/25 15:53:49 christos Exp $
+#	$NetBSD: Makefile,v 1.68 2020/06/15 01:57:31 christos Exp $
 #	@(#)Makefile	8.2 (Berkeley) 4/4/94
 
 .include <bsd.own.mk>
@@ -44,6 +44,9 @@ LDADD+= -lskey
 .endif
 .endif	# USE_PAM == no
 
+COPTS.ftpd.c += ${GCC_NO_STRINGOP_TRUNCATION}
+COPTS.logwtmp.c += ${GCC_NO_STRINGOP_TRUNCATION}
+
 ftpd.o ftpcmd.o: version.h
 
 #.if (${USE_KERBEROS} != "no")
@@ -52,12 +55,12 @@ ftpd.o ftpcmd.o: version.h
 #
 #SRCS+=	k5login.c
 #CPPFLAGS+=-DKERBEROS5
-#DPADD+=	${LIBKRB5} ${LIBASN1}
-#LDADD+= -lkrb5 -lasn1
-#
-#DPADD+=	${LIBCRYPTO} ${{LIBCRYPT} ${LIBROKEN} ${LIBCOM_ERR}
-#LDADD+=	-lcrypto -lcrypt -lroken -lcom_err
+#LDADD+= ${LIBKRB5_LDADD}
+#DPADD+= ${LIBKRB5_DPADD}
 #
 #.endif
+
+COPTS.ftpd.c+=		${GCC_NO_STRINGOP_TRUNCATION} ${GCC_NO_FORMAT_TRUNCATION}
+COPTS.logwtmp.c+=	${GCC_NO_STRINGOP_TRUNCATION}
 
 .include <bsd.prog.mk>

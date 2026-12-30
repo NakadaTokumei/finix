@@ -1,4 +1,7 @@
+/*	$NetBSD: pfilter.c,v 1.4 2020/07/04 05:18:37 lukem Exp $	*/
+
 #include <stdio.h>
+#include <unistd.h>
 #include <blacklist.h>
 
 #include "pfilter.h"
@@ -20,5 +23,5 @@ pfilter_notify(int what, const char *msg)
 	if (blstate == NULL)
 		return;
 
-	blacklist_r(blstate, what, 0, msg);
+	blacklist_r(blstate, what, STDIN_FILENO, msg);
 }
