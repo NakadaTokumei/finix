@@ -1,4 +1,4 @@
-/*	$NetBSD: dwarf_finish.c,v 1.2 2014/03/09 16:58:03 christos Exp $	*/
+/*	$NetBSD: dwarf_finish.c,v 1.4 2022/05/01 17:20:47 jkoshy Exp $	*/
 
 /*-
  * Copyright (c) 2009 Kai Wang
@@ -28,8 +28,8 @@
 
 #include "_libdwarf.h"
 
-__RCSID("$NetBSD: dwarf_finish.c,v 1.2 2014/03/09 16:58:03 christos Exp $");
-ELFTC_VCSID("Id: dwarf_finish.c 2073 2011-10-27 03:30:47Z jkoshy ");
+__RCSID("$NetBSD: dwarf_finish.c,v 1.4 2022/05/01 17:20:47 jkoshy Exp $");
+ELFTC_VCSID("Id: dwarf_finish.c 2073 2011-10-27 03:30:47Z jkoshy");
 
 int
 dwarf_finish(Dwarf_Debug dbg, Dwarf_Error *error)

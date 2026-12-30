@@ -1,4 +1,4 @@
-# $NetBSD: Makefile.inc,v 1.4 2011/09/16 16:41:20 joerg Exp $
+# $NetBSD: Makefile.inc,v 1.7 2019/09/29 23:44:59 mrg Exp $
 
 DIST=	${NETBSDSRCDIR}/external/bsd/pkg_install/dist
 
@@ -17,4 +17,11 @@ CPPFLAGS+=-DOPSYS_NAME='"Minix"'
 
 WARNS=	4
 CWARNFLAGS+=	-Wno-missing-noreturn
-CWARNFLAGS+=	-Wno-deprecated-declarations
+
+.include <bsd.own.mk>
+
+# show_version() does not return
+.if defined(HAVE_GCC) && ${HAVE_GCC} >= 7 && ${ACTIVE_CC} == "gcc"
+COPTS.main.c+=		-Wno-error=implicit-fallthrough
+COPTS.pkg_delete.c+=	-Wno-error=implicit-fallthrough
+.endif

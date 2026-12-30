@@ -1,4 +1,4 @@
-# $NetBSD: Makefile,v 1.8 2015/04/15 19:13:46 mrg Exp $
+# $NetBSD: Makefile,v 1.14 2022/08/27 08:58:32 rillig Exp $
 
 LIB=netpgpverify
 SRCS+=b64.c
@@ -15,7 +15,6 @@ SRCS+=sha1.c
 SRCS+=sha2.c
 SRCS+=md5c.c
 SRCS+=rmd160.c
-SRCS+=tiger.c
 CPPFLAGS+=-I${.CURDIR} -I${EXTDIST}/src/netpgpverify
 MAN=libnetpgpverify.3
 WARNS=5
@@ -26,6 +25,7 @@ WARNS=5
 #       ^
 #       cc1: all warnings being treated as errors
 CWARNFLAGS+= -Wno-strict-overflow
+CWARNFLAGS.clang+=	-Wno-array-parameter
 #.endif # defined(__MINIX)
 
 EXTDIST=${.CURDIR}/../../dist
@@ -33,5 +33,16 @@ EXTDIST=${.CURDIR}/../../dist
 
 INCS=verify.h
 INCSDIR=/usr/include/netpgp
+
+.include <bsd.own.mk>
+
+COPTS+=			${${ACTIVE_CC} == "gcc":? -Wno-implicit-fallthrough :}
+COPTS.libverify.c+=	${GCC_NO_FORMAT_TRUNCATION}
+
+LINTFLAGS.bzlib.c+=	-X 161	# constant in conditional context
+LINTFLAGS.bzlib.c+=	-X 220	# fallthrough on case statement
+LINTFLAGS.zlib.c+=	-X 220	# fallthrough on case statement
+
+LDFLAGS+=-Wl,--version-script=${.CURDIR}/verify.map
 
 .include <bsd.lib.mk>

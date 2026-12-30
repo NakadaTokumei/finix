@@ -1,3 +1,5 @@
-#	$NetBSD: Makefile,v 1.1 2014/03/09 16:58:04 christos Exp $
-SUBDIR=	libelf libdwarf
+#	$NetBSD: Makefile,v 1.2.6.1 2023/09/08 09:03:54 martin Exp $
+
+.include "Makefile.subdir"
+
 .include <bsd.subdir.mk>

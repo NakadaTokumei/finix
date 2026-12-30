@@ -18,10 +18,10 @@
 ./usr/bin/c++filt                                       minix-comp      binutils
 ./usr/bin/cc                                            minix-comp      gcccmds
 ./usr/bin/cc                                            minix-comp      llvm,llvmcmds
-./usr/bin/clang                                         minix-comp      llvm,llvmcmds
 ./usr/bin/clang++                                       minix-comp      llvm,llvmcmds
 ./usr/bin/clang-cpp                                     minix-comp      llvm,llvmcmds
 ./usr/bin/clang-tblgen                                  minix-comp      llvm,llvmcmds
+./usr/bin/clang                                         minix-comp      llvm,llvmcmds
 ./usr/bin/cpp                                           minix-comp      gcccmds
 ./usr/bin/cpp                                           minix-comp      llvm,llvmcmds
 ./usr/bin/elfedit                                       minix-comp      binutils
@@ -55,7 +55,6 @@
 ./usr/include/arpa/telnet.h                             minix-comp
 ./usr/include/arpa/tftp.h                               minix-comp
 ./usr/include/assert.h                                  minix-comp
-./usr/include/atf-c                                     minix-comp      atf
 ./usr/include/atf-c++                                   minix-comp      atf
 ./usr/include/atf-c++.hpp                               minix-comp      atf
 ./usr/include/atf-c++/build.hpp                         minix-comp      atf
@@ -65,6 +64,7 @@
 ./usr/include/atf-c++/noncopyable.hpp                   minix-comp      atf,obsolete
 ./usr/include/atf-c++/tests.hpp                         minix-comp      atf
 ./usr/include/atf-c++/utils.hpp                         minix-comp      atf
+./usr/include/atf-c                                     minix-comp      atf
 ./usr/include/atf-c.h                                   minix-comp      atf
 ./usr/include/atf-c/build.h                             minix-comp      atf
 ./usr/include/atf-c/check.h                             minix-comp      atf
@@ -118,8 +118,8 @@
 ./usr/include/c++/clocale                               minix-comp      libcxx
 ./usr/include/c++/cmath                                 minix-comp      libcxx
 ./usr/include/c++/codecvt                               minix-comp      libcxx
-./usr/include/c++/complex                               minix-comp      libcxx
 ./usr/include/c++/complex.h                             minix-comp      libcxx
+./usr/include/c++/complex                               minix-comp      libcxx
 ./usr/include/c++/condition_variable                    minix-comp      libcxx
 ./usr/include/c++/csetjmp                               minix-comp      libcxx
 ./usr/include/c++/csignal                               minix-comp      libcxx
@@ -330,7 +330,7 @@
 ./usr/include/evutil.h                                  minix-comp
 ./usr/include/execinfo.h                                minix-comp
 ./usr/include/expat.h                                   minix-comp
-./usr/include/expat_config.h                                minix-comp
+./usr/include/expat_config.h                            minix-comp
 ./usr/include/expat_external.h                          minix-comp
 ./usr/include/fcntl.h                                   minix-comp
 ./usr/include/fenv.h                                    minix-comp
@@ -514,8 +514,8 @@
 ./usr/include/g++/climits                               minix-comp      libstdcxx
 ./usr/include/g++/clocale                               minix-comp      libstdcxx
 ./usr/include/g++/cmath                                 minix-comp      libstdcxx
-./usr/include/g++/complex                               minix-comp      libstdcxx
 ./usr/include/g++/complex.h                             minix-comp      libstdcxx,obsolete
+./usr/include/g++/complex                               minix-comp      libstdcxx
 ./usr/include/g++/condition_variable                    minix-comp      libstdcxx
 ./usr/include/g++/csetjmp                               minix-comp      libstdcxx
 ./usr/include/g++/csignal                               minix-comp      libstdcxx
@@ -543,8 +543,8 @@
 ./usr/include/g++/debug/functions.h                     minix-comp      libstdcxx
 ./usr/include/g++/debug/list                            minix-comp      libstdcxx
 ./usr/include/g++/debug/macros.h                        minix-comp      libstdcxx
-./usr/include/g++/debug/map                             minix-comp      libstdcxx
 ./usr/include/g++/debug/map.h                           minix-comp      libstdcxx
+./usr/include/g++/debug/map                             minix-comp      libstdcxx
 ./usr/include/g++/debug/multimap.h                      minix-comp      libstdcxx
 ./usr/include/g++/debug/multiset.h                      minix-comp      libstdcxx
 ./usr/include/g++/debug/safe_base.h                     minix-comp      libstdcxx
@@ -557,15 +557,15 @@
 ./usr/include/g++/debug/safe_unordered_base.h           minix-comp      libstdcxx
 ./usr/include/g++/debug/safe_unordered_container.h      minix-comp      libstdcxx
 ./usr/include/g++/debug/safe_unordered_container.tcc    minix-comp      libstdcxx
-./usr/include/g++/debug/set                             minix-comp      libstdcxx
 ./usr/include/g++/debug/set.h                           minix-comp      libstdcxx
+./usr/include/g++/debug/set                             minix-comp      libstdcxx
 ./usr/include/g++/debug/string                          minix-comp      libstdcxx
 ./usr/include/g++/debug/unordered_map                   minix-comp      libstdcxx
 ./usr/include/g++/debug/unordered_set                   minix-comp      libstdcxx
 ./usr/include/g++/debug/vector                          minix-comp      libstdcxx
 ./usr/include/g++/decimal                               minix-comp      libstdcxx
-./usr/include/g++/decimal/decimal                       minix-comp      libstdcxx
 ./usr/include/g++/decimal/decimal.h                     minix-comp      libstdcxx
+./usr/include/g++/decimal/decimal                       minix-comp      libstdcxx
 ./usr/include/g++/deque                                 minix-comp      libstdcxx
 ./usr/include/g++/exception                             minix-comp      libstdcxx
 ./usr/include/g++/exception_defines.h                   minix-comp      libstdcxx,obsolete
@@ -974,12 +974,12 @@
 ./usr/include/g++/profile/impl/profiler_vector_to_list.h minix-comp      libstdcxx
 ./usr/include/g++/profile/iterator_tracker.h            minix-comp      libstdcxx
 ./usr/include/g++/profile/list                          minix-comp      libstdcxx
-./usr/include/g++/profile/map                           minix-comp      libstdcxx
 ./usr/include/g++/profile/map.h                         minix-comp      libstdcxx
+./usr/include/g++/profile/map                           minix-comp      libstdcxx
 ./usr/include/g++/profile/multimap.h                    minix-comp      libstdcxx
 ./usr/include/g++/profile/multiset.h                    minix-comp      libstdcxx
-./usr/include/g++/profile/set                           minix-comp      libstdcxx
 ./usr/include/g++/profile/set.h                         minix-comp      libstdcxx
+./usr/include/g++/profile/set                           minix-comp      libstdcxx
 ./usr/include/g++/profile/unordered_base.h              minix-comp      libstdcxx
 ./usr/include/g++/profile/unordered_map                 minix-comp      libstdcxx
 ./usr/include/g++/profile/unordered_set                 minix-comp      libstdcxx
@@ -1010,8 +1010,8 @@
 ./usr/include/g++/tr1/cinttypes                         minix-comp      libstdcxx
 ./usr/include/g++/tr1/climits                           minix-comp      libstdcxx
 ./usr/include/g++/tr1/cmath                             minix-comp      libstdcxx
-./usr/include/g++/tr1/complex                           minix-comp      libstdcxx
 ./usr/include/g++/tr1/complex.h                         minix-comp      libstdcxx
+./usr/include/g++/tr1/complex                           minix-comp      libstdcxx
 ./usr/include/g++/tr1/cstdarg                           minix-comp      libstdcxx
 ./usr/include/g++/tr1/cstdbool                          minix-comp      libstdcxx
 ./usr/include/g++/tr1/cstdint                           minix-comp      libstdcxx
@@ -1040,8 +1040,8 @@
 ./usr/include/g++/tr1/modified_bessel_func.tcc          minix-comp      libstdcxx
 ./usr/include/g++/tr1/poly_hermite.tcc                  minix-comp      libstdcxx
 ./usr/include/g++/tr1/poly_laguerre.tcc                 minix-comp      libstdcxx
-./usr/include/g++/tr1/random                            minix-comp      libstdcxx
 ./usr/include/g++/tr1/random.h                          minix-comp      libstdcxx
+./usr/include/g++/tr1/random                            minix-comp      libstdcxx
 ./usr/include/g++/tr1/random.tcc                        minix-comp      libstdcxx
 ./usr/include/g++/tr1/regex                             minix-comp      libstdcxx
 ./usr/include/g++/tr1/riemann_zeta.tcc                  minix-comp      libstdcxx
@@ -1055,10 +1055,10 @@
 ./usr/include/g++/tr1/tgmath.h                          minix-comp      libstdcxx
 ./usr/include/g++/tr1/tuple                             minix-comp      libstdcxx
 ./usr/include/g++/tr1/type_traits                       minix-comp      libstdcxx
-./usr/include/g++/tr1/unordered_map                     minix-comp      libstdcxx
 ./usr/include/g++/tr1/unordered_map.h                   minix-comp      libstdcxx
-./usr/include/g++/tr1/unordered_set                     minix-comp      libstdcxx
+./usr/include/g++/tr1/unordered_map                     minix-comp      libstdcxx
 ./usr/include/g++/tr1/unordered_set.h                   minix-comp      libstdcxx
+./usr/include/g++/tr1/unordered_set                     minix-comp      libstdcxx
 ./usr/include/g++/tr1/utility                           minix-comp      libstdcxx
 ./usr/include/g++/tr1/wchar.h                           minix-comp      libstdcxx
 ./usr/include/g++/tr1/wctype.h                          minix-comp      libstdcxx
@@ -1486,8 +1486,8 @@
 ./usr/include/openssl/x509_vfy.h                        minix-comp      crypto
 ./usr/include/openssl/x509v3.h                          minix-comp      crypto
 ./usr/include/paths.h                                   minix-comp
-./usr/include/pcap                                      minix-comp
 ./usr/include/pcap-namedb.h                             minix-comp
+./usr/include/pcap                                      minix-comp
 ./usr/include/pcap.h                                    minix-comp
 ./usr/include/pcap/bpf.h                                minix-comp
 ./usr/include/pcap/namedb.h                             minix-comp
@@ -2185,9 +2185,9 @@
 ./usr/libexec/cc1                                       minix-comp      gcccmds
 ./usr/libexec/cc1obj                                    minix-comp      gcccmds
 ./usr/libexec/cc1plus                                   minix-comp      gcccmds
-./usr/libexec/liblto_plugin.so                          minix-base      gcc=5
-./usr/libexec/liblto_plugin.so.0                        minix-base      gcc=5
 ./usr/libexec/liblto_plugin.so.0.0                      minix-base      gcc=5
+./usr/libexec/liblto_plugin.so.0                        minix-base      gcc=5
+./usr/libexec/liblto_plugin.so                          minix-base      gcc=5
 ./usr/libexec/lto-wrapper                               minix-base      gcc=5
 ./usr/libexec/lto1                                      minix-base      gcc=5
 ./usr/man                                               minix-comp      gcccmds

@@ -542,8 +542,8 @@
 ./usr/libdata/debug/usr/lib/i18n/libmapper_serial.so.5.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/i18n/libmapper_std.so.5.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/i18n/libmapper_zone.so.5.0.debug minix-debug     debug
-./usr/libdata/debug/usr/lib/libarchive.so.3.1.debug          minix-debug	obsolete
-./usr/libdata/debug/usr/lib/libarchive.so.5.1.debug         minix-debug     debug
+./usr/libdata/debug/usr/lib/libarchive.so.3.1.debug     minix-debug     obsolete
+./usr/libdata/debug/usr/lib/libarchive.so.5.1.debug     minix-debug     debug
 ./usr/libdata/debug/usr/lib/libatf-c++.so.1.0.debug     minix-debug     debug
 ./usr/libdata/debug/usr/lib/libatf-c.so.0.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libbfd.so.13.0.debug        minix-debug     debug
@@ -559,11 +559,12 @@
 ./usr/libdata/debug/usr/lib/libdns.so.8.2.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/libedit.so.3.1.debug        minix-debug     debug
 ./usr/libdata/debug/usr/lib/libelf.so.1.0.debug         minix-debug     debug
+./usr/libdata/debug/usr/lib/libelf.so.2.0.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/libevent.so.4.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libevent_openssl.so.4.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/libexecinfo.so.0.0.debug    minix-debug     debug
-./usr/libdata/debug/usr/lib/libexpat.so.2.1.debug            minix-debug	obsolete
-./usr/libdata/debug/usr/lib/libexpat.so.2.3.debug           minix-debug     debug
+./usr/libdata/debug/usr/lib/libexpat.so.2.1.debug       minix-debug     obsolete
+./usr/libdata/debug/usr/lib/libexpat.so.2.3.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libfetch.so.3.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libform.so.6.0.debug        minix-debug     debug
 ./usr/libdata/debug/usr/lib/libgcc_s.so.1.0.debug       minix-debug     debug
@@ -574,10 +575,11 @@
 ./usr/libdata/debug/usr/lib/libisccfg.so.8.2.debug      minix-debug     debug
 ./usr/libdata/debug/usr/lib/libkvm.so.6.0.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/liblua.so.5.3.debug         minix-debug     debug
+./usr/libdata/debug/usr/lib/liblua.so.6.1.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/liblutok.so.2.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/liblwres.so.8.2.debug       minix-debug     debug
-./usr/libdata/debug/usr/lib/liblzma.so.2.0.debug        minix-debug     obsolete
 ./usr/libdata/debug/usr/lib/liblzma.so.2.0.1.debug      minix-debug     debug
+./usr/libdata/debug/usr/lib/liblzma.so.2.0.debug        minix-debug     obsolete
 ./usr/libdata/debug/usr/lib/libm.so.0.13.debug          minix-debug     debug
 ./usr/libdata/debug/usr/lib/libmagic.so.5.1.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libmenu.so.6.0.debug        minix-debug     debug
@@ -585,6 +587,7 @@
 ./usr/libdata/debug/usr/lib/libmthread.so.0.0.debug     minix-debug     debug
 ./usr/libdata/debug/usr/lib/libnetpgp.so.3.0.debug      minix-debug     debug
 ./usr/libdata/debug/usr/lib/libnetpgpverify.so.4.0.debug minix-debug     debug
+./usr/libdata/debug/usr/lib/libnetpgpverify.so.5.0.debug minix-debug     debug
 ./usr/libdata/debug/usr/lib/libobjc.so.4.0.debug        minix-debug     gcc=5,gcccmds,debug
 ./usr/libdata/debug/usr/lib/libopcodes.so.6.0.debug     minix-debug     debug
 ./usr/libdata/debug/usr/lib/libpcap.so.5.1.debug        minix-debug     debug
@@ -593,8 +596,8 @@
 ./usr/libdata/debug/usr/lib/libpuffs.so.2.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/librefuse.so.2.0.debug      minix-debug     debug
 ./usr/libdata/debug/usr/lib/libsaslc.so.0.0.debug       minix-debug     debug
-./usr/libdata/debug/usr/lib/libsqlite3.so.1.2.debug          minix-debug	obsolete
-./usr/libdata/debug/usr/lib/libsqlite3.so.1.4.debug         minix-debug     debug
+./usr/libdata/debug/usr/lib/libsqlite3.so.1.2.debug     minix-debug     obsolete
+./usr/libdata/debug/usr/lib/libsqlite3.so.1.4.debug     minix-debug     debug
 ./usr/libdata/debug/usr/lib/libssl.so.10.5.debug        minix-debug     debug
 ./usr/libdata/debug/usr/lib/libstdc++.so.6.3.debug      minix-debug     libstdcxx,debug
 ./usr/libdata/debug/usr/lib/libsys.so.0.0.debug         minix-debug     debug
