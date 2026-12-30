@@ -150,13 +150,14 @@
 /* Define to 1 if you have the `posix_spawnp' function. */
 #define HAVE_POSIX_SPAWNP 1
 
+/* Define to 1 if you have the `pipe2' function. */
+#define HAVE_PIPE2 1
+
+/* Define to 1 if you have the `posix_spawnp' function. */
+#define HAVE_POSIX_SPAWNP 1
+
 /* Define to 1 if you have the `pread' function. */
 #define HAVE_PREAD 1
-
-#if !defined(__minix)
-/* Define to 1 if you have the `setlocale' function. */
-#define HAVE_SETLOCALE 1
-#endif /* !defined(__minix) */
 
 /* Have sig_t type */
 #define HAVE_SIG_T 1

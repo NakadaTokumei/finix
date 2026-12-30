@@ -576,7 +576,8 @@
 ./usr/libdata/debug/usr/lib/liblua.so.5.3.debug         minix-debug     debug
 ./usr/libdata/debug/usr/lib/liblutok.so.2.0.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/liblwres.so.8.2.debug       minix-debug     debug
-./usr/libdata/debug/usr/lib/liblzma.so.2.0.debug        minix-debug     debug
+./usr/libdata/debug/usr/lib/liblzma.so.2.0.debug        minix-debug     obsolete
+./usr/libdata/debug/usr/lib/liblzma.so.2.0.1.debug      minix-debug     debug
 ./usr/libdata/debug/usr/lib/libm.so.0.13.debug          minix-debug     debug
 ./usr/libdata/debug/usr/lib/libmagic.so.5.1.debug       minix-debug     debug
 ./usr/libdata/debug/usr/lib/libmenu.so.6.0.debug        minix-debug     debug
